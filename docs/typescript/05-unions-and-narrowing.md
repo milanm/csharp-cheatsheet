@@ -149,7 +149,8 @@ You don't need the `never` trick in C#. The compiler checks every `switch` expre
 <div class="pair">
 
 ```ts title="TypeScript"
-if (shape.kind === "circle" && shape.radius > 10) {
+if (shape.kind === "circle" &&
+    shape.radius > 10) {
   console.log(`Big circle: ${shape.radius}`);
 }
 
@@ -161,7 +162,8 @@ if (value instanceof Date) {
 ```csharp title="C#"
 if (shape is Circle { Radius: > 10 } big)
 {
-    Console.WriteLine($"Big circle: {big.Radius}");
+    Console.WriteLine(
+        $"Big circle: {big.Radius}");
 }
 
 if (value is DateTime date)

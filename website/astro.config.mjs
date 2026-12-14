@@ -3,9 +3,19 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { ExpressiveCodeTheme } from "@astrojs/starlight/expressive-code";
 import { readFileSync } from "node:fs";
-import { readSections, readTrack, tracks } from "./scripts/docs-model.mjs";
+import { readSections, readTrack, tracks, topicGroups } from "./scripts/docs-model.mjs";
 
 const sections = readSections().filter((section) => !section.isHome);
+// The sidebar uses the home page's topic groups, in the same order. A page that is in
+// no group goes under "More", so a new page is never left out. Groups start closed;
+// Starlight opens the one that holds the current page.
+const grouped = new Set(topicGroups.flatMap((g) => g.items.filter((i) => typeof i === "string")));
+const ungrouped = sections.map((s) => s.slug).filter((slug) => !grouped.has(slug));
+const sidebarGroups = [...topicGroups, ...(ungrouped.length ? [{ label: "More", items: ungrouped }] : [])].map((g) => ({
+  label: g.label,
+  collapsed: true,
+  items: g.items.filter((i) => typeof i === "string"),
+}));
 
 // Code colors in the brand palette: purple keywords, blue types, green strings, gray comments.
 const codeTheme = (file) =>
@@ -24,8 +34,14 @@ export default defineConfig({
         alt: "Tech World With Milan",
       },
       favicon: "/favicon.png",
-      // Adds the author line and the newsletter link under every page.
-      components: { Footer: "./src/components/Footer.astro" },
+      // Footer: the author line and the newsletter link under every page.
+      // PageTitle: a visible path above the title on track pages.
+      // SocialIcons: "Newsletter" as a word in the header, not an icon.
+      components: {
+        Footer: "./src/components/Footer.astro",
+        PageTitle: "./src/components/PageTitle.astro",
+        SocialIcons: "./src/components/SocialIcons.astro",
+      },
       // Social share card. Source: og/card.html, rendered to public/og/csharp-cheatsheet.png.
       head: [
         { tag: "meta", attrs: { property: "og:image", content: "https://csharpcheatsheet.dev/og/csharp-cheatsheet.png" } },
@@ -44,9 +60,10 @@ export default defineConfig({
       sidebar: [
         { label: "Introduction", link: "/" },
         { label: "C# version history", link: "/csharp-versions/", badge: "New" },
-        { label: "Language", items: sections.map((section) => section.slug) },
+        ...sidebarGroups,
         ...tracks.map((track) => ({
           label: track.label,
+          collapsed: true,
           items: readTrack(track.folder).map((page) => page.slug),
         })),
       ],
@@ -57,18 +74,22 @@ export default defineConfig({
         "@fontsource-variable/jetbrains-mono",
         "./src/styles/brand.css",
       ],
-      // Code lines don't wrap. A wrapped line pushes its trailing comment onto the next
-      // line, where it reads as a comment on the next statement. Long lines scroll inside
-      // the code block instead; the page itself stays within the screen width.
+      // Code lines in docs/ are at most 66 characters, and 50 in the TypeScript pairs
+      // (scripts/check-examples.cs checks both), so they fit a desktop column. On a phone
+      // long lines wrap; the wrapped part is indented two more spaces, so a wrapped
+      // trailing comment does not read as a comment on the next line.
       expressiveCode: {
-        defaultProps: { wrap: false },
+        defaultProps: { wrap: true, preserveIndent: true, hangingIndent: 2 },
         themes: [codeTheme("twwm-dark.json"), codeTheme("twwm-light.json")],
         useStarlightUiThemeColors: true,
         styleOverrides: {
           // Code gets a tighter line height than the text (Starlight uses 1.75 for both).
           codeLineHeight: "1.6",
+          // Titles in the code frames at 15px, like the sidebar.
+          uiFontSize: "0.9375rem",
           // No colored rule on top of the active tab: flat tabs, divided by lines.
-          frames: { editorActiveTabIndicatorTopColor: "transparent" },
+          // The line under the tab bar runs under the title too.
+          frames: { editorActiveTabIndicatorTopColor: "transparent", editorActiveTabIndicatorBottomColor: "var(--tw-line)" },
         },
       },
     }),

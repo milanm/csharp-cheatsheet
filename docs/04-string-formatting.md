@@ -29,10 +29,17 @@ Both give the same text. Interpolation is easier to read, and the compiler check
 decimal price = 1234.5m;
 string product = "Book";
 
-string a = $"{product} costs {price:C}";                      // "Book costs $1,234.50"
-string b = string.Format("{0} costs {1:C}", product, price);  // Same text, holes by position
-string c = price.ToString("C");                               // "$1,234.50", just the value
-string d = string.Format("{0} and {1}, then {0} again", "A", "B");  // A position can repeat
+// "Book costs $1,234.50"
+string a = $"{product} costs {price:C}";
+
+// Same text, holes by position
+string b = string.Format("{0} costs {1:C}", product, price);
+
+// "$1,234.50", just the value
+string c = price.ToString("C");
+
+// A position can repeat
+string d = string.Format("{0} and {1}, then {0} again", "A", "B");
 ```
 
 ## Standard numeric formats
@@ -43,15 +50,21 @@ A standard format is one letter, followed by a number that sets the precision. `
 int count = 157;
 decimal amount = 1234.5m;
 
-string d6 = count.ToString("D6");     // "000157"   D: integers only, pads with zeros
-string n0 = count.ToString("N0");     // "157"      N0: no decimals
-string n2 = amount.ToString("N2");    // "1,234.50" N2: separators and two decimals
-string f2 = amount.ToString("F2");    // "1234.50"  F: no separators
-string c = amount.ToString("C");      // "$1,234.50"
-string p = 0.256.ToString("P1");      // "25.6%"    the value is multiplied by 100
-string e = amount.ToString("E2");     // "1.23E+003"
-string x = 255.ToString("X8");        // "000000FF"
-// string bad = 12.5m.ToString("D");  // FormatException: D does not work on decimal
+// D: integers only, pads with zeros
+string d6 = count.ToString("D6");   // "000157"
+// N0: no decimals
+string n0 = count.ToString("N0");   // "157"
+// N2: separators and two decimals
+string n2 = amount.ToString("N2");  // "1,234.50"
+// F: no separators
+string f2 = amount.ToString("F2");  // "1234.50"
+string c = amount.ToString("C");    // "$1,234.50"
+// The value is multiplied by 100
+string p = 0.256.ToString("P1");    // "25.6%"
+string e = amount.ToString("E2");   // "1.23E+003"
+string x = 255.ToString("X8");      // "000000FF"
+// FormatException: D does not work on decimal
+// string bad = 12.5m.ToString("D");
 ```
 
 ## Custom numeric formats
@@ -63,7 +76,8 @@ string fixedDigits = 3.1m.ToString("0.00");        // "3.10"
 string optional = 3.1m.ToString("0.##");           // "3.1"
 string grouped = 1234567.ToString("#,0");          // "1,234,567"
 string percent = 0.256.ToString("0.0%");           // "25.6%"
-string sign = 5.ToString("+0;-0;zero");            // "+5" (and "-5" or "zero")
+// "+5" (and "-5" or "zero")
+string sign = 5.ToString("+0;-0;zero");
 ```
 
 ## Date and time formats
@@ -73,15 +87,32 @@ Standard date formats such as `d` and `t` follow the culture, so the same code s
 ```csharp
 var date = new DateTime(2026, 12, 14, 9, 5, 7);
 
-string shortDate = date.ToString("d");             // "12/14/2026"
-string longDate = date.ToString("D");              // "Monday, December 14, 2026"
-string shortTime = date.ToString("t");             // "9:05 AM", with a narrow no-break space before AM
-string monthDay = date.ToString("M");              // "December 14"
-string yearMonth = date.ToString("Y");             // "December 2026"
-string sortable = date.ToString("s");              // "2026-12-14T09:05:07"
-string roundTrip = date.ToString("O");             // "2026-12-14T09:05:07.0000000"
-string iso = date.ToString("yyyy-MM-dd");          // "2026-12-14"
-string custom = date.ToString("MMM d, yyyy HH:mm");  // "Dec 14, 2026 09:05"
+// "12/14/2026"
+string shortDate = date.ToString("d");
+
+// "Monday, December 14, 2026"
+string longDate = date.ToString("D");
+
+// "9:05 AM", with a narrow no-break space before AM
+string shortTime = date.ToString("t");
+
+// "December 14"
+string monthDay = date.ToString("M");
+
+// "December 2026"
+string yearMonth = date.ToString("Y");
+
+// "2026-12-14T09:05:07"
+string sortable = date.ToString("s");
+
+// "2026-12-14T09:05:07.0000000"
+string roundTrip = date.ToString("O");
+
+// "2026-12-14"
+string iso = date.ToString("yyyy-MM-dd");
+
+// "Dec 14, 2026 09:05"
+string custom = date.ToString("MMM d, yyyy HH:mm");
 ```
 
 ## Alignment and padding
@@ -89,11 +120,16 @@ string custom = date.ToString("MMM d, yyyy HH:mm");  // "Dec 14, 2026 09:05"
 A number after a comma in the hole sets the width. A positive width aligns the text to the right and a negative width aligns it to the left. You can add a format after the width.
 
 ```csharp
-Console.WriteLine($"[{"Name",-8}|{"Qty",5}]");     // "[Name    |  Qty]"
-Console.WriteLine($"[{"Apple",-8}|{3,5}]");        // "[Apple   |    3]"
-Console.WriteLine($"[{1234.5m,12:N2}]");           // "[    1,234.50]"
+// "[Name    |  Qty]"
+Console.WriteLine($"[{"Name",-8}|{"Qty",5}]");
 
-string padded = "42".PadLeft(5, '0');               // "00042"
+// "[Apple   |    3]"
+Console.WriteLine($"[{"Apple",-8}|{3,5}]");
+
+// "[    1,234.50]"
+Console.WriteLine($"[{1234.5m,12:N2}]");
+
+string padded = "42".PadLeft(5, '0');  // "00042"
 ```
 
 ## Culture
@@ -107,14 +143,22 @@ decimal amount = 1234.5m;
 var us = CultureInfo.GetCultureInfo("en-US");
 var de = CultureInfo.GetCultureInfo("de-DE");
 
-string inUs = amount.ToString("N2", us);                      // "1,234.50"
-string inGermany = amount.ToString("N2", de);                 // "1.234,50"
-string euros = amount.ToString("C", de);                      // "1.234,50 €"
-string germanDate = new DateTime(2026, 12, 14).ToString("d", de);  // "14.12.2026"
+string inUs = amount.ToString("N2", us);       // "1,234.50"
+string inGermany = amount.ToString("N2", de);  // "1.234,50"
+string euros = amount.ToString("C", de);       // "1.234,50 €"
+// "14.12.2026"
+string germanDate = new DateTime(2026, 12, 14).ToString("d", de);
 
-string invariant = amount.ToString("N2", CultureInfo.InvariantCulture);       // "1,234.50" everywhere
-string fromHoles = string.Create(CultureInfo.InvariantCulture, $"{amount:N2}"); // Interpolation, .NET 6+
-string older = FormattableString.Invariant($"{amount:N2}");                     // Same, older API
+// "1,234.50" everywhere
+string invariant =
+    amount.ToString("N2", CultureInfo.InvariantCulture);
+
+// Interpolation, .NET 6+
+string fromHoles =
+    string.Create(CultureInfo.InvariantCulture, $"{amount:N2}");
+
+// Same, older API
+string older = FormattableString.Invariant($"{amount:N2}");
 ```
 
 ## Braces in a format string
@@ -123,7 +167,7 @@ Double a brace to show it as text. In raw string literals, use more `$` signs in
 
 ```csharp
 int id = 42;
-string json = $"{{ \"id\": {id} }}";               // "{ "id": 42 }"
+string json = $"{{ \"id\": {id} }}";  // "{ "id": 42 }"
 string same = string.Format("{{ \"id\": {0} }}", id);
 ```
 

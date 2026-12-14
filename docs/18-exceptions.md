@@ -14,7 +14,8 @@ try
     // Code that might throw an exception
     int divisor = 0;
     int result = 10 / divisor; // Will throw DivideByZeroException
-    File.ReadAllText("nonexistent.txt"); // Will throw FileNotFoundException
+    // Will throw FileNotFoundException
+    File.ReadAllText("nonexistent.txt");
 }
 catch (DivideByZeroException ex)
 {
@@ -23,11 +24,14 @@ catch (DivideByZeroException ex)
     // Log the exception details for developers
     Logger.LogError(ex, "Division by zero occurred");
     // Provide user-friendly message
-    ShowUserErrorMessage("A calculation error occurred. Please try different input values.");
+    ShowUserErrorMessage("A calculation error occurred. " +
+        "Please try different input values.");
 }
-catch (FileNotFoundException ex) when (ex.FileName.Contains("nonexistent"))
+catch (FileNotFoundException ex)
+    when (ex.FileName.Contains("nonexistent"))
 {
-    // Exception filter (C# 6.0+) allows conditionals to catch blocks
+    // Exception filter (C# 6.0+) allows conditionals to catch
+    // blocks
     Console.WriteLine($"File not found: {ex.FileName}");
 }
 catch (IOException ex)
@@ -43,7 +47,8 @@ catch (Exception ex)
 }
 finally
 {
-    // Code that always executes, whether an exception occurred or not
+    // Code that always executes, whether an exception occurred
+    // or not
     Console.WriteLine("This always runs");
     // Common cleanup operations:
     // - Close file handles
@@ -83,17 +88,20 @@ void ProcessData(string data)
 {
     if (data == null)
     {
-        throw new ArgumentNullException(nameof(data), "Data cannot be null.");
+        throw new ArgumentNullException(
+            nameof(data), "Data cannot be null.");
     }
     
     if (data.Length == 0)
     {
-        throw new ArgumentException("Data cannot be empty.", nameof(data));
+        throw new ArgumentException(
+            "Data cannot be empty.", nameof(data));
     }
     
     if (!IsValidFormat(data))
     {
-        throw new FormatException($"Data '{data}' is not in the required format.");
+        throw new FormatException(
+            $"Data '{data}' is not in the required format.");
     }
     
     // Process valid data...
@@ -155,15 +163,19 @@ public class CustomerNotFoundException : Exception
         CustomerId = customerId;
     }
     
-    public CustomerNotFoundException(int customerId, Exception innerException)
-        : base($"Customer with ID {customerId} was not found", innerException)
+    public CustomerNotFoundException(
+        int customerId, Exception innerException)
+        : base($"Customer with ID {customerId} was not found",
+            innerException)
     {
         CustomerId = customerId;
     }
 }
 
-// Note: the old serialization constructor and GetObjectData override are obsolete since .NET 8
-// (warning SYSLIB0051). BinaryFormatter is removed in .NET 9, so don't add them to new exceptions.
+// Note: the old serialization constructor and GetObjectData
+// override are obsolete since .NET 8 (warning SYSLIB0051).
+// BinaryFormatter is removed in .NET 9, so don't add them to
+// new exceptions.
 ```
 ## Performance considerations
 

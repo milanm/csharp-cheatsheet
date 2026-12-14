@@ -50,10 +50,12 @@ else
 // Conditional (ternary) operator - shorthand for simple if-else
 string message = age >= 18 ? "Adult" : "Minor";
 
-// Null-coalescing operator (??) - returns the left operand if it's not null, otherwise the right
+// Null-coalescing operator (??) - returns the left operand
+// if it's not null, otherwise the right
 string name = userName ?? "Anonymous";
 
-// Null-conditional operator (?.) - safely accesses members of potentially null objects
+// Null-conditional operator (?.) - safely accesses members
+// of potentially null objects
 int? length = customer?.Name?.Length;
 
 // Null-coalescing assignment (??=) - C# 8.0+
@@ -62,9 +64,13 @@ userName ??= "Anonymous";
 
 // Null-conditional assignment (C# 14+)
 // The right side runs only when the left side is not null
-customer?.Order = GetCurrentOrder();   // No call to GetCurrentOrder() if customer is null
+
+// No call to GetCurrentOrder() if customer is null
+customer?.Order = GetCurrentOrder();
 customer?.Address?.City = "Belgrade";
-customer?.Balance += 10;               // Works with compound assignment too (but not ++ or --)
+
+// Works with compound assignment too (but not ++ or --)
+customer?.Balance += 10;
 ```
 
 ### Switch statements and expressions
@@ -105,7 +111,8 @@ string GetShapeDescription(object shape) => shape switch
     Circle c when c.Radius > 10 => "Large circle",
     Circle _ => "Circle",
     Rectangle { Width: 0 } => "Line",
-    Rectangle { Length: var l, Width: var w } when l == w => "Square",
+    Rectangle { Length: var l, Width: var w } when l == w =>
+        "Square",
     Rectangle _ => "Rectangle",
     null => "No shape",
     _ => "Unknown shape"
@@ -161,7 +168,8 @@ for (int i = 0; i < 10; i++)
 }
 
 // Labeled break and continue (C# 15)
-// Jump out of, or to the next iteration of, an outer loop without a flag or goto
+// Jump out of, or to the next iteration of, an outer loop
+// without a flag or goto
 outer: for (int row = 0; row < grid.Height; row++)
 {
     for (int column = 0; column < grid.Width; column++)
@@ -193,7 +201,8 @@ foreach (var (index, name) in names.Index())
 }
 
 // Same thing on older runtimes
-foreach (var (name, index) in names.Select((value, i) => (value, i)))
+foreach (var (name, index) in
+    names.Select((value, i) => (value, i)))
 {
     Console.WriteLine($"{index}: {name}");
 }
@@ -277,8 +286,9 @@ public void AddItem(string item)
 }
 
 // System.Threading.Lock (.NET 9+ / C# 13+)
-// A dedicated lock type. The lock statement recognizes it and uses Lock.EnterScope(),
-// which is faster than Monitor on a plain object and avoids locking on arbitrary objects.
+// A dedicated lock type. The lock statement recognizes it and
+// uses Lock.EnterScope(), which is faster than Monitor on a
+// plain object and avoids locking on arbitrary objects.
 private readonly Lock _lock = new();
 
 public void AddItemModern(string item)
@@ -289,7 +299,8 @@ public void AddItemModern(string item)
     }
 }
 
-// Manual scope when you can't use the statement (the scope is a ref struct, disposed at end)
+// Manual scope when you can't use the statement
+// (the scope is a ref struct, disposed at end)
 using (_lock.EnterScope())
 {
     _items.Add("manual");
@@ -312,7 +323,8 @@ The `using` statement ensures that disposable resources are properly cleaned up,
 using (StreamReader reader = new StreamReader("file.txt"))
 {
     string content = reader.ReadToEnd();
-    // reader is automatically disposed here, even if an exception occurs
+    // reader is automatically disposed here, even if an
+    // exception occurs
 }
 
 // Using declaration (C# 8.0+)
@@ -332,7 +344,8 @@ using (var command = new SqlCommand(queryString, connection))
 }
 
 // Using declaration with multiple resources (C# 8.0+)
-using var fileStream = new FileStream("data.bin", FileMode.Create);
+using var fileStream =
+    new FileStream("data.bin", FileMode.Create);
 using var binaryWriter = new BinaryWriter(fileStream);
 binaryWriter.Write(42);
 // Both binaryWriter and fileStream are disposed at end of scope
@@ -372,11 +385,13 @@ unsafe
     Console.WriteLine($"Updated value: {value}");
 }
 
-// sizeof is safe for built-in types; other unmanaged types need an unsafe context
+// sizeof is safe for built-in types; other unmanaged types
+// need an unsafe context
 int intSize = sizeof(int);          // 4, no unsafe needed
 unsafe
 {
-    int pointSize = sizeof(Point);  // User-defined struct: unsafe required
+    // User-defined struct: unsafe required
+    int pointSize = sizeof(Point);
 }
 ```
 
@@ -423,7 +438,8 @@ public IEnumerable<int> GetNumbersUntil(int max, int stopAt)
 }
 
 // Using yield to implement filtering
-public IEnumerable<T> Where<T>(IEnumerable<T> source, Func<T, bool> predicate)
+public IEnumerable<T> Where<T>(
+    IEnumerable<T> source, Func<T, bool> predicate)
 {
     foreach (var item in source)
     {

@@ -71,9 +71,10 @@ public class Person(string name, int age)
     public string Name { get; } = name;
     public int Age { get; } = age;
     
-    // Use the properties here. Reading 'name' in a method would store it
-    // a second time, in a hidden field (warning CS9124).
-    public virtual string Introduce() => $"My name is {Name} and I'm {Age} years old";
+    // Use the properties here. Reading 'name' in a method would
+    // store it a second time, in a hidden field (warning CS9124).
+    public virtual string Introduce() =>
+        $"My name is {Name} and I'm {Age} years old";
     
     // Can still have additional constructors
     public Person(string name) : this(name, 0)
@@ -83,12 +84,14 @@ public class Person(string name, int age)
 }
 
 // Inheritance with primary constructors
-public class Employee(string name, int age, string department) : Person(name, age)
+public class Employee(string name, int age, string department)
+    : Person(name, age)
 {
     public string Department { get; } = department;
     
     // Extends the base version
-    public override string Introduce() => $"{base.Introduce()} working in {Department}";
+    public override string Introduce() =>
+        $"{base.Introduce()} working in {Department}";
 }
 ```
 
@@ -162,7 +165,8 @@ public abstract class Shape
     // Concrete method
     public void PrintInfo()
     {
-        Console.WriteLine($"Area: {Area}, Perimeter: {Perimeter()}");
+        Console.WriteLine(
+            $"Area: {Area}, Perimeter: {Perimeter()}");
     }
 }
 
@@ -208,14 +212,15 @@ public class Derived : Base
 {
     public override void Method1() { }
     
-    // Sealed method (can't be overridden further in inheritance chain)
+    // Sealed method (can't be overridden further in
+    // inheritance chain)
     public sealed override void Method2() { }
 }
 
 public class Further : Derived
 {
     public override void Method1() { } // OK
-    // public override void Method2() { } // Error: cannot override sealed method
+    // public override void Method2() { } // Error: it is sealed
 }
 ```
 
@@ -262,7 +267,8 @@ Types can define how built-in operators behave on them. Operators are `public st
 Vector2 a = (1, 2);          // Implicit conversion from tuple
 Vector2 b = new(3, 4);
 Vector2 sum = a + b;         // (4, 6)
-a += b;                      // Calls the instance operator +=, no new value allocated
+// Calls the instance operator +=, no new value allocated
+a += b;
 double length = (double)b;   // 5
 
 public struct Vector2(double x, double y)
@@ -271,20 +277,27 @@ public struct Vector2(double x, double y)
     public double Y { get; set; } = y;
 
     // Binary operator (static, returns a new value)
-    public static Vector2 operator +(Vector2 a, Vector2 b) => new(a.X + b.X, a.Y + b.Y);
-    public static Vector2 operator *(Vector2 v, double k) => new(v.X * k, v.Y * k);
+    public static Vector2 operator +(Vector2 a, Vector2 b) =>
+        new(a.X + b.X, a.Y + b.Y);
+    public static Vector2 operator *(Vector2 v, double k) =>
+        new(v.X * k, v.Y * k);
 
     // Unary operator
-    public static Vector2 operator -(Vector2 v) => new(-v.X, -v.Y);
+    public static Vector2 operator -(Vector2 v) =>
+        new(-v.X, -v.Y);
 
     // Comparison operators must be declared in pairs
-    public static bool operator ==(Vector2 a, Vector2 b) => a.X == b.X && a.Y == b.Y;
-    public static bool operator !=(Vector2 a, Vector2 b) => !(a == b);
-    public override bool Equals(object? obj) => obj is Vector2 v && this == v;
+    public static bool operator ==(Vector2 a, Vector2 b) =>
+        a.X == b.X && a.Y == b.Y;
+    public static bool operator !=(Vector2 a, Vector2 b) =>
+        !(a == b);
+    public override bool Equals(object? obj) =>
+        obj is Vector2 v && this == v;
     public override int GetHashCode() => HashCode.Combine(X, Y);
 
-    // User-defined compound assignment (C# 14+): mutates 'this', returns void
-    // Used for 'v += other' when the target is a variable; falls back to '+' otherwise
+    // User-defined compound assignment (C# 14+): mutates 'this',
+    // returns void. Used for 'v += other' when the target is a
+    // variable; falls back to '+' otherwise
     public void operator +=(Vector2 other)
     {
         X += other.X;
@@ -299,8 +312,10 @@ public struct Vector2(double x, double y)
     }
 
     // Implicit and explicit conversions
-    public static implicit operator Vector2((double X, double Y) t) => new(t.X, t.Y);
-    public static explicit operator double(Vector2 v) => Math.Sqrt(v.X * v.X + v.Y * v.Y);
+    public static implicit operator Vector2(
+        (double X, double Y) t) => new(t.X, t.Y);
+    public static explicit operator double(Vector2 v) =>
+        Math.Sqrt(v.X * v.X + v.Y * v.Y);
 }
 ```
 

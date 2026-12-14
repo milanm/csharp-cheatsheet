@@ -17,22 +17,31 @@ Equality in C# answers one of two questions. Are these the same object (referenc
 ```csharp
 var a = new PersonClass("Ana");
 var b = new PersonClass("Ana");
-Console.WriteLine(a == b);                 // False: two different objects
+// Two different objects
+Console.WriteLine(a == b);                 // False
 Console.WriteLine(a.Equals(b));            // False
 
 var r1 = new PersonRecord("Ana");
 var r2 = new PersonRecord("Ana");
-Console.WriteLine(r1 == r2);               // True: same values
-Console.WriteLine(ReferenceEquals(r1, r2)); // False: still two objects
+// Same values
+Console.WriteLine(r1 == r2);               // True
+// Still two objects
+Console.WriteLine(ReferenceEquals(r1, r2)); // False
 
 string s1 = "hi";
 string s2 = new string(['h', 'i']);
 object o1 = s1, o2 = s2;
-Console.WriteLine(s1 == s2);               // True: string compares the text
-Console.WriteLine(o1 == o2);               // False: == on object compares references
-Console.WriteLine(o1.Equals(o2));          // True: Equals is virtual, so string's version runs
+// string compares the text
+Console.WriteLine(s1 == s2);               // True
+// == on object compares references
+Console.WriteLine(o1 == o2);               // False
+// Equals is virtual, so string's version runs
+Console.WriteLine(o1.Equals(o2));          // True
 
-public class PersonClass(string name) { public string Name { get; } = name; }
+public class PersonClass(string name)
+{
+    public string Name { get; } = name;
+}
 public record PersonRecord(string Name);
 ```
 
@@ -43,24 +52,33 @@ To compare a class by its values, implement `IEquatable<T>` and override `Equals
 ```csharp
 var price = new Money(10m, "EUR");
 var same = new Money(10m, "EUR");
-Console.WriteLine(price == same);                   // True
-Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
+Console.WriteLine(price == same);  // True
+Console.WriteLine(new HashSet<Money> { price, same }.Count);  // 1
 
 public sealed class Money : IEquatable<Money>
 {
     public decimal Amount { get; }
     public string Currency { get; }
 
-    public Money(decimal amount, string currency) => (Amount, Currency) = (amount, currency);
+    public Money(decimal amount, string currency) =>
+        (Amount, Currency) = (amount, currency);
 
     public bool Equals(Money? other) =>
-        other is not null && Amount == other.Amount && Currency == other.Currency;
+        other is not null
+        && Amount == other.Amount
+        && Currency == other.Currency;
 
-    public override bool Equals(object? obj) => Equals(obj as Money);
-    public override int GetHashCode() => HashCode.Combine(Amount, Currency);
+    public override bool Equals(object? obj) =>
+        Equals(obj as Money);
 
-    public static bool operator ==(Money? left, Money? right) => Equals(left, right);
-    public static bool operator !=(Money? left, Money? right) => !Equals(left, right);
+    public override int GetHashCode() =>
+        HashCode.Combine(Amount, Currency);
+
+    public static bool operator ==(Money? left, Money? right) =>
+        Equals(left, right);
+
+    public static bool operator !=(Money? left, Money? right) =>
+        !Equals(left, right);
 }
 ```
 
@@ -76,9 +94,11 @@ Console.WriteLine(x.SequenceEqual(y));     // True
 
 var o1 = new Order("1", ["apple"]);
 var o2 = new Order("1", ["apple"]);
-Console.WriteLine(o1 == o2);               // False: the two lists are different objects
+// The two lists are different objects
+Console.WriteLine(o1 == o2);               // False
 
-bool sameName = string.Equals("Ana", "ANA", StringComparison.OrdinalIgnoreCase);   // True
+bool sameName = string.Equals(
+    "Ana", "ANA", StringComparison.OrdinalIgnoreCase);  // True
 
 public record Order(string Id, List<string> Items);
 ```

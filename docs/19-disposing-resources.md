@@ -26,7 +26,8 @@ void WriteReport()
 Types that need asynchronous work to clean up, such as flushing a stream to the network, implement `IAsyncDisposable`. Use `await using` with them.
 
 ```csharp
-await using var stream = File.Create("log.txt");    // FileStream implements IAsyncDisposable
+// FileStream implements IAsyncDisposable
+await using var stream = File.Create("log.txt");
 await stream.WriteAsync("Started\n"u8.ToArray());
 
 await using (var connection = await OpenConnectionAsync())
@@ -45,11 +46,13 @@ public sealed class ReportWriter : IDisposable
     private readonly StreamWriter _writer;
     private bool _disposed;
 
-    public ReportWriter(string path) => _writer = new StreamWriter(path);
+    public ReportWriter(string path) =>
+        _writer = new StreamWriter(path);
 
     public void Write(string line)
     {
-        ObjectDisposedException.ThrowIf(_disposed, this);   // .NET 7+
+        // .NET 7+
+        ObjectDisposedException.ThrowIf(_disposed, this);
         _writer.WriteLine(line);
     }
 
@@ -74,7 +77,8 @@ public class Connection : IDisposable
     public void Dispose()
     {
         Dispose(disposing: true);
-        GC.SuppressFinalize(this);       // No finalizer needs to run for this object
+        // No finalizer needs to run for this object
+        GC.SuppressFinalize(this);
     }
 
     protected virtual void Dispose(bool disposing)
@@ -84,7 +88,8 @@ public class Connection : IDisposable
         {
             // Dispose the managed objects this class owns
         }
-        // Free unmanaged resources here, if the class owns any directly
+        // Free unmanaged resources here, if the class owns any
+        // directly
         _disposed = true;
     }
 }

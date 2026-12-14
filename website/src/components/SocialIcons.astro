@@ -1,0 +1,43 @@
+---
+// Starlight's header links, with the newsletter as a word instead of an icon: a
+// bookmark-like icon does not say "newsletter". GitHub and Patreon keep their icons.
+import config from "virtual:starlight/user-config";
+import { Icon } from "@astrojs/starlight/components";
+
+const links = config.social || [];
+---
+
+{
+  links.map(({ label, href, icon }) =>
+    label === "Newsletter" ? (
+      <a {href} rel="me" class="word">
+        {label}
+      </a>
+    ) : (
+      <a {href} rel="me" class="icon">
+        <span class="sr-only">{label}</span>
+        <Icon name={icon} />
+      </a>
+    ),
+  )
+}
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin-block: -0.5rem;
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sl-color-white);
+  }
+  .word {
+    padding-inline: 0.5rem;
+    font-weight: 600;
+  }
+</style>

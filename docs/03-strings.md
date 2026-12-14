@@ -24,7 +24,8 @@ string padded = $"Order {7:D3}";              // "Order 007"
 A verbatim string (`@"..."`) ignores escape sequences, so it suits file paths. A raw string literal (`"""..."""`, C# 11+) keeps quotes and line breaks as they are, so it suits JSON and other text with many quotes.
 
 ```csharp
-// Verbatim strings (preserves formatting and ignores escape sequences except "")
+// Verbatim strings (preserves formatting and ignores
+// escape sequences except "")
 string path = @"C:\Users\UserName\Documents";
 string multiline = @"This is a
 multi-line string
@@ -34,7 +35,8 @@ that preserves formatting";
 string verbatimInterpolated = $@"User {name}
 Path: {path}";
 
-// Raw string literals (C# 11+) - no escape sequences, preserves formatting
+// Raw string literals (C# 11+) - no escape sequences,
+// preserves formatting
 string json = """
 {
     "name": "John Doe",
@@ -44,8 +46,9 @@ string json = """
 """;
 
 // Raw string interpolation (C# 11+)
-// The number of $ signs sets how many braces open an interpolation hole.
-// With $$ a single { is literal JSON and {{ }} is the interpolation.
+// The number of $ signs sets how many braces open
+// an interpolation hole. With $$ a single { is literal
+// JSON and {{ }} is the interpolation.
 string userName = "Jane";
 string rawInterpolated = $$"""
 {
@@ -60,10 +63,12 @@ string rawInterpolated = $$"""
 The `u8` suffix turns a string into its UTF-8 bytes at compile time. The `\e` escape sequence is the ESC character that terminals use for colors.
 
 ```csharp
-// UTF-8 string literals (C# 11+) - ReadOnlySpan<byte>, no runtime encoding cost
+// UTF-8 string literals (C# 11+) - ReadOnlySpan<byte>,
+// no runtime encoding cost
 ReadOnlySpan<byte> utf8 = "Hello"u8;
 
-// Escape sequence for the ESC character (C# 13+), handy for terminal colors
+// Escape sequence for the ESC character (C# 13+),
+// handy for terminal colors
 string red = "\e[31mError\e[0m";
 ```
 
@@ -87,8 +92,10 @@ int length = text.Length; // 13
 Pass a `StringComparison` value when you compare strings, so the rule is clear to the reader. `Ordinal` compares the characters as they are, and `OrdinalIgnoreCase` ignores upper and lower case.
 
 ```csharp
-bool equals = string.Equals("abc", "ABC", StringComparison.OrdinalIgnoreCase); // true
-int comparison = string.Compare("abc", "ABC", StringComparison.Ordinal); // not equal
+bool equals = string.Equals(
+    "abc", "ABC", StringComparison.OrdinalIgnoreCase); // true
+int comparison = string.Compare(
+    "abc", "ABC", StringComparison.Ordinal); // not equal
 ```
 
 ## StringBuilder

@@ -72,12 +72,15 @@ public bool TryParse(string input, out int result)
 public double CalculateDistance(in Point p1, in Point p2)
 {
     // p1 and p2 cannot be modified
-    return Math.Sqrt(Math.Pow(p2.X - p1.X, 2) + Math.Pow(p2.Y - p1.Y, 2));
+    return Math.Sqrt(
+        Math.Pow(p2.X - p1.X, 2) + Math.Pow(p2.Y - p1.Y, 2));
 }
 
-// Ref readonly parameters (C# 12+) - pass by reference, callee can't modify,
-// and unlike 'in' the caller is expected to pass a variable (warning otherwise)
-public double Length(ref readonly Vector3 v) => Math.Sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z);
+// Ref readonly parameters (C# 12+) - pass by reference, callee
+// can't modify, and unlike 'in' the caller is expected to pass
+// a variable (warning otherwise)
+public double Length(ref readonly Vector3 v) =>
+    Math.Sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z);
 
 // Params array (variable number of arguments)
 public int Sum(params int[] numbers)
@@ -91,7 +94,8 @@ public int Sum(params int[] numbers)
 }
 // Usage: Sum(1, 2, 3, 4, 5);
 
-// Params collections (C# 13+) - params works with spans, IEnumerable<T>, List<T>, etc.
+// Params collections (C# 13+) - params works with spans,
+// IEnumerable<T>, List<T>, etc.
 // ReadOnlySpan<T> avoids the array allocation on every call
 public int Sum(params ReadOnlySpan<int> numbers)
 {
@@ -144,10 +148,13 @@ public static class StringExtensions
     }
     
     // Extension method with parameters
-    public static string Truncate(this string value, int maxLength)
+    public static string Truncate(
+        this string value, int maxLength)
     {
         if (string.IsNullOrEmpty(value)) return value;
-        return value.Length <= maxLength ? value : value.Substring(0, maxLength);
+        return value.Length <= maxLength
+            ? value
+            : value.Substring(0, maxLength);
     }
 }
 ```
@@ -159,37 +166,47 @@ C# 14 adds `extension` blocks. Besides methods, you can now declare extension **
 ```csharp
 // Usage
 IEnumerable<int> numbers = [1, 2, 3];
-bool empty = numbers.IsEmpty;                      // Extension property
+bool empty = numbers.IsEmpty;  // Extension property
 var doubled = numbers.MapTo(n => n * 2);
-var none = IEnumerable<int>.Identity;              // Static extension property
+// Static extension property
+var none = IEnumerable<int>.Identity;
 IEnumerable<int> more = [4, 5];
-var both = numbers + more;                         // Extension operator
+var both = numbers + more;     // Extension operator
 
 // Still a top-level, non-generic static class
 public static class EnumerableExtensions
 {
-    // Extension block: 'source' is the receiver, in scope for every instance member
+    // Extension block: 'source' is the receiver, in scope for
+    // every instance member
     extension<T>(IEnumerable<T> source)
     {
         // Extension property
         public bool IsEmpty => !source.Any();
 
         // Extension method (same as the old 'this' form)
-        public IEnumerable<T> WhereNotNull() => source.Where(x => x is not null);
+        public IEnumerable<T> WhereNotNull() =>
+            source.Where(x => x is not null);
 
-        // Type parameters that belong to the member, not the receiver, go on the member
-        public IEnumerable<TResult> MapTo<TResult>(Func<T, TResult> map) => source.Select(map);
+        // Type parameters that belong to the member, not the
+        // receiver, go on the member
+        public IEnumerable<TResult> MapTo<TResult>(
+            Func<T, TResult> map) => source.Select(map);
     }
 
-    // Receiver type only (no name): members act as static members of the type
+    // Receiver type only (no name): members act as static
+    // members of the type
     extension<T>(IEnumerable<T>)
     {
-        public static IEnumerable<T> Identity => Enumerable.Empty<T>();
+        public static IEnumerable<T> Identity =>
+            Enumerable.Empty<T>();
 
-        public static IEnumerable<T> Combine(IEnumerable<T> a, IEnumerable<T> b) => a.Concat(b);
+        public static IEnumerable<T> Combine(
+            IEnumerable<T> a, IEnumerable<T> b) => a.Concat(b);
 
         // User-defined operator as an extension
-        public static IEnumerable<T> operator +(IEnumerable<T> left, IEnumerable<T> right) => left.Concat(right);
+        public static IEnumerable<T> operator +(
+            IEnumerable<T> left, IEnumerable<T> right) =>
+            left.Concat(right);
     }
 }
 ```
@@ -244,7 +261,8 @@ Func<int, int> factorial = n =>
 Lambdas can now have default values for parameters:
 
 ```csharp
-var add = (int x, int y = 10) => x + y;   // A default value needs explicit parameter types
+// A default value needs explicit parameter types
+var add = (int x, int y = 10) => x + y;
 int result = add(5);      // 15
 int other = add(5, 3);    // 8
 ```
@@ -255,10 +273,12 @@ int other = add(5, 3);    // 8
 
 ```csharp
 // Before C# 14 you had to type every parameter to use a modifier
-TryParse<int> parseOld = (string text, out int result) => int.TryParse(text, out result);
+TryParse<int> parseOld = (string text, out int result) =>
+    int.TryParse(text, out result);
 
 // C# 14
-TryParse<int> parse = (text, out result) => int.TryParse(text, out result);
+TryParse<int> parse = (text, out result) =>
+    int.TryParse(text, out result);
 
 delegate bool TryParse<T>(string text, out T result);
 ```

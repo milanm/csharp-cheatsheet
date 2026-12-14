@@ -55,7 +55,8 @@ TResult Convert<TSource, TResult>(TSource value)
     where TSource : notnull
     where TResult : class, new()
 {
-    var result = new TResult();   // new() lets you create a TResult
+    // new() lets you create a TResult
+    var result = new TResult();
     return result;
 }
 
@@ -77,10 +78,12 @@ Interfaces can declare `static abstract` and `static virtual` members. This lets
 ```csharp
 using System.Numerics;
 
-// Works for int, double, decimal, BigInteger, or any type implementing INumber<T>
+// Works for int, double, decimal, BigInteger, or any type
+// implementing INumber<T>
 public static T Sum<T>(IEnumerable<T> values) where T : INumber<T>
 {
-    T total = T.Zero;                 // Static member accessed through the type parameter
+    // Static member accessed through the type parameter
+    T total = T.Zero;
     foreach (T value in values)
         total += value;
     return total;

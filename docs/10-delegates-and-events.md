@@ -11,7 +11,8 @@ A **delegate** is a variable that holds a method with a fixed parameter list and
 Operation op = Add;
 int result = op(3, 4); // 7
 op += Multiply;        // Multicast delegate: both methods run
-int last = op(3, 4);   // 12 - a multicast delegate returns the result of the last method
+// A multicast delegate returns the result of the last method
+int last = op(3, 4);   // 12
 op -= Add;             // Unsubscribe
 
 int Add(int a, int b) => a + b;
@@ -25,9 +26,11 @@ public delegate int Operation(int x, int y);
 You rarely need your own delegate type. `Func<...>` fits methods that return a value, `Action<...>` fits methods that return `void`, and `Predicate<T>` fits methods that return a `bool`.
 
 ```csharp
-Func<int, int, int> add = (a, b) => a + b;     // The last type argument is the return type
+// The last type argument is the return type
+Func<int, int, int> add = (a, b) => a + b;
 Action<string> log = message => Console.WriteLine(message);
-Predicate<int> isEven = n => n % 2 == 0;       // Same shape as Func<int, bool>
+// Same shape as Func<int, bool>
+Predicate<int> isEven = n => n % 2 == 0;
 
 int sum = add(2, 3);    // 5
 log($"Sum: {sum}");     // Prints "Sum: 5"

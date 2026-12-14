@@ -18,7 +18,7 @@ var names = users
     .Where(u => u.Active)
     .OrderBy(u => u.Name)
     .Select(u => u.Name)
-    .ToList();               // Runs the query here
+    .ToList();  // Runs the query here
 ```
 
 </div>
@@ -53,7 +53,9 @@ Without `ToList()` or `ToArray()`, `names` holds only the query. Each `foreach` 
 <div class="pair">
 
 ```ts title="TypeScript"
-const byCountry = Object.groupBy(users, u => u.country);  // ES2024
+// ES2024
+const byCountry =
+  Object.groupBy(users, u => u.country);
 
 const counts = new Map<string, number>();
 for (const word of words) {
@@ -80,7 +82,8 @@ var counts = words.CountBy(w => w)   // .NET 9+
 const ages = new Map<string, number>();
 ages.set("Ana", 30);
 
-const age = ages.get("Bob") ?? 0;   // undefined when missing
+// undefined when missing
+const age = ages.get("Bob") ?? 0;
 const known = ages.has("Ana");
 
 const tags = new Set(["c#", "ts"]);
@@ -91,7 +94,8 @@ tags.add("rust");
 var ages = new Dictionary<string, int>();
 ages["Ana"] = 30;
 
-var age = ages.GetValueOrDefault("Bob");   // 0 when missing
+// 0 when missing
+var age = ages.GetValueOrDefault("Bob");
 var known = ages.ContainsKey("Ana");
 
 var tags = new HashSet<string> { "c#", "ts" };
@@ -122,13 +126,16 @@ const [x, y] = point;
 ```
 
 ```csharp title="C#"
-int[] all = [.. first, .. second];   // C# 12+
-if (all is [var head, .. var rest])  // List pattern, C# 11+
+int[] all = [.. first, .. second];  // C# 12+
+// List pattern, C# 11+
+if (all is [var head, .. var rest])
 {
-    Console.WriteLine($"{head}, then {rest.Length} more");
+    Console.WriteLine(
+        $"{head}, then {rest.Length} more");
 }
 
-var (name, age) = user;     // Records and tuples deconstruct
+// Records and tuples deconstruct
+var (name, age) = user;
 var (x, y) = point;
 ```
 

@@ -12,25 +12,48 @@ Use `int` for whole numbers, `double` for measurements and `decimal` for money, 
 
 ```csharp
 // Integer types
-byte byteValue = 255;                // 8-bit unsigned integer (0 to 255)
-sbyte sbyteValue = -128;             // 8-bit signed integer (-128 to 127)
-short shortValue = -32768;           // 16-bit signed integer (-32,768 to 32,767)
-ushort ushortValue = 65535;          // 16-bit unsigned integer (0 to 65,535)
-int intValue = -2147483648;          // 32-bit signed integer (-2,147,483,648 to 2,147,483,647)
-uint uintValue = 4294967295;         // 32-bit unsigned integer (0 to 4,294,967,295)
-long longValue = -9223372036854775808; // 64-bit signed integer (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807)
-ulong ulongValue = 18446744073709551615; // 64-bit unsigned integer (0 to 18,446,744,073,709,551,615)
+
+// 8-bit unsigned integer (0 to 255)
+byte byteValue = 255;
+
+// 8-bit signed integer (-128 to 127)
+sbyte sbyteValue = -128;
+
+// 16-bit signed integer (-32,768 to 32,767)
+short shortValue = -32768;
+
+// 16-bit unsigned integer (0 to 65,535)
+ushort ushortValue = 65535;
+
+// 32-bit signed integer (-2,147,483,648 to 2,147,483,647)
+int intValue = -2147483648;
+
+// 32-bit unsigned integer (0 to 4,294,967,295)
+uint uintValue = 4294967295;
+
+// 64-bit signed integer
+// (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807)
+long longValue = -9223372036854775808;
+
+// 64-bit unsigned integer (0 to 18,446,744,073,709,551,615)
+ulong ulongValue = 18446744073709551615;
 
 // Integer literals
-int decimalLiteral = 42;             // Decimal (base 10)
-int hexLiteral = 0x2A;               // Hexadecimal (base 16)
-int binaryLiteral = 0b101010;        // Binary (base 2)
-int withSeparator = 1_000_000;       // Digit separator for readability
+int decimalLiteral = 42;        // Decimal (base 10)
+int hexLiteral = 0x2A;          // Hexadecimal (base 16)
+int binaryLiteral = 0b101010;   // Binary (base 2)
+int withSeparator = 1_000_000;  // Digit separator for readability
 
 // Floating point types
-float floatValue = 3.14f;            // 32-bit floating-point (7 significant digits precision)
-double doubleValue = 3.14159265359;  // 64-bit floating-point (15-16 significant digits precision)
-decimal decimalValue = 3.14159265359m; // 128-bit high-precision decimal (28-29 significant digits)
+
+// 32-bit floating-point (7 significant digits precision)
+float floatValue = 3.14f;
+
+// 64-bit floating-point (15-16 significant digits precision)
+double doubleValue = 3.14159265359;
+
+// 128-bit high-precision decimal (28-29 significant digits)
+decimal decimalValue = 3.14159265359m;
 ```
 
 ## Booleans, characters, dates and times
@@ -43,15 +66,17 @@ bool trueValue = true;
 bool falseValue = false;
 
 // Character type
-char charValue = 'A';                // Unicode character
-char unicodeChar = '\u0041';         // Unicode escape sequence for 'A'
-char escapeChar = '\n';              // Newline escape sequence
+char charValue = 'A';         // Unicode character
+char unicodeChar = '\u0041';  // Unicode escape sequence for 'A'
+char escapeChar = '\n';       // Newline escape sequence
 
 // DateTime and TimeSpan
 DateTime now = DateTime.Now;
 DateTime utcNow = DateTime.UtcNow;
-DateOnly today = DateOnly.FromDateTime(DateTime.Today); // Date without time (.NET 6+)
-TimeOnly noon = new TimeOnly(12, 0, 0);                 // Time without date (.NET 6+)
+// Date without time (.NET 6+)
+DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+// Time without date (.NET 6+)
+TimeOnly noon = new TimeOnly(12, 0, 0);
 DateTime specific = new DateTime(2023, 1, 1);
 TimeSpan oneHour = TimeSpan.FromHours(1);
 TimeSpan duration = TimeSpan.FromMinutes(90);
@@ -78,10 +103,11 @@ DateTime defaultDateTime = default;  // 0001-01-01 00:00:00
 A `using` alias gives a short name to any type, including tuples. It goes at the top of the file, with the other `using` directives.
 
 ```csharp
-// Alias any type, including tuples and nullable types (C# 12+, at file top)
-using intptr = nint;               // Native-sized integer
-using uintptr = nuint;             // Unsigned native-sized integer
-using Point = (int X, int Y);      // Tuple alias
+// Alias any type, including tuples and nullable types
+// (C# 12+, at file top)
+using intptr = nint;           // Native-sized integer
+using uintptr = nuint;         // Unsigned native-sized integer
+using Point = (int X, int Y);  // Tuple alias
 
 // nameof with unbound generic types (C# 14+)
 string listName = nameof(List<>);            // "List"
@@ -116,7 +142,8 @@ public static readonly HttpClient SharedClient = new HttpClient();
 // Init-only setter - can only be set during initialization
 public string Id { get; init; } = Guid.NewGuid().ToString();
 
-// Required member (C# 11+) - callers must set it in an object initializer
+// Required member (C# 11+) - callers must set it in an
+// object initializer
 public required string Name { get; init; }
 ```
 

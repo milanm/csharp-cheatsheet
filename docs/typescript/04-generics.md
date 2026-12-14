@@ -7,19 +7,24 @@ Generics use the same angle brackets in both languages. In TypeScript they exist
 <div class="pair">
 
 ```ts title="TypeScript"
-function firstOrUndefined<T>(items: T[]): T | undefined {
+function firstOrUndefined<T>(
+  items: T[]
+): T | undefined {
   return items[0];
 }
 
-const n = firstOrUndefined([1, 2, 3]); // number | undefined
-const s = firstOrUndefined(["a"]);     // string | undefined
+// number | undefined
+const n = firstOrUndefined([1, 2, 3]);
+// string | undefined
+const s = firstOrUndefined(["a"]);
 ```
 
 ```csharp title="C#"
 int? n = FirstOrNull([1, 2, 3]);
 string? s = FirstOrNull(["a"]);
 
-T? FirstOrNull<T>(List<T> items) => items.Count > 0 ? items[0] : default;
+T? FirstOrNull<T>(List<T> items) =>
+    items.Count > 0 ? items[0] : default;
 ```
 
 </div>
@@ -31,7 +36,10 @@ The compiler infers `T` from the arguments in both languages. Watch one detail. 
 <div class="pair">
 
 ```ts title="TypeScript"
-function longest<T extends { length: number }>(a: T, b: T): T {
+function longest<T extends { length: number }>(
+  a: T,
+  b: T
+): T {
   return a.length >= b.length ? a : b;
 }
 
@@ -40,7 +48,8 @@ longest([1, 2], [3]);
 ```
 
 ```csharp title="C#"
-var longer = Longest(new Name("Ana"), new Name("Milan"));
+var longer =
+    Longest(new Name("Ana"), new Name("Milan"));
 
 T Longest<T>(T a, T b) where T : IHasLength =>
     a.Length >= b.Length ? a : b;
@@ -85,11 +94,14 @@ var prices = new Cache<decimal>();
 
 public class Cache<T>
 {
-    private readonly Dictionary<string, T> _items = [];
+    private readonly Dictionary<string, T> _items
+        = [];
 
-    public T? Get(string key) => _items.GetValueOrDefault(key);
+    public T? Get(string key) =>
+        _items.GetValueOrDefault(key);
 
-    public void Set(string key, T value) => _items[key] = value;
+    public void Set(string key, T value) =>
+        _items[key] = value;
 }
 ```
 
@@ -107,7 +119,7 @@ interface User {
   name: string;
 }
 
-type UserKey = keyof User;            // "id" | "name"
+type UserKey = keyof User;  // "id" | "name"
 type FrozenUser = Readonly<User>;
 type UserPatch = Partial<User>;
 
@@ -117,10 +129,13 @@ const key: UserKey = "name";
 ```csharp title="C#"
 var user = new User("1", "Ana");
 
-string key = nameof(User.Name);       // "Name", checked by the compiler
-var renamed = user with { Name = "Milan" };   // A changed copy
+// Checked by the compiler
+string key = nameof(User.Name);  // "Name"
+// A changed copy
+var renamed = user with { Name = "Milan" };
 
-// A record is read-only by default, close to Readonly<User>
+// A record is read-only by default, close to
+// Readonly<User>
 public record User(string Id, string Name);
 ```
 
@@ -138,25 +153,32 @@ C# types can't be computed from other types. For the usual cases there are other
 <div class="pair">
 
 ```ts title="TypeScript"
-// T is gone at run time, so the caller passes a check for one item
+// T is gone at run time, so the caller passes a
+// check for one item
 function isArrayOf<T>(
   value: unknown,
   isItem: (item: unknown) => item is T
 ): value is T[] {
-  return Array.isArray(value) && value.every(isItem);
+  return Array.isArray(value) &&
+    value.every(isItem);
 }
 
-const isText = (x: unknown): x is string => typeof x === "string";
+const isText = (x: unknown): x is string =>
+  typeof x === "string";
 isArrayOf(["Ana"], isText);   // true
 isArrayOf([42], isText);      // false
 ```
 
 ```csharp title="C#"
-bool isIntList = IsListOf<int>(new List<int>());   // true
-bool isTextList = IsListOf<string>(new List<int>()); // false
+bool isIntList =
+    IsListOf<int>(new List<int>());     // true
+bool isTextList =
+    IsListOf<string>(new List<int>());  // false
 
-bool IsListOf<T>(object value) => value is List<T>;
-Console.WriteLine(typeof(List<int>).Name);           // "List`1"
+bool IsListOf<T>(object value) =>
+    value is List<T>;
+// "List`1"
+Console.WriteLine(typeof(List<int>).Name);
 ```
 
 </div>

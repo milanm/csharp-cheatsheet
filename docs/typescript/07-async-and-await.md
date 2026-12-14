@@ -7,8 +7,11 @@ C# had `async` and `await` first, and the model is the same. An `async` function
 <div class="pair">
 
 ```ts title="TypeScript"
-async function getUser(id: string): Promise<User> {
-  const response = await fetch(`/api/users/${id}`);
+async function getUser(
+  id: string
+): Promise<User> {
+  const response =
+    await fetch(`/api/users/${id}`);
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
   }
@@ -17,11 +20,17 @@ async function getUser(id: string): Promise<User> {
 ```
 
 ```csharp title="C#"
-async Task<User> GetUserAsync(HttpClient http, string id)
+async Task<User> GetUserAsync(
+    HttpClient http, string id)
 {
-    // A relative URL needs http.BaseAddress. A status other than 2xx throws HttpRequestException.
-    var user = await http.GetFromJsonAsync<User>($"/api/users/{id}");
-    return user ?? throw new InvalidOperationException($"User {id} not found");
+    // A relative URL needs http.BaseAddress.
+    // A status other than 2xx throws
+    // HttpRequestException.
+    var user = await http.GetFromJsonAsync<User>(
+        $"/api/users/{id}");
+    return user
+        ?? throw new InvalidOperationException(
+            $"User {id} not found");
 }
 ```
 
@@ -43,17 +52,22 @@ const [user, orders] = await Promise.all([
   getOrders(id),
 ]);
 
-const first = await Promise.race([fromCache(), fromApi()]);
+const first = await Promise.race([
+  fromCache(),
+  fromApi(),
+]);
 ```
 
 ```csharp title="C#"
 var userTask = GetUserAsync(http, id);
 var ordersTask = GetOrdersAsync(http, id);
 await Task.WhenAll(userTask, ordersTask);
-var user = await userTask;        // Already done, no extra wait
+// Already done, no extra wait
+var user = await userTask;
 var orders = await ordersTask;
 
-var winner = await Task.WhenAny(FromCacheAsync(), FromApiAsync());
+var winner = await Task.WhenAny(
+    FromCacheAsync(), FromApiAsync());
 var first = await winner;
 ```
 
@@ -85,15 +99,30 @@ const results = await Promise.allSettled([
 ```
 
 ```csharp title="C#"
-Task<int>[] tasks = [Task.FromResult(42), Task.FromException<int>(new Exception("Boom"))];
-string[] results = await Task.WhenAll(tasks.Select(SettleAsync));
+Task<int>[] tasks = [
+    Task.FromResult(42),
+    Task.FromException<int>(
+        new Exception("Boom")),
+];
+string[] results =
+    await Task.WhenAll(tasks.Select(SettleAsync));
 // ["ok: 42", "error: Boom"]
 
-static async Task<string> SettleAsync(Task<int> task)
+static async Task<string> SettleAsync(
+    Task<int> task)
 {
-    try { return $"ok: {await task}"; }
-    catch (OperationCanceledException) { return "canceled"; }
-    catch (Exception ex) { return $"error: {ex.Message}"; }
+    try
+    {
+        return $"ok: {await task}";
+    }
+    catch (OperationCanceledException)
+    {
+        return "canceled";
+    }
+    catch (Exception ex)
+    {
+        return $"error: {ex.Message}";
+    }
 }
 ```
 
@@ -114,8 +143,10 @@ await download(url, controller.signal);
 ```
 
 ```csharp title="C#"
-using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-var response = await http.GetAsync(url, cts.Token);
+using var cts = new CancellationTokenSource(
+    TimeSpan.FromSeconds(5));
+var response =
+    await http.GetAsync(url, cts.Token);
 
 using var manual = new CancellationTokenSource();
 EventHandler onCancel = (_, _) => manual.Cancel();
@@ -126,7 +157,9 @@ try
 }
 finally
 {
-    cancelButton.Click -= onCancel;   // A later click must not reach a disposed source
+    // A later click must not reach
+    // a disposed source
+    cancelButton.Click -= onCancel;
 }
 ```
 
@@ -139,7 +172,8 @@ finally
 <div class="pair">
 
 ```ts title="TypeScript"
-async function* readPages(): AsyncGenerator<Page> {
+async function* readPages():
+    AsyncGenerator<Page> {
   for (let page = 1; ; page++) {
     const result = await fetchPage(page);
     if (result.items.length === 0) return;
@@ -176,7 +210,8 @@ await foreach (var page in ReadPagesAsync())
 In the browser or Node.js, CPU-heavy code blocks everything until it finishes. In .NET, you can move it to another thread with `Task.Run`:
 
 ```csharp
-var report = await Task.Run(() => BuildReport(data));
+var report =
+    await Task.Run(() => BuildReport(data));
 ```
 
 In console and server apps, code after an `await` usually continues on a thread pool thread. In a desktop app, it goes back to the UI thread. Because code after an `await` can run on another thread, two tasks can change the same object at the same time. Use `lock`, `System.Threading.Lock` (.NET 9+), or the types in `System.Collections.Concurrent` for shared state. See [Asynchronous programming](../20-asynchronous-programming.md).

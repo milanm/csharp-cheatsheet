@@ -21,7 +21,8 @@ void SetAge(int age)
 {
     if (age < 0)
     {
-        throw new ArgumentOutOfRangeException(nameof(age), "Age must be positive");
+        throw new ArgumentOutOfRangeException(
+            nameof(age), "Age must be positive");
     }
 }
 
@@ -54,7 +55,9 @@ try {
 ```csharp title="C#"
 try
 {
-    var user = JsonSerializer.Deserialize<User>(text);   // using System.Text.Json;
+    // using System.Text.Json;
+    var user =
+        JsonSerializer.Deserialize<User>(text);
     Console.WriteLine(user?.Name);
 }
 catch (JsonException e)
@@ -81,7 +84,8 @@ finally
 try {
   await download(url);
 } catch (e) {
-  if (e instanceof HttpError && e.status === 404) {
+  if (e instanceof HttpError &&
+      e.status === 404) {
     console.log("Not found");
   } else {
     throw e;
@@ -90,13 +94,15 @@ try {
 ```
 
 ```csharp title="C#"
+// HttpStatusCode needs: using System.Net;
 try
 {
     await client.GetStringAsync(url);
 }
-catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.NotFound)
+catch (HttpRequestException e)
+    when (e.StatusCode == HttpStatusCode.NotFound)
 {
-    Console.WriteLine("Not found");   // using System.Net;
+    Console.WriteLine("Not found");
 }
 ```
 
@@ -167,7 +173,8 @@ catch (HttpRequestException)
 <div class="pair">
 
 ```ts title="TypeScript"
-// TypeScript 5.2+, with "esnext.disposable" in lib in tsconfig.json
+// TypeScript 5.2+, with "esnext.disposable"
+// in lib in tsconfig.json
 {
   using file = openLog("log.txt");
   file.write("started");

@@ -27,7 +27,7 @@ Console.WriteLine(user?.Name ?? "unknown");
 
 </div>
 
-`User?` means "a `User` or `null`". Without the `?`, the compiler warns when a `null` can end up in the variable. New .NET projects turn this on with `<Nullable>enable</Nullable>` in the project file. The checks are warnings. To make them stop the build, as `tsc` does, add `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`.
+`User?` means "a `User` or `null`". Without the `?`, the compiler warns when a `null` can end up in the variable. New .NET projects turn this on with `<Nullable>enable</Nullable>` in the project file. The checks are warnings. To make them stop the build, as `tsc` does, add `<WarningsAsErrors>nullable</WarningsAsErrors>`.
 
 ## No truthiness
 
@@ -91,7 +91,11 @@ public class Options
 <div class="pair">
 
 ```ts title="TypeScript"
-function connect(host: string, port = 443, timeout?: number) {
+function connect(
+  host: string,
+  port = 443,
+  timeout?: number
+) {
   // ...
 }
 
@@ -101,14 +105,18 @@ connect("example.com", undefined, 30);
 ```
 
 ```csharp title="C#"
-void Connect(string host, int port = 443, int? timeout = null)
+void Connect(
+    string host,
+    int port = 443,
+    int? timeout = null)
 {
     // ...
 }
 
 Connect("example.com");
 Connect("example.com", 8080);
-Connect("example.com", timeout: 30);   // Named argument
+// Named argument
+Connect("example.com", timeout: 30);
 ```
 
 </div>
@@ -120,13 +128,13 @@ Named arguments let you skip parameters in the middle, so you never pass a place
 <div class="pair">
 
 ```ts title="TypeScript"
-let count: number;          // undefined until assigned
+let count: number;  // undefined until assigned
 const settings = loadSettings();
 settings.theme ??= "dark";
 ```
 
 ```csharp title="C#"
-int count = default;        // 0
+int count = default;  // 0
 var settings = LoadSettings();
 settings.Theme ??= "dark";
 ```
@@ -141,12 +149,14 @@ Fields start at their default value: `0` for numbers, `false` for `bool`, and `n
 
 ```ts title="TypeScript"
 if (customer) {
-  customer.order = order;   // No ?. on the left side
+  // No ?. on the left side
+  customer.order = order;
 }
 ```
 
 ```csharp title="C#"
-customer?.Order = order;    // C# 14+: runs only if customer is not null
+// C# 14+: runs only if customer is not null
+customer?.Order = order;
 ```
 
 </div>

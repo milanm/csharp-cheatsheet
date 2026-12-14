@@ -1,0 +1,51 @@
+---
+// Starlight's page title, plus a visible path on track pages ("C# for TypeScript
+// developers / Generics"), so a reader who lands from search sees where they are.
+// Wired up in astro.config.mjs under components.
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { tracks } from "../../scripts/docs-model.mjs";
+
+const id = Astro.locals.starlightRoute.entry.id;
+const track = tracks.find((t) => id.startsWith(`${t.folder}/`));
+const title = Astro.locals.starlightRoute.entry.data.title;
+---
+
+{
+  track && (
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href={`/${track.folder}/`}>{track.label}</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">{title}</span>
+    </nav>
+  )
+}
+<Default />
+
+<script>
+  // Desktop: bring the current page's sidebar link into view when it is below the fold.
+  const link = document.querySelector<HTMLElement>('#starlight__sidebar a[aria-current="page"]');
+  const pane = link?.closest<HTMLElement>(".sidebar-pane");
+  if (link && pane && link.offsetParent !== null) {
+    const top = link.getBoundingClientRect().top - pane.getBoundingClientRect().top;
+    if (top < 0 || top > pane.clientHeight - 40) pane.scrollTop += top - pane.clientHeight / 2;
+  }
+</script>
+
+<style>
+  .crumb {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    color: var(--sl-color-gray-2);
+  }
+  .crumb a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .crumb a:hover,
+  .crumb a:focus-visible {
+    text-decoration: underline;
+  }
+  .crumb + :global(h1) {
+    margin-top: 0.25rem;
+  }
+</style>

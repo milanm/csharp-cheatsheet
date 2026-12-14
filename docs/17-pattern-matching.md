@@ -85,7 +85,8 @@ string GetQuadrant(int x, int y) => (x, y) switch
 // 'and', 'or', and 'not' patterns (C# 9.0+)
 if (person is { Age: > 20 and < 30, Name: "Alice" or "Bob" })
 {
-    Console.WriteLine("Person is between 20-30 and named Alice or Bob");
+    Console.WriteLine(
+        "Person is between 20-30 and named Alice or Bob");
 }
 
 // In switch expression
@@ -107,14 +108,16 @@ string CheckValue(int value) => value switch
 // List pattern in C# 11
 var numbers = new[] { 1, 2, 3, 4 };
 
-bool IsFirstTwoPositive(int[] numbers) => numbers is [> 0, > 0, ..];
+bool IsFirstTwoPositive(int[] numbers) =>
+    numbers is [> 0, > 0, ..];
 
 string DescribeArray(int[] arr) => arr switch
 {
     [] => "Empty array",
     [var single] => $"Single item: {single}",
     [var first, var second] => $"Two items: {first}, {second}",
-    [var first, .. var middle, var last] => $"Multiple items, starts with {first}, ends with {last}",
+    [var first, .. var middle, var last] =>
+        $"Multiple items, starts with {first}, ends with {last}",
     _ => "Unknown pattern"
 };
 ```
@@ -146,19 +149,23 @@ double Area(Shape shape) => shape switch
 {
     Circle(var r) => Math.PI * r * r,
     Square(var s) => s * s,
-    // No warning and no default arm: the compiler knows these are all the cases
+    // No warning and no default arm: the compiler knows these
+    // are all the cases
 };
 
-Pet pet = new Dog("Rex");            // Implicit conversion from each case type
+// Implicit conversion from each case type
+Pet pet = new Dog("Rex");
 
 string name = pet switch
 {
     Dog d => d.Name,
     Cat c => c.Name,
-    Bird b => b.Name,                // Exhaustive: adding a case type breaks this switch
+    // Exhaustive: adding a case type breaks this switch
+    Bird b => b.Name,
 };
 
-// Closed hierarchy: 'closed' implies abstract; derived types must be in this assembly
+// Closed hierarchy: 'closed' implies abstract; derived types
+// must be in this assembly
 public closed record class Shape;
 public record class Circle(double Radius) : Shape;
 public record class Square(double Side) : Shape;
@@ -178,23 +185,29 @@ A union has a few more rules:
 ```csharp
 // Uses Pet and pet from the example above
 
-// The compiler generates a struct with a Value property of type object?
-Pet nobody = default;                          // A default union holds null
+// The compiler generates a struct with a Value property of
+// type object?
+Pet nobody = default;  // A default union holds null
 string label = nobody switch
 {
     Dog d => d.Name,
     Cat c => c.Name,
     Bird b => b.Name,
-    null => "no pet",                          // Without this arm, null throws SwitchExpressionException
+    // Without this arm, null throws SwitchExpressionException
+    null => "no pet",
 };
 
 // Type patterns test the contents, not the union itself
 bool isRex = pet is Dog { Name: "Rex" };
 
-// Case types can be any type: classes, structs, records, interfaces, primitives
-public union IntOrString(int, string);         // Value-type cases are boxed
+// Case types can be any type: classes, structs, records,
+// interfaces, primitives
 
-// A union can have a body, but no instance fields or auto-properties
+// Value-type cases are boxed
+public union IntOrString(int, string);
+
+// A union can have a body, but no instance fields or
+// auto-properties
 public record class Meters(double Value);
 public record class Feet(double Value);
 
@@ -204,7 +217,8 @@ public union Length(Meters, Feet)
     {
         Meters m => m.Value,
         Feet f => f.Value * 0.3048,
-        null => throw new InvalidOperationException("Length has no value"),
+        null => throw new InvalidOperationException(
+            "Length has no value"),
     };
 }
 ```

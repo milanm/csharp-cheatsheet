@@ -56,7 +56,8 @@ public class Person
     // Methods
     public void Introduce()
     {
-        Console.WriteLine($"Hello, my name is {Name} and I'm {Age} years old.");
+        Console.WriteLine(
+            $"Hello, my name is {Name} and I'm {Age} years old.");
     }
     
     public string GetDescription() => $"{Name}, {Age} years old";
@@ -106,8 +107,9 @@ public struct Point
     public override string ToString() => $"({X}, {Y})";
 }
 
-// Readonly struct (C# 7.2+) - the compiler enforces immutability and avoids
-// defensive copies when the struct is passed by 'in' or 'ref readonly'
+// Readonly struct (C# 7.2+) - the compiler enforces immutability
+// and avoids defensive copies when the struct is passed by 'in'
+// or 'ref readonly'
 public readonly struct Money(decimal amount, string currency)
 {
     public decimal Amount { get; } = amount;
@@ -134,7 +136,8 @@ var person3 = person1 with { Age = 31 };
 // Positional record (concise syntax)
 public record Person(string FirstName, string LastName, int Age);
 
-// Records can also be defined with standard syntax for more flexibility
+// Records can also be defined with standard syntax for more
+// flexibility
 public record Employee
 {
     public string FirstName { get; init; }
@@ -151,10 +154,12 @@ public record Employee
 Record structs combine the value semantics of structs with the special features of records.
 
 ```csharp
-// Record struct - positional properties are get/set (mutable) by default
+// Record struct - positional properties are get/set (mutable)
+// by default
 public record struct Point(double X, double Y);
 
-// Readonly record struct - positional properties become get/init, the usual choice
+// Readonly record struct - positional properties become
+// get/init, the usual choice
 public readonly record struct ImmutablePoint(double X, double Y);
 
 // Mutable record struct with explicit members
@@ -178,7 +183,9 @@ public interface IShape
     double Area { get; }
     double Perimeter { get; }
     void Draw();
-    string GetDescription() => $"Shape with area {Area} and perimeter {Perimeter}"; // Default implementation (C# 8.0+)
+    // Default implementation (C# 8.0+)
+    string GetDescription() =>
+        $"Shape with area {Area} and perimeter {Perimeter}";
 }
 
 // Implementing an interface
@@ -199,8 +206,10 @@ public class Circle : IShape
         Console.WriteLine("Drawing a circle");
     }
     
-    // Provide your own implementation instead of the interface default
-    public string GetDescription() => $"Circle with radius {Radius}";
+    // Provide your own implementation instead of the
+    // interface default
+    public string GetDescription() =>
+        $"Circle with radius {Radius}";
 }
 ```
 
@@ -215,9 +224,11 @@ public interface ILogger
     void LogError(string message) => Log($"ERROR: {message}");
     void LogWarning(string message) => Log($"WARNING: {message}");
     
-    // Static method in interface (C# 8+). From C# 15, non-virtual static members also
-    // compile for runtimes without default interface methods, such as .NET Framework
-    static string FormatMessage(string level, string message) => $"[{level}] {message}";
+    // Static method in interface (C# 8+). From C# 15, non-virtual
+    // static members also compile for runtimes without default
+    // interface methods, such as .NET Framework
+    static string FormatMessage(string level, string message) =>
+        $"[{level}] {message}";
 }
 
 // Implement only required methods
@@ -250,9 +261,11 @@ DayOfWeek parsed = Enum.Parse<DayOfWeek>("Friday");
 bool success = Enum.TryParse("Sunday", out DayOfWeek result);
 
 // Using flags
-Permissions userPermissions = Permissions.Read | Permissions.Write;
+Permissions userPermissions =
+    Permissions.Read | Permissions.Write;
 bool canRead = userPermissions.HasFlag(Permissions.Read); // true
-bool canExecute = userPermissions.HasFlag(Permissions.Execute); // false
+bool canExecute =
+    userPermissions.HasFlag(Permissions.Execute); // false
 
 // Basic enum
 public enum DayOfWeek
@@ -320,7 +333,8 @@ Console.WriteLine($"Min: {result.Min}, Max: {result.Max}");
 // Tuple as method parameter
 void ProcessData((string Name, int Age) person)
 {
-    Console.WriteLine($"Processing data for {person.Name}, {person.Age}");
+    Console.WriteLine(
+        $"Processing data for {person.Name}, {person.Age}");
 }
 ```
 
@@ -348,7 +362,9 @@ string? nullableString = null;
 string nonNullableString = "Hello"; // Cannot be null
 
 // Null-conditional operator
-int? length = nullableString?.Length; // null if nullableString is null
+
+// null if nullableString is null
+int? length = nullableString?.Length;
 
 // Null-coalescing assignment (C# 8.0+)
 nullableString ??= "Default";

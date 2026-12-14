@@ -41,7 +41,8 @@ Using directives specify which namespaces are referenced in your code, allowing 
 
 ```csharp
 // Global using (C# 10.0+), applies to every file in the project.
-// Many projects keep them together in one file, such as GlobalUsings.cs.
+// Many projects keep them together in one file, such as
+// GlobalUsings.cs.
 // Global using directives come before all other using directives.
 global using System;
 global using System.Collections.Generic;
@@ -84,11 +85,13 @@ namespace MyApp.Services;
 // File-scoped type - only accessible within this file
 file class UserValidator
 {
-    public bool Validate(User user) => !string.IsNullOrEmpty(user.Name);
+    public bool Validate(User user) =>
+        !string.IsNullOrEmpty(user.Name);
 }
 
-// A public class can use the file-scoped type inside its method bodies.
-// It can't use it as the type of a field, property, parameter or return value.
+// A public class can use the file-scoped type inside its method
+// bodies. It can't use it as the type of a field, property,
+// parameter or return value.
 public class UserService
 {
     public bool RegisterUser(User user)
@@ -148,14 +151,22 @@ public partial class Customer
     }
 }
 
-// Partial members: one defining declaration, one implementing declaration
+// Partial members: one defining declaration, one implementing
+// declaration
 // File: Settings.cs (hand-written)
 public partial class Settings
 {
-    public partial string ConnectionString { get; set; }   // Partial property (C# 13+)
-    public partial Settings(string path);                   // Partial constructor (C# 14+)
-    public partial event EventHandler? Changed;             // Partial event (C# 14+)
-    private partial void OnLoaded();                        // Partial method
+    // Partial property (C# 13+)
+    public partial string ConnectionString { get; set; }
+
+    // Partial constructor (C# 14+)
+    public partial Settings(string path);
+
+    // Partial event (C# 14+)
+    public partial event EventHandler? Changed;
+
+    // Partial method
+    private partial void OnLoaded();
 }
 
 // File: Settings.g.cs (typically generated)
@@ -165,16 +176,19 @@ public partial class Settings
     public partial string ConnectionString
     {
         get => _connectionString;
-        set => _connectionString = value ?? throw new ArgumentNullException(nameof(value));
+        set => _connectionString = value
+            ?? throw new ArgumentNullException(nameof(value));
     }
 
-    // Only the implementing declaration may include a this(...) or base(...) initializer
+    // Only the implementing declaration may include a this(...)
+    // or base(...) initializer
     public partial Settings(string path)
     {
         ConnectionString = File.ReadAllText(path);
     }
 
-    // The implementing declaration of an event must have add and remove
+    // The implementing declaration of an event must have add
+    // and remove
     public partial event EventHandler? Changed
     {
         add => _changed += value;
@@ -194,12 +208,23 @@ Access modifiers control the visibility and accessibility of types and type memb
 // Access modifiers
 public class AccessModifierDemo
 {
-    public int PublicField;                        // Accessible from anywhere
-    private int _privateField;                     // Accessible only within the class
-    protected int ProtectedField;                  // Accessible within the class and derived classes
-    internal int InternalField;                    // Accessible within the same assembly
-    protected internal int ProtectedInternalField; // Accessible within the same assembly or derived classes
-    private protected int PrivateProtectedField;   // Accessible within the same assembly from derived classes
+    // Accessible from anywhere
+    public int PublicField;
+
+    // Accessible only within the class
+    private int _privateField;
+
+    // Accessible within the class and derived classes
+    protected int ProtectedField;
+
+    // Accessible within the same assembly
+    internal int InternalField;
+
+    // Accessible within the same assembly or derived classes
+    protected internal int ProtectedInternalField;
+
+    // Accessible within the same assembly from derived classes
+    private protected int PrivateProtectedField;
 }
 ```
 
@@ -230,8 +255,9 @@ public class PropertyDemo
         set { _age = value < 0 ? 0 : value; }
     }
 
-    // The field keyword (C# 14+) - same thing without declaring the backing field.
-    // 'field' refers to the compiler-generated backing field and is only valid inside accessors.
+    // The field keyword (C# 14+) - same thing without declaring
+    // the backing field. 'field' refers to the compiler-generated
+    // backing field and is only valid inside accessors.
     public int Hours
     {
         get;
@@ -241,7 +267,8 @@ public class PropertyDemo
     // Lazy initialization with field
     public string DisplayName => field ??= ComputeDisplayName();
 
-    // If the type already has a member named 'field', use @field or this.field to reach it
+    // If the type already has a member named 'field', use @field
+    // or this.field to reach it
     
     // Expression-bodied property (C# 6.0+)
     public bool IsAdult => Age >= 18;
@@ -284,7 +311,8 @@ The SDK reads the rest of a `#:` line as the directive's value, so a comment on 
 
 ```csharp
 #!/usr/bin/env -S dotnet --
-// NuGet package reference. Without central package management, give a version or @* for the latest.
+// NuGet package reference. Without central package management,
+// give a version or @* for the latest.
 #:package Spectre.Console@0.49.1
 // Use a different SDK, for example for a minimal API
 #:sdk Microsoft.NET.Sdk.Web
@@ -302,7 +330,8 @@ AnsiConsole.MarkupLine("[green]Hello from a file-based app[/]");
 
 ```bash
 dotnet run app.cs            # Build and run
-chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
+# Run directly on Linux/macOS via the shebang line
+chmod +x app.cs && ./app.cs
 dotnet project convert app.cs
 ```
 

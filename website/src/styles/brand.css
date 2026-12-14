@@ -10,8 +10,8 @@
   --sl-font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
 
   /* Type scale. Body 17px, nothing in the interface under 14px. */
-  --sl-text-2xs: 0.8125rem;  /* 13px, only the Ctrl K hint */
-  --sl-text-xs: 0.875rem;    /* 14px, table of contents */
+  --sl-text-2xs: 0.875rem;   /* 14px, only the Ctrl K hint */
+  --sl-text-xs: 0.9375rem;   /* 15px, table of contents, badges */
   --sl-text-sm: 0.9375rem;   /* 15px, sidebar, footer */
   --sl-text-body: 1.0625rem; /* 17px, text */
   --sl-text-code: 0.9375rem; /* 15px, code blocks */
@@ -101,8 +101,8 @@ h1#_top {
   --sl-shadow-lg: none;
 }
 
-/* Tables: rows divided by lines, no zebra fill. Starlight keeps wide tables
-   scrollable inside their own box, so the page never gets wider than the screen. */
+/* Tables: rows divided by lines, no zebra fill. On wide screens Starlight keeps a
+   wide table scrollable inside its own box; on phones the cells wrap (see below). */
 .sl-markdown-content :is(th, td) {
   border-inline: 0;
   border-bottom-color: var(--tw-line);
@@ -308,6 +308,18 @@ main:has(.pair) {
   --ec-frm-edTabBarBrdCol: var(--tw-line);
   --ec-frm-trmTtbBrdBtmCol: var(--tw-line);
 }
+/* Titled code blocks: the title bar is as tall as the copy button needs, and the
+   button sits in it, so on touch screens (where it always shows) it covers no code. */
+.expressive-code .frame.has-title:not(.is-terminal) .header {
+  min-height: 2.75rem;
+}
+.expressive-code .frame.is-terminal .header {
+  min-height: 2.75rem;
+  align-items: center;
+}
+.expressive-code .frame:is(.has-title, .is-terminal) .copy {
+  inset-block-start: calc(1px + 0.125rem);
+}
 /* Phones: code runs edge to edge, so a few more characters fit per line. */
 @media (max-width: 49.99em) {
   .sl-markdown-content .expressive-code {
@@ -319,10 +331,9 @@ main:has(.pair) {
   }
 }
 
-/* C# version history: the "What am I missing?" picker. Flat, divided by lines. */
+/* C# version history: the "What am I missing?" picker. Flat, no line under the heading. */
 .sl-markdown-content .cv-picker {
-  border-block: 1px solid var(--tw-line);
-  padding-block: 1rem;
+  padding-bottom: 0.25rem;
 }
 .sl-markdown-content .cv-picker > * {
   margin-top: 0;
@@ -351,11 +362,11 @@ main:has(.pair) {
   margin-top: 0;
 }
 .sl-markdown-content .cv-picker select,
-.sl-markdown-content .cv-picker button {
+.sl-markdown-content .cv-share button {
   font: inherit;
   font-weight: 500;
   color: var(--sl-color-white);
-  background: transparent;
+  background-color: transparent;
   /* Controls need 3:1 against the page, so their border is darker than the divider lines. */
   border: 1px solid var(--sl-color-gray-3);
   border-radius: 6px;
@@ -364,16 +375,30 @@ main:has(.pair) {
   max-width: 100%;
 }
 :root[data-theme="light"] .sl-markdown-content .cv-picker select,
-:root[data-theme="light"] .sl-markdown-content .cv-picker button {
+:root[data-theme="light"] .sl-markdown-content .cv-share button {
   border-color: var(--sl-color-gray-4);
 }
 .sl-markdown-content .cv-picker select option {
   color: initial;
 }
-.sl-markdown-content .cv-picker button {
+/* Our own arrow, with room on its right: the browser's arrow sat against the border. */
+.sl-markdown-content .cv-picker select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23C0C2C7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 0.75rem 0.5rem;
   cursor: pointer;
 }
-.sl-markdown-content .cv-picker button:hover,
+:root[data-theme="light"] .sl-markdown-content .cv-picker select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23545861' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.sl-markdown-content .cv-share button {
+  cursor: pointer;
+}
+.sl-markdown-content .cv-share button:hover,
 .sl-markdown-content .cv-picker select:hover {
   border-color: var(--sl-color-accent);
 }
@@ -381,39 +406,108 @@ main:has(.pair) {
   font-weight: 600;
   color: var(--sl-color-white);
 }
-.sl-markdown-content .cv-missing:empty {
-  display: none;
-}
-.sl-markdown-content .cv-row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: 0;
-  padding-block: 0.5rem;
-  border-top: 1px solid var(--tw-line);
-}
-.sl-markdown-content .cv-row p {
-  margin: 0;
-}
 .sl-markdown-content .cv-version {
   align-self: start;
   font-weight: 700;
   text-decoration: none;
 }
-/* "All versions": the same rows as the picker, with the date under the version. */
+/* The list of versions: the picker hides the rows outside its range. */
+.sl-markdown-content .cv-overview[hidden] {
+  display: none;
+}
+/* A line between the visible rows and one under the list; the line above is the
+   bottom of "Not sure which version you use?". */
+.sl-markdown-content .cv-overview {
+  border-bottom: 1px solid var(--tw-line);
+}
 .sl-markdown-content .cv-overview .cv-row {
+  display: grid;
   grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0;
+  border-top: 0;
+  padding-block: 0.75rem;
+}
+/* After the grid rule, so the rows the picker hides stay hidden. */
+.sl-markdown-content .cv-overview .cv-row[hidden] {
+  display: none;
+}
+.sl-markdown-content .cv-overview .cv-row:not([hidden]) ~ .cv-row:not([hidden]) {
+  border-top: 1px solid var(--tw-line);
+}
+/* One feature per line, no underline until hover; two columns where they fit. */
+.sl-markdown-content .cv-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content .cv-features li {
+  margin: 0 0 0.3rem;
+  break-inside: avoid;
+}
+.sl-markdown-content .cv-features a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+.sl-markdown-content .cv-features a {
+  text-decoration: none;
+}
+.sl-markdown-content .cv-features a:hover,
+.sl-markdown-content .cv-features a:focus-visible {
+  text-decoration: underline;
+}
+/* Rarely needed features come last in a version, in a quieter color. */
+.sl-markdown-content .cv-features .cv-quiet a {
+  color: var(--sl-color-gray-2);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-gray-4);
+}
+@media (min-width: 50rem) {
+  .sl-markdown-content .cv-features {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+/* "Not sure which version you use?": the defaults table, closed until asked for.
+   Lines above and below, none on the side (Starlight draws one there). */
+.sl-markdown-content .cv-defaults {
+  border: 0;
+  border-block: 1px solid var(--tw-line);
+  padding: 0;
+}
+.sl-markdown-content .cv-defaults[open] {
+  padding-bottom: 0.75rem;
+}
+.sl-markdown-content .cv-defaults summary {
+  padding-block: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content .cv-defaults[open] summary {
+  margin-bottom: 0.75rem;
+}
+.sl-markdown-content .cv-result[hidden],
+.sl-markdown-content .cv-share[hidden] {
+  display: none;
+}
+/* The result sits on the list: one line under the result, none above the first row. */
+.sl-markdown-content .cv-result {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--tw-line);
+}
+.sl-markdown-content .cv-result + .cv-overview,
+.sl-markdown-content .cv-defaults + .cv-overview {
+  margin-top: 0;
 }
 .sl-markdown-content .cv-overview .cv-row > div {
   display: flex;
   flex-direction: column;
 }
-.sl-markdown-content .cv-overview .cv-row:last-child {
-  border-bottom: 1px solid var(--tw-line);
-}
 .sl-markdown-content .cv-meta {
   margin-top: 0;
-  font-size: var(--sl-text-sm);
+  font-size: 0.9375rem;
   line-height: 1.4;
   color: var(--sl-color-gray-3);
 }
@@ -423,21 +517,244 @@ main:has(.pair) {
     gap: 0.25rem;
   }
 }
-/* Milan's verdict on a feature, shown only once he approves it. */
-.sl-markdown-content .cv-verdict .cv-pill {
-  display: inline-block;
-  margin-inline-end: 0.4rem;
-  padding: 0.05rem 0.55rem;
-  border-radius: 999px;
-  font-size: var(--sl-text-sm);
-  font-weight: 600;
-  border: 1px solid currentColor;
+/* Milan's verdict on a feature, shown only once he approves it: a bold colored word. */
+.sl-markdown-content .cv-word { font-weight: 700; }
+.sl-markdown-content .cv-word.cv-use { color: #1f7a4d; }
+.sl-markdown-content .cv-word.cv-careful { color: #9a5b00; }
+.sl-markdown-content .cv-word.cv-rare { color: var(--sl-color-gray-2); }
+:root:not([data-theme="light"]) .sl-markdown-content .cv-word.cv-use { color: #6fd3a0; }
+:root:not([data-theme="light"]) .sl-markdown-content .cv-word.cv-careful { color: #f2b85c; }
+
+/* One row per feature: a chevron, the name and the verdict, one sentence under them.
+   Rows are divided by lines; an open row shows the note and the code under the text. */
+.sl-markdown-content details.cv-feature {
+  border: 0;
+  border-top: 1px solid var(--tw-line);
+  padding: 0;
 }
-.sl-markdown-content .cv-pill.cv-use { color: #1f7a4d; }
-.sl-markdown-content .cv-pill.cv-careful { color: #9a5b00; }
-.sl-markdown-content .cv-pill.cv-rare { color: var(--sl-color-gray-3); }
-:root:not([data-theme="light"]) .sl-markdown-content .cv-pill.cv-use { color: #6fd3a0; }
-:root:not([data-theme="light"]) .sl-markdown-content .cv-pill.cv-careful { color: #f2b85c; }
-.sl-markdown-content .cv-share {
+.sl-markdown-content details.cv-feature + details.cv-feature {
+  margin-top: 0;
+}
+.sl-markdown-content details.cv-feature:not(:has(+ details.cv-feature)) {
+  border-bottom: 1px solid var(--tw-line);
+}
+.sl-markdown-content details.cv-feature > summary {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  margin: 0;
+  padding: 0.85rem 0;
+  min-height: 2.75rem;
+  font-weight: 400;
+  color: var(--sl-color-gray-2);
+}
+.sl-markdown-content details.cv-feature > summary::before {
+  grid-row: 1 / span 2;
+  margin: 0.2rem 0 0;
+  color: var(--sl-color-gray-3);
+}
+.sl-markdown-content details.cv-feature > summary > * {
+  grid-column: 2;
+  margin: 0;
+}
+.sl-markdown-content .cv-fhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+.sl-markdown-content .cv-fhead > * {
+  margin: 0;
+}
+.sl-markdown-content .cv-fhead h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content details.cv-feature > summary:hover h3,
+.sl-markdown-content details.cv-feature > summary:focus-visible h3 {
+  color: var(--sl-color-text-accent);
+}
+.sl-markdown-content .cv-fsum {
+  display: block;
+  margin-top: 0.2rem;
+}
+.sl-markdown-content details.cv-feature[open] > summary {
+  margin-bottom: 0;
+}
+.sl-markdown-content details.cv-feature[open] {
+  padding-bottom: 1rem;
+}
+.sl-markdown-content details.cv-feature > :not(summary) {
+  margin-top: 0.75rem;
+}
+.sl-markdown-content details.cv-feature > summary + * {
+  margin-top: 0;
+}
+/* The open text lines up with the summary text, where the column is wide enough
+   for 66-character code lines with the indent. */
+@media (min-width: 78rem) {
+  .sl-markdown-content details.cv-feature > :not(summary) {
+    margin-inline-start: 1.75rem;
+  }
+}
+
+
+/* Home page: the PDF preview shows the top of the page; the download is a button. */
+.sl-markdown-content .home-preview img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top;
+}
+.sl-markdown-content .home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.sl-markdown-content .home-actions > * {
+  margin-top: 0;
+}
+.sl-markdown-content .home-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  background: var(--sl-color-accent);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  text-decoration: none;
+}
+:root[data-theme="light"] .sl-markdown-content .home-button {
+  color: var(--sl-color-black);
+}
+/* The dark theme's accent is too light for white text (4.4:1), so the button keeps
+   the light theme's purple (6.2:1). */
+:root:not([data-theme="light"]) .sl-markdown-content .home-button:not(:hover) {
+  background: #6a3fe0;
+}
+:root .sl-markdown-content .home-button:hover {
+  background: var(--sl-color-accent-high);
+  color: var(--sl-color-black);
+}
+
+/* Search: one flat surface with results divided by lines, not cards on gray. */
+site-search dialog {
+  background-color: var(--sl-color-bg);
+}
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+#starlight__search .pagefind-ui__result-nested {
+  background-color: transparent;
+}
+#starlight__search .pagefind-ui__result-inner {
+  gap: 0;
+}
+#starlight__search .pagefind-ui__result-inner > * {
+  border-radius: 0;
+}
+#starlight__search .pagefind-ui__results > * + * {
+  margin-top: 0;
+}
+#starlight__search .pagefind-ui__result {
+  border-top: 1px solid var(--tw-line);
+}
+#starlight__search .pagefind-ui__results > :last-child {
+  border-bottom: 1px solid var(--tw-line);
+}
+
+/* Previous and next: divided by a line, no boxes. */
+.pagination-links {
+  border-top: 1px solid var(--tw-line);
+}
+.pagination-links a {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1rem 0;
+}
+.pagination-links a .link-title {
+  font-size: 1.25rem;
+}
+
+/* Phones: heading link icons in a quiet color (they always show without hover),
+   and sidebar links and header buttons big enough to tap. */
+@media (hover: none) {
+  .sl-markdown-content .sl-anchor-link {
+    color: var(--sl-color-gray-4);
+  }
+}
+@media (max-width: 49.99em) {
+  .sidebar-content a {
+    padding-block: 0.7rem;
+  }
+  .sidebar-content summary {
+    min-height: 2.75rem;
+  }
+  :root {
+    --sl-menu-button-size: 2.75rem;
+  }
+  .sl-menu-button {
+    align-items: center;
+    justify-content: center;
+  }
+  site-search button[data-open-modal] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+/* Inline code inside a link takes the link color, so the whole link reads as one. */
+.sl-markdown-content a code {
+  color: inherit;
+}
+/* Phones: tables fit the screen. Cells wrap, long code included, instead of
+   the table scrolling sideways with its last column out of sight. */
+@media (max-width: 49.99em) {
+  .sl-markdown-content table {
+    display: table;
+    width: 100%;
+    table-layout: auto;
+  }
+  .sl-markdown-content :is(th, td) {
+    padding: 0.6rem 0.5rem;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .sl-markdown-content :is(th, td) code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sl-markdown-content th,
+  .sl-markdown-content .version-map td:nth-child(n + 2):nth-child(-n + 3) {
+    white-space: normal;
+  }
+  /* The version map has the most columns; on the narrowest phones it scrolls in its box. */
+  .sl-markdown-content .version-map {
+    overflow-x: auto;
+  }
+}
+@media (max-width: 23rem) {
+  .sl-markdown-content .version-map :is(th, td) {
+    padding-inline: 0.3rem;
+  }
+}
+
+/* Search: the result count, excerpts and "Load more" at 15px, not 12.8px. */
+#starlight__search :is(.pagefind-ui__message, .pagefind-ui__result-excerpt, .pagefind-ui__button) {
   font-size: var(--sl-text-sm);
+}
+/* Just above the phone layout the header has no room for the Ctrl K hint. */
+@media (min-width: 50rem) and (max-width: 55rem) {
+  site-search button[data-open-modal] kbd {
+    display: none;
+  }
+}
+/* Laptops at 1152 to 1344px: a narrower sidebar leaves room for 66-character code lines. */
+@media (min-width: 72rem) and (max-width: 84rem) {
+  :root {
+    --sl-sidebar-width: 16rem;
+  }
 }

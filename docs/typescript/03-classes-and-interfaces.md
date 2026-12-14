@@ -37,7 +37,8 @@ public class Account(string owner)
 
     public string Owner { get; } = owner;
 
-    public void Deposit(decimal amount) => _balance += amount;
+    public void Deposit(decimal amount) =>
+        _balance += amount;
 
     public decimal Total => _balance;
 }
@@ -77,9 +78,9 @@ public class Product
     public decimal Price
     {
         get;
-        set => field = value >= 0
-            ? value
-            : throw new ArgumentOutOfRangeException(nameof(value));
+        set => field = value >= 0 ? value :
+            throw new ArgumentOutOfRangeException(
+                nameof(value));
     }
 }
 ```
@@ -130,7 +131,8 @@ public interface IShape
 // The class must name the interface
 public class Circle(double radius) : IShape
 {
-    public double Area() => Math.PI * radius * radius;
+    public double Area() =>
+        Math.PI * radius * radius;
 }
 ```
 
@@ -173,7 +175,8 @@ public abstract class Animal(string name)
 
     public abstract string Sound();
 
-    public string Describe() => $"{Name} says {Sound()}";
+    public string Describe() =>
+        $"{Name} says {Sound()}";
 }
 
 public class Dog(string name) : Animal(name)

@@ -25,7 +25,9 @@ XML documentation comments can include various tags to document parameters, retu
 /// <param name="a">First integer</param>
 /// <param name="b">Second integer</param>
 /// <returns>The sum of the two integers</returns>
-/// <exception cref="OverflowException">Thrown when the sum is too large</exception>
+/// <exception cref="OverflowException">
+/// Thrown when the sum is too large
+/// </exception>
 public int Add(int a, int b) => a + b;
 ```
 

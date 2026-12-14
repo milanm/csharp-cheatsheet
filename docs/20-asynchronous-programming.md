@@ -20,7 +20,8 @@ Don't use it for **CPU-bound operations**. For computationally intensive work, u
 ## Async and await basics
 
 ```csharp
-// Create one HttpClient and reuse it. A new client per request can run out of sockets.
+// Create one HttpClient and reuse it. A new client per request
+// can run out of sockets.
 // In ASP.NET Core, get clients from IHttpClientFactory instead.
 private static readonly HttpClient client = new HttpClient();
 
@@ -39,7 +40,8 @@ public async Task ProcessDataAsync()
     Console.WriteLine("Starting data download...");
     
     // Await the asynchronous operation
-    string data = await DownloadDataAsync("https://example.com/api/data");
+    string data = await DownloadDataAsync(
+        "https://example.com/api/data");
     
     Console.WriteLine($"Downloaded {data.Length} characters");
 }
@@ -90,9 +92,12 @@ public Task<int> CalculateAsync(int a, int b)
 // Task.WhenAll - run multiple tasks in parallel
 public async Task ProcessMultipleAsync()
 {
-    Task<string> task1 = DownloadDataAsync("https://example.com/api/1");
-    Task<string> task2 = DownloadDataAsync("https://example.com/api/2");
-    Task<string> task3 = DownloadDataAsync("https://example.com/api/3");
+    Task<string> task1 = DownloadDataAsync(
+        "https://example.com/api/1");
+    Task<string> task2 = DownloadDataAsync(
+        "https://example.com/api/2");
+    Task<string> task3 = DownloadDataAsync(
+        "https://example.com/api/3");
     
     // Wait for all tasks to complete
     string[] results = await Task.WhenAll(task1, task2, task3);
@@ -107,8 +112,10 @@ public async Task ProcessMultipleAsync()
 // Task.WhenAny - wait for the first task to complete
 public async Task<string> GetFastestResponseAsync()
 {
-    Task<string> task1 = DownloadDataAsync("https://example.com/api/1");
-    Task<string> task2 = DownloadDataAsync("https://example.com/api/2");
+    Task<string> task1 = DownloadDataAsync(
+        "https://example.com/api/1");
+    Task<string> task2 = DownloadDataAsync(
+        "https://example.com/api/2");
     
     // Wait for the first task to complete
     Task<string> completedTask = await Task.WhenAny(task1, task2);
@@ -117,20 +124,27 @@ public async Task<string> GetFastestResponseAsync()
     return await completedTask;
 }
 
-// Task.WhenEach (.NET 9+) - process tasks in the order they finish
-public async Task ProcessAsTheyCompleteAsync(IEnumerable<string> urls)
+// Task.WhenEach (.NET 9+) - process tasks in the order they
+// finish
+public async Task ProcessAsTheyCompleteAsync(
+    IEnumerable<string> urls)
 {
-    List<Task<string>> downloads = urls.Select(DownloadDataAsync).ToList();
+    List<Task<string>> downloads =
+        urls.Select(DownloadDataAsync).ToList();
 
-    await foreach (Task<string> finished in Task.WhenEach(downloads))
+    await foreach (Task<string> finished in
+        Task.WhenEach(downloads))
     {
-        string result = await finished;   // Already completed, so this just unwraps or throws
+        // Already completed, so this just unwraps or throws
+        string result = await finished;
         Console.WriteLine($"Got {result.Length} characters");
     }
 }
 
-// Task.WaitAsync (.NET 6+) - add a timeout or cancellation to any task
-string data = await DownloadDataAsync(url).WaitAsync(TimeSpan.FromSeconds(5));
+// Task.WaitAsync (.NET 6+) - add a timeout or cancellation to
+// any task
+string data = await DownloadDataAsync(url)
+    .WaitAsync(TimeSpan.FromSeconds(5));
 ```
 
 When to use different task composition methods:
@@ -148,7 +162,8 @@ public async Task ExceptionHandlingExampleAsync()
     try
     {
         // Multiple awaits in one try block
-        string data = await DownloadDataAsync("https://example.com/api/data");
+        string data = await DownloadDataAsync(
+            "https://example.com/api/data");
         int result = await ParseDataAsync(data);
         await SaveResultAsync(result);
     }
@@ -198,7 +213,8 @@ public async Task HandleMultipleExceptionsAsync()
         {
             if (task.Exception != null)
             {
-                Console.WriteLine(task.Exception.InnerException.Message);
+                Console.WriteLine(
+                    task.Exception.InnerException.Message);
             }
         }
     }
@@ -221,7 +237,8 @@ Cancellation allows long-running operations to be stopped gracefully. The `Cance
 public async Task DemonstrateCancellationAsync()
 {
     // Create cancellation token source
-    using CancellationTokenSource cts = new CancellationTokenSource();
+    using CancellationTokenSource cts =
+        new CancellationTokenSource();
     
     // Set timeout after 5 seconds
     cts.CancelAfter(TimeSpan.FromSeconds(5));
@@ -236,7 +253,8 @@ public async Task DemonstrateCancellationAsync()
     }
 }
 
-public async Task LongRunningOperationAsync(CancellationToken cancellationToken)
+public async Task LongRunningOperationAsync(
+    CancellationToken cancellationToken)
 {
     for (int i = 0; i < 100; i++)
     {
@@ -252,9 +270,11 @@ public async Task LongRunningOperationAsync(CancellationToken cancellationToken)
 }
 
 // Example of cancelling a web request
-public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
+public async Task<string> DownloadWithTimeoutAsync(
+    string url, TimeSpan timeout)
 {
-    using CancellationTokenSource cts = new CancellationTokenSource(timeout);
+    using CancellationTokenSource cts =
+        new CancellationTokenSource(timeout);
     
     try
     {
@@ -262,7 +282,9 @@ public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
     }
     catch (OperationCanceledException)
     {
-        throw new TimeoutException($"The request to {url} timed out after {timeout.TotalSeconds} seconds");
+        throw new TimeoutException(
+            $"The request to {url} timed out after " +
+            $"{timeout.TotalSeconds} seconds");
     }
 }
 ```
@@ -272,8 +294,10 @@ public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
 `ValueTask` and async streams are newer features that enhance async programming in specific scenarios by improving performance and extending the asynchronous model to sequences.
 
 ```csharp
-// ValueTask for potentially synchronous, high-performance scenarios
-public ValueTask<int> GetValueAsync(bool alreadyCached, int cachedValue)
+// ValueTask for potentially synchronous, high-performance
+// scenarios
+public ValueTask<int> GetValueAsync(
+    bool alreadyCached, int cachedValue)
 {
     if (alreadyCached)
     {
@@ -292,8 +316,10 @@ private async Task<int> GetValueSlowlyAsync()
 }
 
 // Async streams with IAsyncEnumerable
+// Needs using System.Runtime.CompilerServices;
 public async IAsyncEnumerable<string> GetDataStreamAsync(
-    [EnumeratorCancellation] CancellationToken cancellationToken = default)   // using System.Runtime.CompilerServices;
+    [EnumeratorCancellation]
+    CancellationToken cancellationToken = default)
 {
     for (int i = 0; i < 10; i++)
     {
@@ -317,11 +343,13 @@ public async Task ConsumeAsyncStreamAsync()
     }
     
     // With cancellation
-    using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+    using CancellationTokenSource cts =
+        new CancellationTokenSource(TimeSpan.FromSeconds(1));
     
     try
     {
-        await foreach (string item in GetDataStreamAsync().WithCancellation(cts.Token))
+        await foreach (string item in
+            GetDataStreamAsync().WithCancellation(cts.Token))
         {
             Console.WriteLine(item);
         }

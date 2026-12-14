@@ -10,16 +10,19 @@ A conversion that can't lose data is implicit, such as `int` to `long`. A conver
 
 ```csharp
 int small = 42;
-long big = small;                  // Implicit: every int fits in a long
-double asDouble = small;           // Implicit
+long big = small;         // Implicit: every int fits in a long
+double asDouble = small;  // Implicit
 
 double price = 9.99;
-int whole = (int)price;            // 9: the cast drops the decimal part, it does not round
-int negative = (int)-9.99;         // -9
+// The cast drops the decimal part, it does not round
+int whole = (int)price;     // 9
+int negative = (int)-9.99;  // -9
 
 long huge = long.MaxValue;
-int cut = (int)huge;               // -1: only the low 32 bits are kept
-int safe = checked((int)huge);     // Throws OverflowException instead
+// Only the low 32 bits are kept
+int cut = (int)huge;  // -1
+// Throws OverflowException instead
+int safe = checked((int)huge);
 ```
 
 ## Parsing strings
@@ -29,22 +32,31 @@ int safe = checked((int)huge);     // Throws OverflowException instead
 ```csharp
 using System.Globalization;
 
-int count = int.Parse("123");                          // Throws FormatException for "abc"
+int count = int.Parse("123");  // Throws FormatException for "abc"
 
-if (int.TryParse("abc", out int value))                // false, value is 0
+if (int.TryParse("abc", out int value))  // false, value is 0
 {
     Console.WriteLine(value);
 }
 
-decimal price = decimal.Parse("19.99", CultureInfo.InvariantCulture);
-decimal usNumber = decimal.Parse("1,5", CultureInfo.GetCultureInfo("en-US"));   // 15: the comma is a thousands separator
-decimal deNumber = decimal.Parse("1,5", CultureInfo.GetCultureInfo("de-DE"));   // 1.5
+decimal price =
+    decimal.Parse("19.99", CultureInfo.InvariantCulture);
+// 15: the comma is a thousands separator
+decimal usNumber =
+    decimal.Parse("1,5", CultureInfo.GetCultureInfo("en-US"));
+// 1.5
+decimal deNumber =
+    decimal.Parse("1,5", CultureInfo.GetCultureInfo("de-DE"));
 
-DateTime date = DateTime.Parse("2026-12-14", CultureInfo.InvariantCulture);
-bool ok = DateOnly.TryParseExact("14.12.2026", "dd.MM.yyyy", out DateOnly day);  // Exact format
+DateTime date =
+    DateTime.Parse("2026-12-14", CultureInfo.InvariantCulture);
+// Exact format
+bool ok = DateOnly.TryParseExact(
+    "14.12.2026", "dd.MM.yyyy", out DateOnly day);
 
 DayOfWeek friday = Enum.Parse<DayOfWeek>("Friday");
-bool found = Enum.TryParse("friday", ignoreCase: true, out DayOfWeek parsed);
+bool found = Enum.TryParse(
+    "friday", ignoreCase: true, out DayOfWeek parsed);
 ```
 
 ## The Convert class
@@ -53,15 +65,18 @@ bool found = Enum.TryParse("friday", ignoreCase: true, out DayOfWeek parsed);
 
 ```csharp
 int fromText = Convert.ToInt32("42");
-int fromNull = Convert.ToInt32((string?)null);   // 0, where int.Parse(null) throws
-int down = Convert.ToInt32(2.5);                 // 2: rounds to the even number
-int up = Convert.ToInt32(3.5);                   // 4
-bool flag = Convert.ToBoolean("True");           // true, case does not matter
+// 0, where int.Parse(null) throws
+int fromNull = Convert.ToInt32((string?)null);
+int down = Convert.ToInt32(2.5);  // 2: rounds to the even number
+int up = Convert.ToInt32(3.5);    // 4
+// true, case does not matter
+bool flag = Convert.ToBoolean("True");
 
-string binary = Convert.ToString(10, 2);         // "1010"
-int fromHex = Convert.ToInt32("FF", 16);         // 255
-string hex = Convert.ToHexString([255, 16]);     // "FF10" (.NET 5+)
-byte[] bytes = Convert.FromBase64String("SGk="); // The bytes of "Hi"
+string binary = Convert.ToString(10, 2);      // "1010"
+int fromHex = Convert.ToInt32("FF", 16);      // 255
+string hex = Convert.ToHexString([255, 16]);  // "FF10" (.NET 5+)
+// The bytes of "Hi"
+byte[] bytes = Convert.FromBase64String("SGk=");
 ```
 
 ## Rounding numbers
@@ -69,12 +84,12 @@ byte[] bytes = Convert.FromBase64String("SGk="); // The bytes of "Hi"
 `Math.Round` also rounds a middle value to the even number by default, which surprises many people. Pass `MidpointRounding.AwayFromZero` to get the rounding taught in school.
 
 ```csharp
-double a = Math.Round(2.5);                                  // 2
-double b = Math.Round(2.5, MidpointRounding.AwayFromZero);   // 3
-double c = Math.Round(2.345, 2);                             // 2.35
-double floor = Math.Floor(-2.5);                             // -3
-double ceiling = Math.Ceiling(2.1);                          // 3
-double truncate = Math.Truncate(-2.7);                       // -2
+double a = Math.Round(2.5);                                // 2
+double b = Math.Round(2.5, MidpointRounding.AwayFromZero); // 3
+double c = Math.Round(2.345, 2);                           // 2.35
+double floor = Math.Floor(-2.5);                           // -3
+double ceiling = Math.Ceiling(2.1);                        // 3
+double truncate = Math.Truncate(-2.7);                     // -2
 ```
 
 ## Cast, as and is for reference types
@@ -84,10 +99,11 @@ For reference types, a cast throws `InvalidCastException` when the object is of 
 ```csharp
 object value = "text";
 
-string s1 = (string)value;          // Throws InvalidCastException if value is not a string
-string? s2 = value as string;       // null if value is not a string
+// Throws InvalidCastException if value is not a string
+string s1 = (string)value;
+string? s2 = value as string;  // null if value is not a string
 
-if (value is string s3)             // Test and convert in one step
+if (value is string s3)        // Test and convert in one step
 {
     Console.WriteLine(s3.Length);
 }
@@ -103,8 +119,10 @@ double raw = distance;              // 5
 
 public readonly record struct Meters(double Value)
 {
-    public static implicit operator double(Meters m) => m.Value;   // Always safe
-    public static explicit operator Meters(double v) => new(v);    // The caller has to say so
+    // Always safe
+    public static implicit operator double(Meters m) => m.Value;
+    // The caller has to say so
+    public static explicit operator Meters(double v) => new(v);
 }
 ```
 

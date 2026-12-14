@@ -11,14 +11,19 @@ C# has the arithmetic, comparison and logical operators you know from other C-st
 ```csharp
 Customer? customer = FindCustomer(42);
 
-string? city = customer?.Address?.City;     // null if customer or Address is null
-int? count = customer?.Orders?.Count;       // int? because the result can be null
-Order? firstOrder = customer?.Orders?[0];   // ?[] for indexers
+// null if customer or Address is null
+string? city = customer?.Address?.City;
+// int? because the result can be null
+int? count = customer?.Orders?.Count;
+Order? firstOrder = customer?.Orders?[0];  // ?[] for indexers
 
-customer?.Orders?.Clear();                  // The call runs only if both are not null
-onSaved?.Invoke(customer);                  // Call a delegate only when it is set
+// The call runs only if both are not null
+customer?.Orders?.Clear();
+// Call a delegate only when it is set
+onSaved?.Invoke(customer);
 
-// Null-conditional assignment (C# 14+): the right side runs only if customer is not null
+// Null-conditional assignment (C# 14+): the right side
+// runs only if customer is not null
 customer?.Name = "Alice";
 customer?.Points += 10;
 ```
@@ -28,12 +33,13 @@ customer?.Points += 10;
 `??` returns the left value if it is not null, and the right value otherwise. `??=` assigns the right value only when the variable is null.
 
 ```csharp
-string name = input ?? "Anonymous";                  // Fallback value
-int length = customer?.Name?.Length ?? 0;            // Common pair with ?.
-string id = settings.Id ?? throw new InvalidOperationException("No id");
+string name = input ?? "Anonymous";        // Fallback value
+int length = customer?.Name?.Length ?? 0;  // Common pair with ?.
+string id = settings.Id
+    ?? throw new InvalidOperationException("No id");
 
 List<string>? cache = null;
-cache ??= [];                                        // Creates the list only once
+cache ??= [];  // Creates the list only once
 cache.Add("item");
 ```
 
@@ -43,7 +49,8 @@ A `!` after an expression tells the compiler that the value is not null, so it s
 
 ```csharp
 string? fromConfig = Environment.GetEnvironmentVariable("HOME");
-int length = fromConfig!.Length;   // No warning, but throws if the variable is not set
+// No warning, but throws if the variable is not set
+int length = fromConfig!.Length;
 ```
 
 ## Conditional operator (?:)
@@ -55,8 +62,9 @@ int age = 20;
 string group = age >= 18 ? "Adult" : "Minor";
 
 int a = 1, b = 2;
-ref int bigger = ref (a > b ? ref a : ref b);  // Conditional ref picks a variable (C# 7.2+)
-bigger = 10;                                   // b is now 10
+// Conditional ref picks a variable (C# 7.2+)
+ref int bigger = ref (a > b ? ref a : ref b);
+bigger = 10;  // b is now 10
 ```
 
 ## Lambda operator (=>)
@@ -69,8 +77,10 @@ Func<int, int, int> add = (x, y) => x + y;
 
 public class Order(int id, decimal total)
 {
-    public decimal TotalWithTax => total * 1.2m;         // Expression-bodied property
-    public override string ToString() => $"Order {id}";  // Expression-bodied method
+    // Expression-bodied property
+    public decimal TotalWithTax => total * 1.2m;
+    // Expression-bodied method
+    public override string ToString() => $"Order {id}";
 }
 ```
 
@@ -98,11 +108,12 @@ Index i = ^2;
 ```csharp
 object value = "text";
 
-if (value is string s)                 // Type test and a new variable
+if (value is string s)  // Type test and a new variable
     Console.WriteLine(s.Length);
 
-string? text = value as string;        // null instead of an exception
-Type type = typeof(List<int>);         // System.Collections.Generic.List`1[System.Int32]
+string? text = value as string;  // null instead of an exception
+// System.Collections.Generic.List`1[System.Int32]
+Type type = typeof(List<int>);
 bool isString = value.GetType() == typeof(string);
 ```
 
@@ -114,7 +125,8 @@ The [Pattern matching](#pattern-matching) section shows what `is` can do with pa
 
 ```csharp
 var alice = new Person("Alice", 30);
-var older = alice with { Age = 31 };   // New Person("Alice", 31); alice is unchanged
+// New Person("Alice", 31); alice is unchanged
+var older = alice with { Age = 31 };
 
 public record Person(string Name, int Age);
 ```
@@ -126,13 +138,15 @@ public record Person(string Name, int Age);
 ```csharp
 void Rename(string newName)
 {
-    ArgumentException.ThrowIfNullOrEmpty(newName, nameof(newName));   // "newName"
+    ArgumentException.ThrowIfNullOrEmpty(
+        newName, nameof(newName));  // "newName"
 }
 
 int bytes = sizeof(long);             // 8
 int zero = default;                   // 0
 string? nothing = default;            // null
-string listName = nameof(List<>);     // "List" (unbound generic, C# 14+)
+// Unbound generic (C# 14+)
+string listName = nameof(List<>);     // "List"
 ```
 
 ## checked and unchecked
@@ -141,7 +155,7 @@ Integer arithmetic does not check for overflow by default, so a value that grows
 
 ```csharp
 int max = int.MaxValue;
-int wrapped = max + 1;                // -2147483648, wraps around by default
+int wrapped = max + 1;  // -2147483648, wraps around by default
 
 try
 {
@@ -152,7 +166,8 @@ catch (OverflowException)
     Console.WriteLine("Too big for an int");
 }
 
-int constant = unchecked(int.MaxValue + 1);   // A constant overflow does not compile without unchecked
+// A constant overflow does not compile without unchecked
+int constant = unchecked(int.MaxValue + 1);
 ```
 
 ## Bitwise and shift operators
@@ -166,8 +181,10 @@ bool canRead = rights.HasFlag(Access.Read);
 rights &= ~Access.Write;                        // Remove a flag
 
 int negative = -16;
-int signed = negative >> 2;      // -4, keeps the sign
-int unsigned = negative >>> 2;   // 1073741820, fills with zeros (C# 11+)
+// Keeps the sign
+int signed = negative >> 2;     // -4
+// Fills with zeros (C# 11+)
+int unsigned = negative >>> 2;  // 1073741820
 
 [Flags]
 public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }

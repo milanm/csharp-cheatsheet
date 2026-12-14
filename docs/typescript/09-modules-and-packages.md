@@ -7,7 +7,10 @@ TypeScript files import from each other. C# files don't. Every `.cs` file in a p
 <div class="pair">
 
 ```ts title="math.ts"
-export function add(a: number, b: number): number {
+export function add(
+  a: number,
+  b: number
+): number {
   return a + b;
 }
 ```
@@ -79,17 +82,19 @@ Console.WriteLine(MathHelpers.Add(1, 2));
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsAsErrors>nullable</WarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Spectre.Console" Version="0.49.1" />
+    <PackageReference
+      Include="Spectre.Console"
+      Version="0.49.1" />
   </ItemGroup>
 </Project>
 ```
 
 </div>
 
-`TargetFramework` picks the .NET version, and with it the C# version, so `net11.0` means C# 15. `ImplicitUsings` adds the common `using` lines, such as `System` and `System.Linq`, to every file.
+`TargetFramework` picks the .NET version, and with it the C# version, so `net11.0` means C# 15. `ImplicitUsings` adds the common `using` lines, such as `System` and `System.Linq`, to every file. `WarningsAsErrors` set to `nullable` turns every nullable warning into an error, so a possible null stops the build, as `strictNullChecks` (part of `strict`) does in TypeScript. To turn every warning into an error, use `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` instead.
 
 ## One-file scripts
 

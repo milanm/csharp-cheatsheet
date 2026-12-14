@@ -22,6 +22,16 @@
 // statements must come before type declarations (CS8803), so a copied block that
 // is pasted into Program.cs does not fail on its order. Member fragments with
 // `public` (CS0106 when pasted next to statements) are not checked here.
+//
+// Another rule (WIDTH) keeps code lines from wrapping on a desktop screen. Every
+// line of every code block, in any language, has at most 66 characters in the
+// pages directly in docs/, so it fits the code column on a desktop (on a phone,
+// long lines still wrap). In docs/typescript/ the limit is 50 characters, so a
+// line fits its column at 1280 px, where a TypeScript block and a C# block sit
+// side by side. A tab counts as 4 characters. A longer line fails its block,
+// even a block that is skipped. Put a long trailing comment on its own line
+// above the code, or break the line. A comment with "Error:" must stay on its
+// line, so make that comment shorter.
 
 using System.Text;
 using System.Text.RegularExpressions;
@@ -82,18 +92,22 @@ preludeTypes = preludeTypes.Concat(File.Exists(preludeFile)
     : []).ToDictionary();
 
 var blocks = new List<Block>();
+// Code blocks in other languages (bash, xml...), checked only for their width
+var otherBlocks = new List<Block>();
 foreach (var file in Directory.EnumerateFiles(docsDir, "*.md", SearchOption.AllDirectories).Order())
 {
     var rel = Path.GetRelativePath(root, file).Replace('\\', '/');
     var lines = File.ReadAllLines(file);
     for (var i = 0; i < lines.Length; i++)
     {
-        var open = Regex.Match(lines[i], @"^```csharp\b(.*)$");
+        var open = Regex.Match(lines[i], @"^```(\w*)(.*)$");
         if (!open.Success) continue;
         var start = i + 2; // 1-based line of the first code line
         var code = new List<string>();
         for (i++; i < lines.Length && !lines[i].StartsWith("```"); i++) code.Add(lines[i]);
-        blocks.Add(new Block(rel, start, code, open.Groups[1].Value));
+        var block = new Block(rel, start, code, open.Groups[2].Value);
+        if (open.Groups[1].Value == "csharp") blocks.Add(block);
+        else otherBlocks.Add(block);
     }
 }
 
@@ -106,23 +120,51 @@ foreach (var block in blocks)
 {
     if (!fileTypes.TryGetValue(block.File, out var earlierTypes)) fileTypes[block.File] = earlierTypes = [];
     var contextTypes = new Dictionary<string, string>(earlierTypes);
+    var tooWide = TooWide(block);
     if (block.Meta.Contains("nocheck") || block.Lines.Any(l => l.StartsWith("#:")))
     {
-        skipped++;
+        // A skipped block is not compiled, but its lines still have to fit.
+        if (tooWide.Count == 0)
+        {
+            skipped++;
+            continue;
+        }
+        failed++;
+        Report(tooWide);
         continue;
     }
     var blockChunks = Split(block);
     var ns = FileNamespace(blockChunks);
     foreach (var (name, text) in DeclaredTypes(string.Join("\n", blockChunks.Where(c => c.Kind == Kind.Type).SelectMany(c => c.Text))))
         if (!Regex.IsMatch(text, @"\bpartial\b")) earlierTypes[name] = ns is null ? text : $"namespace {ns} {{\n{text}\n}}";
-    var errors = OrderAsPublished(block).Concat(Check(block, contextTypes)).ToList();
+    var errors = tooWide.Concat(OrderAsPublished(block)).Concat(Check(block, contextTypes)).ToList();
     if (errors.Count == 0)
     {
         if (verbose) Console.WriteLine($"ok   {block.File}:{block.Start}");
         continue;
     }
     failed++;
-    foreach (var e in errors)
+    Report(errors);
+}
+
+// Blocks in other languages have only the width rule.
+var otherFailed = 0;
+foreach (var block in otherBlocks)
+{
+    var tooWide = TooWide(block);
+    if (tooWide.Count == 0) continue;
+    otherFailed++;
+    Report(tooWide);
+}
+
+if (otherFailed > 0)
+    Console.WriteLine($"\nOther code blocks with lines that are too long: {otherFailed}.");
+Console.WriteLine($"\n{blocks.Count} C# blocks: {blocks.Count - failed - skipped} compile, {failed} with errors, {skipped} skipped.");
+return failed + otherFailed == 0 ? 0 : 1;
+
+void Report(IEnumerable<Problem> problems)
+{
+    foreach (var e in problems)
     {
         Console.WriteLine($"{e.File}:{e.Line}: {e.Id} {e.Message}");
         if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true")
@@ -130,8 +172,27 @@ foreach (var block in blocks)
     }
 }
 
-Console.WriteLine($"\n{blocks.Count} C# blocks: {blocks.Count - failed - skipped} compile, {failed} with errors, {skipped} skipped.");
-return failed == 0 ? 0 : 1;
+// The longest code line a page allows: 66 characters in docs/*.md, 50 in
+// docs/typescript/*.md (one of two columns at 1280 px), no limit elsewhere.
+static int? MaxWidth(string file) => file.Split('/') switch
+{
+    ["docs", _] => 66,
+    ["docs", "typescript", _] => 50,
+    _ => null,
+};
+
+// Lines longer than the page allows. A tab counts as 4 characters, and an emoji
+// counts as one.
+List<Problem> TooWide(Block block)
+{
+    if (MaxWidth(block.File) is not { } max) return [];
+    return block.Lines
+        .Select((text, k) => (Line: block.Start + k, Width: text.Replace("\t", "    ").EnumerateRunes().Count()))
+        .Where(x => x.Width > max)
+        .Select(x => new Problem(block.File, x.Line, "WIDTH",
+            $"The line has {x.Width} characters, more than {max}. Put a trailing comment on its own line above the code, or break the line."))
+        .ToList();
+}
 
 // The block as a reader copies it: one file, no lines moved. Only CS8803 counts here,
 // because a fragment may still need types or names from earlier blocks. The parser

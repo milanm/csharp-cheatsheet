@@ -13,31 +13,37 @@ Collection expressions are a concise way to initialize collections, introduced i
 int[] numbers = [1, 2, 3, 4, 5];                   // Array
 List<string> names = ["Alice", "Bob", "Charlie"];  // List
 HashSet<char> letters = ['a', 'b', 'c'];           // HashSet
-Span<int> span = [1, 2, 3];                        // Span (stack-allocated when possible)
+// Span (stack-allocated when possible)
+Span<int> span = [1, 2, 3];
 ReadOnlySpan<byte> bytes = [0x01, 0x02];
-IEnumerable<int> sequence = [1, 2, 3];             // Interfaces work too
-int[] empty = [];                                  // Empty collection
+IEnumerable<int> sequence = [1, 2, 3];  // Interfaces work too
+int[] empty = [];                       // Empty collection
 
-// Any type with a collection initializer (Add method) or a [CollectionBuilder] attribute works.
-// A Dictionary<TKey, TValue> takes only an empty []. The [key: value] form
-// (dictionary expressions) is still a proposal, so use a collection initializer.
+// Any type with a collection initializer (Add method) or a
+// [CollectionBuilder] attribute works.
+// A Dictionary<TKey, TValue> takes only an empty []. The
+// [key: value] form (dictionary expressions) is still a
+// proposal, so use a collection initializer.
 
 // Spread operator - combining collections
-int[] moreNumbers = [0, .. numbers, 6];     // [0, 1, 2, 3, 4, 5, 6]
-string[] firstTwo = [.. names.Take(2)];     // ["Alice", "Bob"]
-int[] copy = [.. numbers];                  // Shallow copy
+int[] moreNumbers = [0, .. numbers, 6];  // [0, 1, 2, 3, 4, 5, 6]
+string[] firstTwo = [.. names.Take(2)];  // ["Alice", "Bob"]
+int[] copy = [.. numbers];               // Shallow copy
 
 // Collection expression arguments (C# 15)
-// 'with(...)' must be the first element and passes constructor arguments.
-// Not available for arrays or spans.
+// 'with(...)' must be the first element and passes
+// constructor arguments. Not available for arrays or spans.
 List<string> sized = [with(capacity: 100), .. names];
-HashSet<string> ignoreCase = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO"]; // 1 item
+// 1 item
+HashSet<string> ignoreCase =
+    [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO"];
 ```
 
 Collection expressions pair with **list patterns** for matching (see [List patterns](#list-patterns-c-110)):
 
 ```csharp
-bool IsValidPoint(int[] point) => point is [var x, var y] && x >= 0 && y >= 0;
+bool IsValidPoint(int[] point) =>
+    point is [var x, var y] && x >= 0 && y >= 0;
 ```
 
 ### First-class spans (C# 14+)
@@ -46,12 +52,19 @@ C# 14 adds implicit conversions between arrays, `Span<T>`, and `ReadOnlySpan<T>`
 
 ```csharp
 int[] data = [3, 1, 2];
-ReadOnlySpan<int> view = data;           // Array to ReadOnlySpan<T>, no copy
-Span<int> writable = data;               // Array to Span<T>
-ReadOnlySpan<int> readOnly = writable;   // Span<T> to ReadOnlySpan<T>
+// Array to ReadOnlySpan<T>, no copy
+ReadOnlySpan<int> view = data;
+
+// Array to Span<T>
+Span<int> writable = data;
+
+// Span<T> to ReadOnlySpan<T>
+ReadOnlySpan<int> readOnly = writable;
 
 // Extension methods declared on spans now bind to arrays directly
-int position = data.IndexOf(2);          // MemoryExtensions.IndexOf; before C# 14 this needed data.AsSpan()
+
+// Before C# 14 this needed data.AsSpan()
+int position = data.IndexOf(2);  // MemoryExtensions.IndexOf
 ```
 
 Because the span conversions are now part of overload resolution, a call that used to pick a LINQ overload can bind to a `MemoryExtensions` overload instead. The behavior is the same in almost every case, but check the breaking-changes list when upgrading a library to C# 14.
@@ -62,19 +75,28 @@ Arrays are fixed-size collections of elements of the same type. They provide eff
 
 ```csharp
 // Declaration and initialization
-int[] numbers = new int[5];                      // Array of 5 integers with default values (0)
-int[] initialized = new int[] { 1, 2, 3, 4, 5 }; // Initialized array
-int[] shorthand = { 1, 2, 3, 4, 5 };             // Shorthand initialization
+
+// Array of 5 integers with default values (0)
+int[] numbers = new int[5];
+
+// Initialized array
+int[] initialized = new int[] { 1, 2, 3, 4, 5 };
+
+// Shorthand initialization
+int[] shorthand = { 1, 2, 3, 4, 5 };
 string[] names = { "Alice", "Bob", "Charlie" };
 
 // Accessing elements
-int firstNumber = numbers[0];                     // First element (zero-based indexing)
-numbers[0] = 10;                                  // Assign value to first element
+
+// First element (zero-based indexing)
+int firstNumber = numbers[0];
+// Assign value to first element
+numbers[0] = 10;
 
 // Multi-dimensional arrays
-int[,] matrix = new int[3, 3];                    // 3x3 2D array
-matrix[0, 0] = 1;                                 // Assign to specific position
-int[,] initialized2D = {                          // Initialize 2D array
+int[,] matrix = new int[3, 3];  // 3x3 2D array
+matrix[0, 0] = 1;               // Assign to specific position
+int[,] initialized2D = {        // Initialize 2D array
     { 1, 2, 3 },
     { 4, 5, 6 },
     { 7, 8, 9 }
@@ -87,11 +109,12 @@ jagged[1] = new int[] { 4, 5 };
 jagged[2] = new int[] { 6, 7, 8, 9 };
 
 // Array properties and methods
-int length = numbers.Length;                      // Number of elements
-Array.Sort(numbers);                              // Sort array in-place
-Array.Reverse(numbers);                           // Reverse array in-place
-int index = Array.IndexOf(names, "Bob");          // Find index of element
-bool exists = Array.Exists(numbers, n => n > 10); // Check if condition exists
+int length = numbers.Length;             // Number of elements
+Array.Sort(numbers);                     // Sort array in-place
+Array.Reverse(numbers);                  // Reverse array in-place
+int index = Array.IndexOf(names, "Bob"); // Find index of element
+// Check if condition exists
+bool exists = Array.Exists(numbers, n => n > 10);
 ```
 
 ## Indices and ranges (C# 8.0+)
@@ -101,7 +124,8 @@ The `^` operator counts from the end and the `..` operator slices. They work on 
 ```csharp
 int[] numbers = [10, 20, 30, 40, 50];
 
-int last = numbers[^1];            // 50  (^1 is the last element, ^0 is one past the end)
+// ^1 is the last element, ^0 is one past the end
+int last = numbers[^1];            // 50
 int secondLast = numbers[^2];      // 40
 
 int[] firstTwo = numbers[..2];     // [10, 20]  (end is exclusive)
@@ -110,7 +134,8 @@ int[] middle = numbers[1..^1];     // [20, 30, 40]
 int[] all = numbers[..];           // Copy of the whole array
 
 List<int> list = [10, 20, 30];
-List<int> firstTwoItems = list[..2]; // [10, 20], a new list (.NET 8+)
+// A new list (.NET 8+)
+List<int> firstTwoItems = list[..2]; // [10, 20]
 
 // Index and Range are real types you can store and pass around
 Index lastIndex = ^1;
@@ -147,34 +172,39 @@ Lists are dynamic arrays that can grow or shrink in size. They provide flexibili
 using System.Collections.Generic;
 
 // Create a list
-List<string> names = new List<string>();          // Empty list
-List<int> numbers = new List<int> { 1, 2, 3 };    // Initialized list
+List<string> names = new List<string>();      // Empty list
+List<int> numbers = new List<int> { 1, 2, 3 }; // Initialized list
 
 // Add elements  
-names.Add("Alice");                               // Add single element
-names.AddRange(new[] { "Bob", "Charlie" });       // Add multiple elements
+names.Add("Alice");  // Add single element
+// Add multiple elements
+names.AddRange(new[] { "Bob", "Charlie" });
 
 // Access elements
-string first = names[0];                          // Access by index
-names[0] = "Alicia";                              // Modify by index
+string first = names[0];  // Access by index
+names[0] = "Alicia";      // Modify by index
 
 // Remove elements
-names.Remove("Bob");                              // Remove specific element
-names.RemoveAt(0);                                // Remove element at index
-names.RemoveAll(x => x.StartsWith("C"));          // Remove all that match condition
-names.Clear();                                    // Remove all elements
+names.Remove("Bob");  // Remove specific element
+names.RemoveAt(0);    // Remove element at index
+// Remove all that match condition
+names.RemoveAll(x => x.StartsWith("C"));
+names.Clear();        // Remove all elements
 
 // Search and query
-bool contains = numbers.Contains(2);              // Check if contains value
-int index = numbers.IndexOf(3);                   // Find index of element
-List<int> filtered = numbers.FindAll(n => n > 1); // Find all matching elements
-int found = numbers.Find(n => n > 2);             // Find first matching element
+bool contains = numbers.Contains(2);  // Check if contains value
+int index = numbers.IndexOf(3);       // Find index of element
+// Find all matching elements
+List<int> filtered = numbers.FindAll(n => n > 1);
+// Find first matching element
+int found = numbers.Find(n => n > 2);
 
 // Other operations
-int count = numbers.Count;                       // Number of elements
-numbers.Sort();                                  // Sort list in-place
-numbers.Reverse();                               // Reverse list in-place
-numbers.ForEach(n => Console.WriteLine(n));      // Perform action on each element
+int count = numbers.Count;  // Number of elements
+numbers.Sort();             // Sort list in-place
+numbers.Reverse();          // Reverse list in-place
+// Perform action on each element
+numbers.ForEach(n => Console.WriteLine(n));
 ```
 
 ## Dictionary
@@ -186,13 +216,15 @@ using System.Collections.Generic;
 
 // Create a dictionary
 Dictionary<string, int> ages = new Dictionary<string, int>();
-Dictionary<string, string> capitals = new Dictionary<string, string>
-{
-    { "USA", "Washington D.C." },
-    { "UK", "London" }
-};
+Dictionary<string, string> capitals =
+    new Dictionary<string, string>
+    {
+        { "USA", "Washington D.C." },
+        { "UK", "London" }
+    };
 
-// Index initializer, the other syntax (one initializer can't mix the two)
+// Index initializer, the other syntax (one initializer can't
+// mix the two)
 var moreCapitals = new Dictionary<string, string>
 {
     ["France"] = "Paris",
@@ -201,11 +233,14 @@ var moreCapitals = new Dictionary<string, string>
 
 // Add entries
 ages.Add("Alice", 30);
-ages["Bob"] = 25;                     // Add or update using indexer
+ages["Bob"] = 25;  // Add or update using indexer
 
 // Access values
-int aliceAge = ages["Alice"];         // Access by key (throws if not found)
-bool success = ages.TryGetValue("Charlie", out int charlieAge); // Safe access
+
+// Access by key (throws if not found)
+int aliceAge = ages["Alice"];
+// Safe access
+bool success = ages.TryGetValue("Charlie", out int charlieAge);
 
 // Check existence
 bool containsKey = ages.ContainsKey("Alice");
@@ -236,12 +271,14 @@ using System.Collections.Generic;
 
 // Create a HashSet
 HashSet<int> uniqueNumbers = new HashSet<int>();
-HashSet<string> fruits = new HashSet<string> { "Apple", "Banana", "Orange" };
+HashSet<string> fruits =
+    new HashSet<string> { "Apple", "Banana", "Orange" };
 
 // Add elements
-uniqueNumbers.Add(1);                 // Returns true if added
-uniqueNumbers.Add(1);                 // Returns false (already exists)
-uniqueNumbers.UnionWith(new[] { 2, 3, 4 }); // Add multiple elements
+uniqueNumbers.Add(1);  // Returns true if added
+uniqueNumbers.Add(1);  // Returns false (already exists)
+// Add multiple elements
+uniqueNumbers.UnionWith(new[] { 2, 3, 4 });
 
 // Check membership
 bool contains = fruits.Contains("Apple"); // Fast lookup
@@ -253,8 +290,11 @@ bool removed = fruits.Remove("Banana");
 HashSet<int> setA = new HashSet<int> { 1, 2, 3 };
 HashSet<int> setB = new HashSet<int> { 3, 4, 5 };
 
-// Each method changes the set it is called on, so start from a copy
-var unionSet = new HashSet<int>(setA);   // Not "union": that word starts a union type in C# 15
+// Each method changes the set it is called on,
+// so start from a copy
+
+// Not "union": that word starts a union type in C# 15
+var unionSet = new HashSet<int>(setA);
 unionSet.UnionWith(setB);             // Union: { 1, 2, 3, 4, 5 }
 
 var intersection = new HashSet<int>(setA);
@@ -264,7 +304,8 @@ var difference = new HashSet<int>(setA);
 difference.ExceptWith(setB);          // Difference: { 1, 2 }
 
 var symmetric = new HashSet<int>(setA);
-symmetric.SymmetricExceptWith(setB);  // Symmetric difference: { 1, 2, 4, 5 }
+// Symmetric difference
+symmetric.SymmetricExceptWith(setB);  // { 1, 2, 4, 5 }
 
 bool isSubset = setA.IsSubsetOf(setB);
 bool isSuperset = setA.IsSupersetOf(setB);
@@ -283,9 +324,10 @@ queue.Enqueue("First");               // Add to end
 queue.Enqueue("Second");
 queue.Enqueue("Third");
 
-string next = queue.Peek();           // View next item without removing
-string dequeued = queue.Dequeue();    // Remove and return next item
-int count = queue.Count;              // Number of items
+// View next item without removing
+string next = queue.Peek();
+string dequeued = queue.Dequeue();  // Remove and return next item
+int count = queue.Count;            // Number of items
 bool contains = queue.Contains("Second");
 
 // Stack (Last In, First Out)
@@ -294,9 +336,9 @@ stack.Push(1);                        // Add to top
 stack.Push(2);
 stack.Push(3);
 
-int top = stack.Peek();               // View top item without removing
-int popped = stack.Pop();             // Remove and return top item
-int stackCount = stack.Count;         // Number of items
+int top = stack.Peek();        // View top item without removing
+int popped = stack.Pop();      // Remove and return top item
+int stackCount = stack.Count;  // Number of items
 bool stackContains = stack.Contains(2);
 ```
 

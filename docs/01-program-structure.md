@@ -9,12 +9,13 @@ A C# program starts either in the top-level statements of one file or in a `Main
 The `dotnet` command line comes with the .NET SDK. It creates, builds and runs projects.
 
 ```bash
-dotnet new console -o HelloApp   # A new console project in the HelloApp folder
+# A new console project in the HelloApp folder
+dotnet new console -o HelloApp
 cd HelloApp
-dotnet run                       # Build and run
-dotnet build                     # Build only
-dotnet watch                     # Run, and restart after every change you save
-dotnet test                      # Run the tests in a test project
+dotnet run     # Build and run
+dotnet build   # Build only
+dotnet watch   # Run, and restart after every change you save
+dotnet test    # Run the tests in a test project
 ```
 
 For a quick script, a single `.cs` file is enough, and `dotnet run app.cs` runs it without a project. [File-based apps](#file-based-apps-net-10) shows how.
@@ -27,13 +28,13 @@ The statements at the top of `Program.cs` are the program. The compiler puts the
 // Program.cs: the whole program
 Console.WriteLine("Hello, World!");
 
-if (args.Length > 0)                    // Command-line arguments are in args
+if (args.Length > 0)    // Command-line arguments are in args
 {
     Console.WriteLine($"Hi, {args[0]}");
 }
 
-await Task.Delay(100);                  // await works here too
-return 0;                               // Optional exit code
+await Task.Delay(100);  // await works here too
+return 0;               // Optional exit code
 
 // Types come after the statements
 record Greeting(string Text);
@@ -50,9 +51,10 @@ public static class Program
 {
     public static async Task<int> Main(string[] args)
     {
-        Console.WriteLine($"Started with {args.Length} arguments");
+        Console.WriteLine(
+            $"Started with {args.Length} arguments");
         await Task.Delay(100);
-        return 0;                       // 0 means success to the caller
+        return 0; // 0 means success to the caller
     }
 }
 ```
@@ -86,13 +88,15 @@ Add a NuGet package with `dotnet add package Serilog`. The command writes a `Pac
 
 ```csharp
 Console.Write("Your name: ");
-string? name = Console.ReadLine();             // null when the input ends
+string? name = Console.ReadLine();  // null when the input ends
 Console.WriteLine($"Hello, {name ?? "stranger"}!");
 
 Console.Error.WriteLine("Something went wrong");
 
-string? home = Environment.GetEnvironmentVariable("HOME");   // An environment variable
-Environment.ExitCode = 1;                      // Exit code without returning from Main
+// An environment variable
+string? home = Environment.GetEnvironmentVariable("HOME");
+// Exit code without returning from Main
+Environment.ExitCode = 1;
 ```
 
 **Additional resources:**

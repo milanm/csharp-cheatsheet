@@ -177,6 +177,15 @@ If you like or are using this project to learn or start your solution, please gi
   - [HashSet](#hashset)
   - [Queue and stack](#queue-and-stack)
 - [LINQ](#linq)
+  - [Filtering](#filtering)
+  - [Projection](#projection)
+  - [Ordering](#ordering)
+  - [Aggregation](#aggregation)
+  - [Quantifiers](#quantifiers)
+  - [Partitioning](#partitioning)
+  - [Element operations](#element-operations)
+  - [Grouping](#grouping)
+  - [Query syntax](#query-syntax)
   - [Newer LINQ operators](#newer-linq-operators-net-6-to-net-11)
 - [Pattern matching](#pattern-matching)
   - [Type patterns](#type-patterns)
@@ -235,12 +244,13 @@ A C# program starts either in the top-level statements of one file or in a `Main
 The `dotnet` command line comes with the .NET SDK. It creates, builds and runs projects.
 
 ```bash
-dotnet new console -o HelloApp   # A new console project in the HelloApp folder
+# A new console project in the HelloApp folder
+dotnet new console -o HelloApp
 cd HelloApp
-dotnet run                       # Build and run
-dotnet build                     # Build only
-dotnet watch                     # Run, and restart after every change you save
-dotnet test                      # Run the tests in a test project
+dotnet run     # Build and run
+dotnet build   # Build only
+dotnet watch   # Run, and restart after every change you save
+dotnet test    # Run the tests in a test project
 ```
 
 For a quick script, a single `.cs` file is enough, and `dotnet run app.cs` runs it without a project. [File-based apps](#file-based-apps-net-10) shows how.
@@ -253,13 +263,13 @@ The statements at the top of `Program.cs` are the program. The compiler puts the
 // Program.cs: the whole program
 Console.WriteLine("Hello, World!");
 
-if (args.Length > 0)                    // Command-line arguments are in args
+if (args.Length > 0)    // Command-line arguments are in args
 {
     Console.WriteLine($"Hi, {args[0]}");
 }
 
-await Task.Delay(100);                  // await works here too
-return 0;                               // Optional exit code
+await Task.Delay(100);  // await works here too
+return 0;               // Optional exit code
 
 // Types come after the statements
 record Greeting(string Text);
@@ -276,9 +286,10 @@ public static class Program
 {
     public static async Task<int> Main(string[] args)
     {
-        Console.WriteLine($"Started with {args.Length} arguments");
+        Console.WriteLine(
+            $"Started with {args.Length} arguments");
         await Task.Delay(100);
-        return 0;                       // 0 means success to the caller
+        return 0; // 0 means success to the caller
     }
 }
 ```
@@ -312,13 +323,15 @@ Add a NuGet package with `dotnet add package Serilog`. The command writes a `Pac
 
 ```csharp
 Console.Write("Your name: ");
-string? name = Console.ReadLine();             // null when the input ends
+string? name = Console.ReadLine();  // null when the input ends
 Console.WriteLine($"Hello, {name ?? "stranger"}!");
 
 Console.Error.WriteLine("Something went wrong");
 
-string? home = Environment.GetEnvironmentVariable("HOME");   // An environment variable
-Environment.ExitCode = 1;                      // Exit code without returning from Main
+// An environment variable
+string? home = Environment.GetEnvironmentVariable("HOME");
+// Exit code without returning from Main
+Environment.ExitCode = 1;
 ```
 
 **Additional resources:**
@@ -356,7 +369,9 @@ XML documentation comments can include various tags to document parameters, retu
 /// <param name="a">First integer</param>
 /// <param name="b">Second integer</param>
 /// <returns>The sum of the two integers</returns>
-/// <exception cref="OverflowException">Thrown when the sum is too large</exception>
+/// <exception cref="OverflowException">
+/// Thrown when the sum is too large
+/// </exception>
 public int Add(int a, int b) => a + b;
 ```
 
@@ -393,7 +408,8 @@ string padded = $"Order {7:D3}";              // "Order 007"
 A verbatim string (`@"..."`) ignores escape sequences, so it suits file paths. A raw string literal (`"""..."""`, C# 11+) keeps quotes and line breaks as they are, so it suits JSON and other text with many quotes.
 
 ```csharp
-// Verbatim strings (preserves formatting and ignores escape sequences except "")
+// Verbatim strings (preserves formatting and ignores
+// escape sequences except "")
 string path = @"C:\Users\UserName\Documents";
 string multiline = @"This is a
 multi-line string
@@ -403,7 +419,8 @@ that preserves formatting";
 string verbatimInterpolated = $@"User {name}
 Path: {path}";
 
-// Raw string literals (C# 11+) - no escape sequences, preserves formatting
+// Raw string literals (C# 11+) - no escape sequences,
+// preserves formatting
 string json = """
 {
     "name": "John Doe",
@@ -413,8 +430,9 @@ string json = """
 """;
 
 // Raw string interpolation (C# 11+)
-// The number of $ signs sets how many braces open an interpolation hole.
-// With $$ a single { is literal JSON and {{ }} is the interpolation.
+// The number of $ signs sets how many braces open
+// an interpolation hole. With $$ a single { is literal
+// JSON and {{ }} is the interpolation.
 string userName = "Jane";
 string rawInterpolated = $$"""
 {
@@ -429,10 +447,12 @@ string rawInterpolated = $$"""
 The `u8` suffix turns a string into its UTF-8 bytes at compile time. The `\e` escape sequence is the ESC character that terminals use for colors.
 
 ```csharp
-// UTF-8 string literals (C# 11+) - ReadOnlySpan<byte>, no runtime encoding cost
+// UTF-8 string literals (C# 11+) - ReadOnlySpan<byte>,
+// no runtime encoding cost
 ReadOnlySpan<byte> utf8 = "Hello"u8;
 
-// Escape sequence for the ESC character (C# 13+), handy for terminal colors
+// Escape sequence for the ESC character (C# 13+),
+// handy for terminal colors
 string red = "\e[31mError\e[0m";
 ```
 
@@ -456,8 +476,10 @@ int length = text.Length; // 13
 Pass a `StringComparison` value when you compare strings, so the rule is clear to the reader. `Ordinal` compares the characters as they are, and `OrdinalIgnoreCase` ignores upper and lower case.
 
 ```csharp
-bool equals = string.Equals("abc", "ABC", StringComparison.OrdinalIgnoreCase); // true
-int comparison = string.Compare("abc", "ABC", StringComparison.Ordinal); // not equal
+bool equals = string.Equals(
+    "abc", "ABC", StringComparison.OrdinalIgnoreCase); // true
+int comparison = string.Compare(
+    "abc", "ABC", StringComparison.Ordinal); // not equal
 ```
 
 ## StringBuilder
@@ -515,10 +537,17 @@ Both give the same text. Interpolation is easier to read, and the compiler check
 decimal price = 1234.5m;
 string product = "Book";
 
-string a = $"{product} costs {price:C}";                      // "Book costs $1,234.50"
-string b = string.Format("{0} costs {1:C}", product, price);  // Same text, holes by position
-string c = price.ToString("C");                               // "$1,234.50", just the value
-string d = string.Format("{0} and {1}, then {0} again", "A", "B");  // A position can repeat
+// "Book costs $1,234.50"
+string a = $"{product} costs {price:C}";
+
+// Same text, holes by position
+string b = string.Format("{0} costs {1:C}", product, price);
+
+// "$1,234.50", just the value
+string c = price.ToString("C");
+
+// A position can repeat
+string d = string.Format("{0} and {1}, then {0} again", "A", "B");
 ```
 
 ## Standard numeric formats
@@ -529,15 +558,21 @@ A standard format is one letter, followed by a number that sets the precision. `
 int count = 157;
 decimal amount = 1234.5m;
 
-string d6 = count.ToString("D6");     // "000157"   D: integers only, pads with zeros
-string n0 = count.ToString("N0");     // "157"      N0: no decimals
-string n2 = amount.ToString("N2");    // "1,234.50" N2: separators and two decimals
-string f2 = amount.ToString("F2");    // "1234.50"  F: no separators
-string c = amount.ToString("C");      // "$1,234.50"
-string p = 0.256.ToString("P1");      // "25.6%"    the value is multiplied by 100
-string e = amount.ToString("E2");     // "1.23E+003"
-string x = 255.ToString("X8");        // "000000FF"
-// string bad = 12.5m.ToString("D");  // FormatException: D does not work on decimal
+// D: integers only, pads with zeros
+string d6 = count.ToString("D6");   // "000157"
+// N0: no decimals
+string n0 = count.ToString("N0");   // "157"
+// N2: separators and two decimals
+string n2 = amount.ToString("N2");  // "1,234.50"
+// F: no separators
+string f2 = amount.ToString("F2");  // "1234.50"
+string c = amount.ToString("C");    // "$1,234.50"
+// The value is multiplied by 100
+string p = 0.256.ToString("P1");    // "25.6%"
+string e = amount.ToString("E2");   // "1.23E+003"
+string x = 255.ToString("X8");      // "000000FF"
+// FormatException: D does not work on decimal
+// string bad = 12.5m.ToString("D");
 ```
 
 ## Custom numeric formats
@@ -549,7 +584,8 @@ string fixedDigits = 3.1m.ToString("0.00");        // "3.10"
 string optional = 3.1m.ToString("0.##");           // "3.1"
 string grouped = 1234567.ToString("#,0");          // "1,234,567"
 string percent = 0.256.ToString("0.0%");           // "25.6%"
-string sign = 5.ToString("+0;-0;zero");            // "+5" (and "-5" or "zero")
+// "+5" (and "-5" or "zero")
+string sign = 5.ToString("+0;-0;zero");
 ```
 
 ## Date and time formats
@@ -559,15 +595,32 @@ Standard date formats such as `d` and `t` follow the culture, so the same code s
 ```csharp
 var date = new DateTime(2026, 12, 14, 9, 5, 7);
 
-string shortDate = date.ToString("d");             // "12/14/2026"
-string longDate = date.ToString("D");              // "Monday, December 14, 2026"
-string shortTime = date.ToString("t");             // "9:05 AM", with a narrow no-break space before AM
-string monthDay = date.ToString("M");              // "December 14"
-string yearMonth = date.ToString("Y");             // "December 2026"
-string sortable = date.ToString("s");              // "2026-12-14T09:05:07"
-string roundTrip = date.ToString("O");             // "2026-12-14T09:05:07.0000000"
-string iso = date.ToString("yyyy-MM-dd");          // "2026-12-14"
-string custom = date.ToString("MMM d, yyyy HH:mm");  // "Dec 14, 2026 09:05"
+// "12/14/2026"
+string shortDate = date.ToString("d");
+
+// "Monday, December 14, 2026"
+string longDate = date.ToString("D");
+
+// "9:05 AM", with a narrow no-break space before AM
+string shortTime = date.ToString("t");
+
+// "December 14"
+string monthDay = date.ToString("M");
+
+// "December 2026"
+string yearMonth = date.ToString("Y");
+
+// "2026-12-14T09:05:07"
+string sortable = date.ToString("s");
+
+// "2026-12-14T09:05:07.0000000"
+string roundTrip = date.ToString("O");
+
+// "2026-12-14"
+string iso = date.ToString("yyyy-MM-dd");
+
+// "Dec 14, 2026 09:05"
+string custom = date.ToString("MMM d, yyyy HH:mm");
 ```
 
 ## Alignment and padding
@@ -575,11 +628,16 @@ string custom = date.ToString("MMM d, yyyy HH:mm");  // "Dec 14, 2026 09:05"
 A number after a comma in the hole sets the width. A positive width aligns the text to the right and a negative width aligns it to the left. You can add a format after the width.
 
 ```csharp
-Console.WriteLine($"[{"Name",-8}|{"Qty",5}]");     // "[Name    |  Qty]"
-Console.WriteLine($"[{"Apple",-8}|{3,5}]");        // "[Apple   |    3]"
-Console.WriteLine($"[{1234.5m,12:N2}]");           // "[    1,234.50]"
+// "[Name    |  Qty]"
+Console.WriteLine($"[{"Name",-8}|{"Qty",5}]");
 
-string padded = "42".PadLeft(5, '0');               // "00042"
+// "[Apple   |    3]"
+Console.WriteLine($"[{"Apple",-8}|{3,5}]");
+
+// "[    1,234.50]"
+Console.WriteLine($"[{1234.5m,12:N2}]");
+
+string padded = "42".PadLeft(5, '0');  // "00042"
 ```
 
 ## Culture
@@ -593,14 +651,22 @@ decimal amount = 1234.5m;
 var us = CultureInfo.GetCultureInfo("en-US");
 var de = CultureInfo.GetCultureInfo("de-DE");
 
-string inUs = amount.ToString("N2", us);                      // "1,234.50"
-string inGermany = amount.ToString("N2", de);                 // "1.234,50"
-string euros = amount.ToString("C", de);                      // "1.234,50 €"
-string germanDate = new DateTime(2026, 12, 14).ToString("d", de);  // "14.12.2026"
+string inUs = amount.ToString("N2", us);       // "1,234.50"
+string inGermany = amount.ToString("N2", de);  // "1.234,50"
+string euros = amount.ToString("C", de);       // "1.234,50 €"
+// "14.12.2026"
+string germanDate = new DateTime(2026, 12, 14).ToString("d", de);
 
-string invariant = amount.ToString("N2", CultureInfo.InvariantCulture);       // "1,234.50" everywhere
-string fromHoles = string.Create(CultureInfo.InvariantCulture, $"{amount:N2}"); // Interpolation, .NET 6+
-string older = FormattableString.Invariant($"{amount:N2}");                     // Same, older API
+// "1,234.50" everywhere
+string invariant =
+    amount.ToString("N2", CultureInfo.InvariantCulture);
+
+// Interpolation, .NET 6+
+string fromHoles =
+    string.Create(CultureInfo.InvariantCulture, $"{amount:N2}");
+
+// Same, older API
+string older = FormattableString.Invariant($"{amount:N2}");
 ```
 
 ## Braces in a format string
@@ -609,7 +675,7 @@ Double a brace to show it as text. In raw string literals, use more `$` signs in
 
 ```csharp
 int id = 42;
-string json = $"{{ \"id\": {id} }}";               // "{ "id": 42 }"
+string json = $"{{ \"id\": {id} }}";  // "{ "id": 42 }"
 string same = string.Format("{{ \"id\": {0} }}", id);
 ```
 
@@ -636,25 +702,48 @@ Use `int` for whole numbers, `double` for measurements and `decimal` for money, 
 
 ```csharp
 // Integer types
-byte byteValue = 255;                // 8-bit unsigned integer (0 to 255)
-sbyte sbyteValue = -128;             // 8-bit signed integer (-128 to 127)
-short shortValue = -32768;           // 16-bit signed integer (-32,768 to 32,767)
-ushort ushortValue = 65535;          // 16-bit unsigned integer (0 to 65,535)
-int intValue = -2147483648;          // 32-bit signed integer (-2,147,483,648 to 2,147,483,647)
-uint uintValue = 4294967295;         // 32-bit unsigned integer (0 to 4,294,967,295)
-long longValue = -9223372036854775808; // 64-bit signed integer (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807)
-ulong ulongValue = 18446744073709551615; // 64-bit unsigned integer (0 to 18,446,744,073,709,551,615)
+
+// 8-bit unsigned integer (0 to 255)
+byte byteValue = 255;
+
+// 8-bit signed integer (-128 to 127)
+sbyte sbyteValue = -128;
+
+// 16-bit signed integer (-32,768 to 32,767)
+short shortValue = -32768;
+
+// 16-bit unsigned integer (0 to 65,535)
+ushort ushortValue = 65535;
+
+// 32-bit signed integer (-2,147,483,648 to 2,147,483,647)
+int intValue = -2147483648;
+
+// 32-bit unsigned integer (0 to 4,294,967,295)
+uint uintValue = 4294967295;
+
+// 64-bit signed integer
+// (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807)
+long longValue = -9223372036854775808;
+
+// 64-bit unsigned integer (0 to 18,446,744,073,709,551,615)
+ulong ulongValue = 18446744073709551615;
 
 // Integer literals
-int decimalLiteral = 42;             // Decimal (base 10)
-int hexLiteral = 0x2A;               // Hexadecimal (base 16)
-int binaryLiteral = 0b101010;        // Binary (base 2)
-int withSeparator = 1_000_000;       // Digit separator for readability
+int decimalLiteral = 42;        // Decimal (base 10)
+int hexLiteral = 0x2A;          // Hexadecimal (base 16)
+int binaryLiteral = 0b101010;   // Binary (base 2)
+int withSeparator = 1_000_000;  // Digit separator for readability
 
 // Floating point types
-float floatValue = 3.14f;            // 32-bit floating-point (7 significant digits precision)
-double doubleValue = 3.14159265359;  // 64-bit floating-point (15-16 significant digits precision)
-decimal decimalValue = 3.14159265359m; // 128-bit high-precision decimal (28-29 significant digits)
+
+// 32-bit floating-point (7 significant digits precision)
+float floatValue = 3.14f;
+
+// 64-bit floating-point (15-16 significant digits precision)
+double doubleValue = 3.14159265359;
+
+// 128-bit high-precision decimal (28-29 significant digits)
+decimal decimalValue = 3.14159265359m;
 ```
 
 ## Booleans, characters, dates and times
@@ -667,15 +756,17 @@ bool trueValue = true;
 bool falseValue = false;
 
 // Character type
-char charValue = 'A';                // Unicode character
-char unicodeChar = '\u0041';         // Unicode escape sequence for 'A'
-char escapeChar = '\n';              // Newline escape sequence
+char charValue = 'A';         // Unicode character
+char unicodeChar = '\u0041';  // Unicode escape sequence for 'A'
+char escapeChar = '\n';       // Newline escape sequence
 
 // DateTime and TimeSpan
 DateTime now = DateTime.Now;
 DateTime utcNow = DateTime.UtcNow;
-DateOnly today = DateOnly.FromDateTime(DateTime.Today); // Date without time (.NET 6+)
-TimeOnly noon = new TimeOnly(12, 0, 0);                 // Time without date (.NET 6+)
+// Date without time (.NET 6+)
+DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+// Time without date (.NET 6+)
+TimeOnly noon = new TimeOnly(12, 0, 0);
 DateTime specific = new DateTime(2023, 1, 1);
 TimeSpan oneHour = TimeSpan.FromHours(1);
 TimeSpan duration = TimeSpan.FromMinutes(90);
@@ -702,10 +793,11 @@ DateTime defaultDateTime = default;  // 0001-01-01 00:00:00
 A `using` alias gives a short name to any type, including tuples. It goes at the top of the file, with the other `using` directives.
 
 ```csharp
-// Alias any type, including tuples and nullable types (C# 12+, at file top)
-using intptr = nint;               // Native-sized integer
-using uintptr = nuint;             // Unsigned native-sized integer
-using Point = (int X, int Y);      // Tuple alias
+// Alias any type, including tuples and nullable types
+// (C# 12+, at file top)
+using intptr = nint;           // Native-sized integer
+using uintptr = nuint;         // Unsigned native-sized integer
+using Point = (int X, int Y);  // Tuple alias
 
 // nameof with unbound generic types (C# 14+)
 string listName = nameof(List<>);            // "List"
@@ -740,7 +832,8 @@ public static readonly HttpClient SharedClient = new HttpClient();
 // Init-only setter - can only be set during initialization
 public string Id { get; init; } = Guid.NewGuid().ToString();
 
-// Required member (C# 11+) - callers must set it in an object initializer
+// Required member (C# 11+) - callers must set it in an
+// object initializer
 public required string Name { get; init; }
 ```
 
@@ -766,16 +859,19 @@ A conversion that can't lose data is implicit, such as `int` to `long`. A conver
 
 ```csharp
 int small = 42;
-long big = small;                  // Implicit: every int fits in a long
-double asDouble = small;           // Implicit
+long big = small;         // Implicit: every int fits in a long
+double asDouble = small;  // Implicit
 
 double price = 9.99;
-int whole = (int)price;            // 9: the cast drops the decimal part, it does not round
-int negative = (int)-9.99;         // -9
+// The cast drops the decimal part, it does not round
+int whole = (int)price;     // 9
+int negative = (int)-9.99;  // -9
 
 long huge = long.MaxValue;
-int cut = (int)huge;               // -1: only the low 32 bits are kept
-int safe = checked((int)huge);     // Throws OverflowException instead
+// Only the low 32 bits are kept
+int cut = (int)huge;  // -1
+// Throws OverflowException instead
+int safe = checked((int)huge);
 ```
 
 ## Parsing strings
@@ -785,22 +881,31 @@ int safe = checked((int)huge);     // Throws OverflowException instead
 ```csharp
 using System.Globalization;
 
-int count = int.Parse("123");                          // Throws FormatException for "abc"
+int count = int.Parse("123");  // Throws FormatException for "abc"
 
-if (int.TryParse("abc", out int value))                // false, value is 0
+if (int.TryParse("abc", out int value))  // false, value is 0
 {
     Console.WriteLine(value);
 }
 
-decimal price = decimal.Parse("19.99", CultureInfo.InvariantCulture);
-decimal usNumber = decimal.Parse("1,5", CultureInfo.GetCultureInfo("en-US"));   // 15: the comma is a thousands separator
-decimal deNumber = decimal.Parse("1,5", CultureInfo.GetCultureInfo("de-DE"));   // 1.5
+decimal price =
+    decimal.Parse("19.99", CultureInfo.InvariantCulture);
+// 15: the comma is a thousands separator
+decimal usNumber =
+    decimal.Parse("1,5", CultureInfo.GetCultureInfo("en-US"));
+// 1.5
+decimal deNumber =
+    decimal.Parse("1,5", CultureInfo.GetCultureInfo("de-DE"));
 
-DateTime date = DateTime.Parse("2026-12-14", CultureInfo.InvariantCulture);
-bool ok = DateOnly.TryParseExact("14.12.2026", "dd.MM.yyyy", out DateOnly day);  // Exact format
+DateTime date =
+    DateTime.Parse("2026-12-14", CultureInfo.InvariantCulture);
+// Exact format
+bool ok = DateOnly.TryParseExact(
+    "14.12.2026", "dd.MM.yyyy", out DateOnly day);
 
 DayOfWeek friday = Enum.Parse<DayOfWeek>("Friday");
-bool found = Enum.TryParse("friday", ignoreCase: true, out DayOfWeek parsed);
+bool found = Enum.TryParse(
+    "friday", ignoreCase: true, out DayOfWeek parsed);
 ```
 
 ## The Convert class
@@ -809,15 +914,18 @@ bool found = Enum.TryParse("friday", ignoreCase: true, out DayOfWeek parsed);
 
 ```csharp
 int fromText = Convert.ToInt32("42");
-int fromNull = Convert.ToInt32((string?)null);   // 0, where int.Parse(null) throws
-int down = Convert.ToInt32(2.5);                 // 2: rounds to the even number
-int up = Convert.ToInt32(3.5);                   // 4
-bool flag = Convert.ToBoolean("True");           // true, case does not matter
+// 0, where int.Parse(null) throws
+int fromNull = Convert.ToInt32((string?)null);
+int down = Convert.ToInt32(2.5);  // 2: rounds to the even number
+int up = Convert.ToInt32(3.5);    // 4
+// true, case does not matter
+bool flag = Convert.ToBoolean("True");
 
-string binary = Convert.ToString(10, 2);         // "1010"
-int fromHex = Convert.ToInt32("FF", 16);         // 255
-string hex = Convert.ToHexString([255, 16]);     // "FF10" (.NET 5+)
-byte[] bytes = Convert.FromBase64String("SGk="); // The bytes of "Hi"
+string binary = Convert.ToString(10, 2);      // "1010"
+int fromHex = Convert.ToInt32("FF", 16);      // 255
+string hex = Convert.ToHexString([255, 16]);  // "FF10" (.NET 5+)
+// The bytes of "Hi"
+byte[] bytes = Convert.FromBase64String("SGk=");
 ```
 
 ## Rounding numbers
@@ -825,12 +933,12 @@ byte[] bytes = Convert.FromBase64String("SGk="); // The bytes of "Hi"
 `Math.Round` also rounds a middle value to the even number by default, which surprises many people. Pass `MidpointRounding.AwayFromZero` to get the rounding taught in school.
 
 ```csharp
-double a = Math.Round(2.5);                                  // 2
-double b = Math.Round(2.5, MidpointRounding.AwayFromZero);   // 3
-double c = Math.Round(2.345, 2);                             // 2.35
-double floor = Math.Floor(-2.5);                             // -3
-double ceiling = Math.Ceiling(2.1);                          // 3
-double truncate = Math.Truncate(-2.7);                       // -2
+double a = Math.Round(2.5);                                // 2
+double b = Math.Round(2.5, MidpointRounding.AwayFromZero); // 3
+double c = Math.Round(2.345, 2);                           // 2.35
+double floor = Math.Floor(-2.5);                           // -3
+double ceiling = Math.Ceiling(2.1);                        // 3
+double truncate = Math.Truncate(-2.7);                     // -2
 ```
 
 ## Cast, as and is for reference types
@@ -840,10 +948,11 @@ For reference types, a cast throws `InvalidCastException` when the object is of 
 ```csharp
 object value = "text";
 
-string s1 = (string)value;          // Throws InvalidCastException if value is not a string
-string? s2 = value as string;       // null if value is not a string
+// Throws InvalidCastException if value is not a string
+string s1 = (string)value;
+string? s2 = value as string;  // null if value is not a string
 
-if (value is string s3)             // Test and convert in one step
+if (value is string s3)        // Test and convert in one step
 {
     Console.WriteLine(s3.Length);
 }
@@ -859,8 +968,10 @@ double raw = distance;              // 5
 
 public readonly record struct Meters(double Value)
 {
-    public static implicit operator double(Meters m) => m.Value;   // Always safe
-    public static explicit operator Meters(double v) => new(v);    // The caller has to say so
+    // Always safe
+    public static implicit operator double(Meters m) => m.Value;
+    // The caller has to say so
+    public static explicit operator Meters(double v) => new(v);
 }
 ```
 
@@ -885,14 +996,19 @@ C# has the arithmetic, comparison and logical operators you know from other C-st
 ```csharp
 Customer? customer = FindCustomer(42);
 
-string? city = customer?.Address?.City;     // null if customer or Address is null
-int? count = customer?.Orders?.Count;       // int? because the result can be null
-Order? firstOrder = customer?.Orders?[0];   // ?[] for indexers
+// null if customer or Address is null
+string? city = customer?.Address?.City;
+// int? because the result can be null
+int? count = customer?.Orders?.Count;
+Order? firstOrder = customer?.Orders?[0];  // ?[] for indexers
 
-customer?.Orders?.Clear();                  // The call runs only if both are not null
-onSaved?.Invoke(customer);                  // Call a delegate only when it is set
+// The call runs only if both are not null
+customer?.Orders?.Clear();
+// Call a delegate only when it is set
+onSaved?.Invoke(customer);
 
-// Null-conditional assignment (C# 14+): the right side runs only if customer is not null
+// Null-conditional assignment (C# 14+): the right side
+// runs only if customer is not null
 customer?.Name = "Alice";
 customer?.Points += 10;
 ```
@@ -902,12 +1018,13 @@ customer?.Points += 10;
 `??` returns the left value if it is not null, and the right value otherwise. `??=` assigns the right value only when the variable is null.
 
 ```csharp
-string name = input ?? "Anonymous";                  // Fallback value
-int length = customer?.Name?.Length ?? 0;            // Common pair with ?.
-string id = settings.Id ?? throw new InvalidOperationException("No id");
+string name = input ?? "Anonymous";        // Fallback value
+int length = customer?.Name?.Length ?? 0;  // Common pair with ?.
+string id = settings.Id
+    ?? throw new InvalidOperationException("No id");
 
 List<string>? cache = null;
-cache ??= [];                                        // Creates the list only once
+cache ??= [];  // Creates the list only once
 cache.Add("item");
 ```
 
@@ -917,7 +1034,8 @@ A `!` after an expression tells the compiler that the value is not null, so it s
 
 ```csharp
 string? fromConfig = Environment.GetEnvironmentVariable("HOME");
-int length = fromConfig!.Length;   // No warning, but throws if the variable is not set
+// No warning, but throws if the variable is not set
+int length = fromConfig!.Length;
 ```
 
 ## Conditional operator (?:)
@@ -929,8 +1047,9 @@ int age = 20;
 string group = age >= 18 ? "Adult" : "Minor";
 
 int a = 1, b = 2;
-ref int bigger = ref (a > b ? ref a : ref b);  // Conditional ref picks a variable (C# 7.2+)
-bigger = 10;                                   // b is now 10
+// Conditional ref picks a variable (C# 7.2+)
+ref int bigger = ref (a > b ? ref a : ref b);
+bigger = 10;  // b is now 10
 ```
 
 ## Lambda operator (=>)
@@ -943,8 +1062,10 @@ Func<int, int, int> add = (x, y) => x + y;
 
 public class Order(int id, decimal total)
 {
-    public decimal TotalWithTax => total * 1.2m;         // Expression-bodied property
-    public override string ToString() => $"Order {id}";  // Expression-bodied method
+    // Expression-bodied property
+    public decimal TotalWithTax => total * 1.2m;
+    // Expression-bodied method
+    public override string ToString() => $"Order {id}";
 }
 ```
 
@@ -972,11 +1093,12 @@ Index i = ^2;
 ```csharp
 object value = "text";
 
-if (value is string s)                 // Type test and a new variable
+if (value is string s)  // Type test and a new variable
     Console.WriteLine(s.Length);
 
-string? text = value as string;        // null instead of an exception
-Type type = typeof(List<int>);         // System.Collections.Generic.List`1[System.Int32]
+string? text = value as string;  // null instead of an exception
+// System.Collections.Generic.List`1[System.Int32]
+Type type = typeof(List<int>);
 bool isString = value.GetType() == typeof(string);
 ```
 
@@ -988,7 +1110,8 @@ The [Pattern matching](#pattern-matching) section shows what `is` can do with pa
 
 ```csharp
 var alice = new Person("Alice", 30);
-var older = alice with { Age = 31 };   // New Person("Alice", 31); alice is unchanged
+// New Person("Alice", 31); alice is unchanged
+var older = alice with { Age = 31 };
 
 public record Person(string Name, int Age);
 ```
@@ -1000,13 +1123,15 @@ public record Person(string Name, int Age);
 ```csharp
 void Rename(string newName)
 {
-    ArgumentException.ThrowIfNullOrEmpty(newName, nameof(newName));   // "newName"
+    ArgumentException.ThrowIfNullOrEmpty(
+        newName, nameof(newName));  // "newName"
 }
 
 int bytes = sizeof(long);             // 8
 int zero = default;                   // 0
 string? nothing = default;            // null
-string listName = nameof(List<>);     // "List" (unbound generic, C# 14+)
+// Unbound generic (C# 14+)
+string listName = nameof(List<>);     // "List"
 ```
 
 ## checked and unchecked
@@ -1015,7 +1140,7 @@ Integer arithmetic does not check for overflow by default, so a value that grows
 
 ```csharp
 int max = int.MaxValue;
-int wrapped = max + 1;                // -2147483648, wraps around by default
+int wrapped = max + 1;  // -2147483648, wraps around by default
 
 try
 {
@@ -1026,7 +1151,8 @@ catch (OverflowException)
     Console.WriteLine("Too big for an int");
 }
 
-int constant = unchecked(int.MaxValue + 1);   // A constant overflow does not compile without unchecked
+// A constant overflow does not compile without unchecked
+int constant = unchecked(int.MaxValue + 1);
 ```
 
 ## Bitwise and shift operators
@@ -1040,8 +1166,10 @@ bool canRead = rights.HasFlag(Access.Read);
 rights &= ~Access.Write;                        // Remove a flag
 
 int negative = -16;
-int signed = negative >> 2;      // -4, keeps the sign
-int unsigned = negative >>> 2;   // 1073741820, fills with zeros (C# 11+)
+// Keeps the sign
+int signed = negative >> 2;     // -4
+// Fills with zeros (C# 11+)
+int unsigned = negative >>> 2;  // 1073741820
 
 [Flags]
 public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
@@ -1111,10 +1239,12 @@ else
 // Conditional (ternary) operator - shorthand for simple if-else
 string message = age >= 18 ? "Adult" : "Minor";
 
-// Null-coalescing operator (??) - returns the left operand if it's not null, otherwise the right
+// Null-coalescing operator (??) - returns the left operand
+// if it's not null, otherwise the right
 string name = userName ?? "Anonymous";
 
-// Null-conditional operator (?.) - safely accesses members of potentially null objects
+// Null-conditional operator (?.) - safely accesses members
+// of potentially null objects
 int? length = customer?.Name?.Length;
 
 // Null-coalescing assignment (??=) - C# 8.0+
@@ -1123,9 +1253,13 @@ userName ??= "Anonymous";
 
 // Null-conditional assignment (C# 14+)
 // The right side runs only when the left side is not null
-customer?.Order = GetCurrentOrder();   // No call to GetCurrentOrder() if customer is null
+
+// No call to GetCurrentOrder() if customer is null
+customer?.Order = GetCurrentOrder();
 customer?.Address?.City = "Belgrade";
-customer?.Balance += 10;               // Works with compound assignment too (but not ++ or --)
+
+// Works with compound assignment too (but not ++ or --)
+customer?.Balance += 10;
 ```
 
 ### Switch statements and expressions
@@ -1166,7 +1300,8 @@ string GetShapeDescription(object shape) => shape switch
     Circle c when c.Radius > 10 => "Large circle",
     Circle _ => "Circle",
     Rectangle { Width: 0 } => "Line",
-    Rectangle { Length: var l, Width: var w } when l == w => "Square",
+    Rectangle { Length: var l, Width: var w } when l == w =>
+        "Square",
     Rectangle _ => "Rectangle",
     null => "No shape",
     _ => "Unknown shape"
@@ -1222,7 +1357,8 @@ for (int i = 0; i < 10; i++)
 }
 
 // Labeled break and continue (C# 15)
-// Jump out of, or to the next iteration of, an outer loop without a flag or goto
+// Jump out of, or to the next iteration of, an outer loop
+// without a flag or goto
 outer: for (int row = 0; row < grid.Height; row++)
 {
     for (int column = 0; column < grid.Width; column++)
@@ -1254,7 +1390,8 @@ foreach (var (index, name) in names.Index())
 }
 
 // Same thing on older runtimes
-foreach (var (name, index) in names.Select((value, i) => (value, i)))
+foreach (var (name, index) in
+    names.Select((value, i) => (value, i)))
 {
     Console.WriteLine($"{index}: {name}");
 }
@@ -1338,8 +1475,9 @@ public void AddItem(string item)
 }
 
 // System.Threading.Lock (.NET 9+ / C# 13+)
-// A dedicated lock type. The lock statement recognizes it and uses Lock.EnterScope(),
-// which is faster than Monitor on a plain object and avoids locking on arbitrary objects.
+// A dedicated lock type. The lock statement recognizes it and
+// uses Lock.EnterScope(), which is faster than Monitor on a
+// plain object and avoids locking on arbitrary objects.
 private readonly Lock _lock = new();
 
 public void AddItemModern(string item)
@@ -1350,7 +1488,8 @@ public void AddItemModern(string item)
     }
 }
 
-// Manual scope when you can't use the statement (the scope is a ref struct, disposed at end)
+// Manual scope when you can't use the statement
+// (the scope is a ref struct, disposed at end)
 using (_lock.EnterScope())
 {
     _items.Add("manual");
@@ -1373,7 +1512,8 @@ The `using` statement ensures that disposable resources are properly cleaned up,
 using (StreamReader reader = new StreamReader("file.txt"))
 {
     string content = reader.ReadToEnd();
-    // reader is automatically disposed here, even if an exception occurs
+    // reader is automatically disposed here, even if an
+    // exception occurs
 }
 
 // Using declaration (C# 8.0+)
@@ -1393,7 +1533,8 @@ using (var command = new SqlCommand(queryString, connection))
 }
 
 // Using declaration with multiple resources (C# 8.0+)
-using var fileStream = new FileStream("data.bin", FileMode.Create);
+using var fileStream =
+    new FileStream("data.bin", FileMode.Create);
 using var binaryWriter = new BinaryWriter(fileStream);
 binaryWriter.Write(42);
 // Both binaryWriter and fileStream are disposed at end of scope
@@ -1433,11 +1574,13 @@ unsafe
     Console.WriteLine($"Updated value: {value}");
 }
 
-// sizeof is safe for built-in types; other unmanaged types need an unsafe context
+// sizeof is safe for built-in types; other unmanaged types
+// need an unsafe context
 int intSize = sizeof(int);          // 4, no unsafe needed
 unsafe
 {
-    int pointSize = sizeof(Point);  // User-defined struct: unsafe required
+    // User-defined struct: unsafe required
+    int pointSize = sizeof(Point);
 }
 ```
 
@@ -1484,7 +1627,8 @@ public IEnumerable<int> GetNumbersUntil(int max, int stopAt)
 }
 
 // Using yield to implement filtering
-public IEnumerable<T> Where<T>(IEnumerable<T> source, Func<T, bool> predicate)
+public IEnumerable<T> Where<T>(
+    IEnumerable<T> source, Func<T, bool> predicate)
 {
     foreach (var item in source)
     {
@@ -1590,12 +1734,15 @@ public bool TryParse(string input, out int result)
 public double CalculateDistance(in Point p1, in Point p2)
 {
     // p1 and p2 cannot be modified
-    return Math.Sqrt(Math.Pow(p2.X - p1.X, 2) + Math.Pow(p2.Y - p1.Y, 2));
+    return Math.Sqrt(
+        Math.Pow(p2.X - p1.X, 2) + Math.Pow(p2.Y - p1.Y, 2));
 }
 
-// Ref readonly parameters (C# 12+) - pass by reference, callee can't modify,
-// and unlike 'in' the caller is expected to pass a variable (warning otherwise)
-public double Length(ref readonly Vector3 v) => Math.Sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z);
+// Ref readonly parameters (C# 12+) - pass by reference, callee
+// can't modify, and unlike 'in' the caller is expected to pass
+// a variable (warning otherwise)
+public double Length(ref readonly Vector3 v) =>
+    Math.Sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z);
 
 // Params array (variable number of arguments)
 public int Sum(params int[] numbers)
@@ -1609,7 +1756,8 @@ public int Sum(params int[] numbers)
 }
 // Usage: Sum(1, 2, 3, 4, 5);
 
-// Params collections (C# 13+) - params works with spans, IEnumerable<T>, List<T>, etc.
+// Params collections (C# 13+) - params works with spans,
+// IEnumerable<T>, List<T>, etc.
 // ReadOnlySpan<T> avoids the array allocation on every call
 public int Sum(params ReadOnlySpan<int> numbers)
 {
@@ -1662,10 +1810,13 @@ public static class StringExtensions
     }
     
     // Extension method with parameters
-    public static string Truncate(this string value, int maxLength)
+    public static string Truncate(
+        this string value, int maxLength)
     {
         if (string.IsNullOrEmpty(value)) return value;
-        return value.Length <= maxLength ? value : value.Substring(0, maxLength);
+        return value.Length <= maxLength
+            ? value
+            : value.Substring(0, maxLength);
     }
 }
 ```
@@ -1677,37 +1828,47 @@ C# 14 adds `extension` blocks. Besides methods, you can now declare extension **
 ```csharp
 // Usage
 IEnumerable<int> numbers = [1, 2, 3];
-bool empty = numbers.IsEmpty;                      // Extension property
+bool empty = numbers.IsEmpty;  // Extension property
 var doubled = numbers.MapTo(n => n * 2);
-var none = IEnumerable<int>.Identity;              // Static extension property
+// Static extension property
+var none = IEnumerable<int>.Identity;
 IEnumerable<int> more = [4, 5];
-var both = numbers + more;                         // Extension operator
+var both = numbers + more;     // Extension operator
 
 // Still a top-level, non-generic static class
 public static class EnumerableExtensions
 {
-    // Extension block: 'source' is the receiver, in scope for every instance member
+    // Extension block: 'source' is the receiver, in scope for
+    // every instance member
     extension<T>(IEnumerable<T> source)
     {
         // Extension property
         public bool IsEmpty => !source.Any();
 
         // Extension method (same as the old 'this' form)
-        public IEnumerable<T> WhereNotNull() => source.Where(x => x is not null);
+        public IEnumerable<T> WhereNotNull() =>
+            source.Where(x => x is not null);
 
-        // Type parameters that belong to the member, not the receiver, go on the member
-        public IEnumerable<TResult> MapTo<TResult>(Func<T, TResult> map) => source.Select(map);
+        // Type parameters that belong to the member, not the
+        // receiver, go on the member
+        public IEnumerable<TResult> MapTo<TResult>(
+            Func<T, TResult> map) => source.Select(map);
     }
 
-    // Receiver type only (no name): members act as static members of the type
+    // Receiver type only (no name): members act as static
+    // members of the type
     extension<T>(IEnumerable<T>)
     {
-        public static IEnumerable<T> Identity => Enumerable.Empty<T>();
+        public static IEnumerable<T> Identity =>
+            Enumerable.Empty<T>();
 
-        public static IEnumerable<T> Combine(IEnumerable<T> a, IEnumerable<T> b) => a.Concat(b);
+        public static IEnumerable<T> Combine(
+            IEnumerable<T> a, IEnumerable<T> b) => a.Concat(b);
 
         // User-defined operator as an extension
-        public static IEnumerable<T> operator +(IEnumerable<T> left, IEnumerable<T> right) => left.Concat(right);
+        public static IEnumerable<T> operator +(
+            IEnumerable<T> left, IEnumerable<T> right) =>
+            left.Concat(right);
     }
 }
 ```
@@ -1762,7 +1923,8 @@ Func<int, int> factorial = n =>
 Lambdas can now have default values for parameters:
 
 ```csharp
-var add = (int x, int y = 10) => x + y;   // A default value needs explicit parameter types
+// A default value needs explicit parameter types
+var add = (int x, int y = 10) => x + y;
 int result = add(5);      // 15
 int other = add(5, 3);    // 8
 ```
@@ -1773,10 +1935,12 @@ int other = add(5, 3);    // 8
 
 ```csharp
 // Before C# 14 you had to type every parameter to use a modifier
-TryParse<int> parseOld = (string text, out int result) => int.TryParse(text, out result);
+TryParse<int> parseOld = (string text, out int result) =>
+    int.TryParse(text, out result);
 
 // C# 14
-TryParse<int> parse = (text, out result) => int.TryParse(text, out result);
+TryParse<int> parse = (text, out result) =>
+    int.TryParse(text, out result);
 
 delegate bool TryParse<T>(string text, out T result);
 ```
@@ -1827,7 +1991,8 @@ A **delegate** is a variable that holds a method with a fixed parameter list and
 Operation op = Add;
 int result = op(3, 4); // 7
 op += Multiply;        // Multicast delegate: both methods run
-int last = op(3, 4);   // 12 - a multicast delegate returns the result of the last method
+// A multicast delegate returns the result of the last method
+int last = op(3, 4);   // 12
 op -= Add;             // Unsubscribe
 
 int Add(int a, int b) => a + b;
@@ -1841,9 +2006,11 @@ public delegate int Operation(int x, int y);
 You rarely need your own delegate type. `Func<...>` fits methods that return a value, `Action<...>` fits methods that return `void`, and `Predicate<T>` fits methods that return a `bool`.
 
 ```csharp
-Func<int, int, int> add = (a, b) => a + b;     // The last type argument is the return type
+// The last type argument is the return type
+Func<int, int, int> add = (a, b) => a + b;
 Action<string> log = message => Console.WriteLine(message);
-Predicate<int> isEven = n => n % 2 == 0;       // Same shape as Func<int, bool>
+// Same shape as Func<int, bool>
+Predicate<int> isEven = n => n % 2 == 0;
 
 int sum = add(2, 3);    // 5
 log($"Sum: {sum}");     // Prints "Sum: 5"
@@ -1935,7 +2102,8 @@ public class Person
     // Methods
     public void Introduce()
     {
-        Console.WriteLine($"Hello, my name is {Name} and I'm {Age} years old.");
+        Console.WriteLine(
+            $"Hello, my name is {Name} and I'm {Age} years old.");
     }
     
     public string GetDescription() => $"{Name}, {Age} years old";
@@ -1985,8 +2153,9 @@ public struct Point
     public override string ToString() => $"({X}, {Y})";
 }
 
-// Readonly struct (C# 7.2+) - the compiler enforces immutability and avoids
-// defensive copies when the struct is passed by 'in' or 'ref readonly'
+// Readonly struct (C# 7.2+) - the compiler enforces immutability
+// and avoids defensive copies when the struct is passed by 'in'
+// or 'ref readonly'
 public readonly struct Money(decimal amount, string currency)
 {
     public decimal Amount { get; } = amount;
@@ -2013,7 +2182,8 @@ var person3 = person1 with { Age = 31 };
 // Positional record (concise syntax)
 public record Person(string FirstName, string LastName, int Age);
 
-// Records can also be defined with standard syntax for more flexibility
+// Records can also be defined with standard syntax for more
+// flexibility
 public record Employee
 {
     public string FirstName { get; init; }
@@ -2030,10 +2200,12 @@ public record Employee
 Record structs combine the value semantics of structs with the special features of records.
 
 ```csharp
-// Record struct - positional properties are get/set (mutable) by default
+// Record struct - positional properties are get/set (mutable)
+// by default
 public record struct Point(double X, double Y);
 
-// Readonly record struct - positional properties become get/init, the usual choice
+// Readonly record struct - positional properties become
+// get/init, the usual choice
 public readonly record struct ImmutablePoint(double X, double Y);
 
 // Mutable record struct with explicit members
@@ -2057,7 +2229,9 @@ public interface IShape
     double Area { get; }
     double Perimeter { get; }
     void Draw();
-    string GetDescription() => $"Shape with area {Area} and perimeter {Perimeter}"; // Default implementation (C# 8.0+)
+    // Default implementation (C# 8.0+)
+    string GetDescription() =>
+        $"Shape with area {Area} and perimeter {Perimeter}";
 }
 
 // Implementing an interface
@@ -2078,8 +2252,10 @@ public class Circle : IShape
         Console.WriteLine("Drawing a circle");
     }
     
-    // Provide your own implementation instead of the interface default
-    public string GetDescription() => $"Circle with radius {Radius}";
+    // Provide your own implementation instead of the
+    // interface default
+    public string GetDescription() =>
+        $"Circle with radius {Radius}";
 }
 ```
 
@@ -2094,9 +2270,11 @@ public interface ILogger
     void LogError(string message) => Log($"ERROR: {message}");
     void LogWarning(string message) => Log($"WARNING: {message}");
     
-    // Static method in interface (C# 8+). From C# 15, non-virtual static members also
-    // compile for runtimes without default interface methods, such as .NET Framework
-    static string FormatMessage(string level, string message) => $"[{level}] {message}";
+    // Static method in interface (C# 8+). From C# 15, non-virtual
+    // static members also compile for runtimes without default
+    // interface methods, such as .NET Framework
+    static string FormatMessage(string level, string message) =>
+        $"[{level}] {message}";
 }
 
 // Implement only required methods
@@ -2129,9 +2307,11 @@ DayOfWeek parsed = Enum.Parse<DayOfWeek>("Friday");
 bool success = Enum.TryParse("Sunday", out DayOfWeek result);
 
 // Using flags
-Permissions userPermissions = Permissions.Read | Permissions.Write;
+Permissions userPermissions =
+    Permissions.Read | Permissions.Write;
 bool canRead = userPermissions.HasFlag(Permissions.Read); // true
-bool canExecute = userPermissions.HasFlag(Permissions.Execute); // false
+bool canExecute =
+    userPermissions.HasFlag(Permissions.Execute); // false
 
 // Basic enum
 public enum DayOfWeek
@@ -2199,7 +2379,8 @@ Console.WriteLine($"Min: {result.Min}, Max: {result.Max}");
 // Tuple as method parameter
 void ProcessData((string Name, int Age) person)
 {
-    Console.WriteLine($"Processing data for {person.Name}, {person.Age}");
+    Console.WriteLine(
+        $"Processing data for {person.Name}, {person.Age}");
 }
 ```
 
@@ -2227,7 +2408,9 @@ string? nullableString = null;
 string nonNullableString = "Hello"; // Cannot be null
 
 // Null-conditional operator
-int? length = nullableString?.Length; // null if nullableString is null
+
+// null if nullableString is null
+int? length = nullableString?.Length;
 
 // Null-coalescing assignment (C# 8.0+)
 nullableString ??= "Default";
@@ -2254,22 +2437,31 @@ Equality in C# answers one of two questions. Are these the same object (referenc
 ```csharp
 var a = new PersonClass("Ana");
 var b = new PersonClass("Ana");
-Console.WriteLine(a == b);                 // False: two different objects
+// Two different objects
+Console.WriteLine(a == b);                 // False
 Console.WriteLine(a.Equals(b));            // False
 
 var r1 = new PersonRecord("Ana");
 var r2 = new PersonRecord("Ana");
-Console.WriteLine(r1 == r2);               // True: same values
-Console.WriteLine(ReferenceEquals(r1, r2)); // False: still two objects
+// Same values
+Console.WriteLine(r1 == r2);               // True
+// Still two objects
+Console.WriteLine(ReferenceEquals(r1, r2)); // False
 
 string s1 = "hi";
 string s2 = new string(['h', 'i']);
 object o1 = s1, o2 = s2;
-Console.WriteLine(s1 == s2);               // True: string compares the text
-Console.WriteLine(o1 == o2);               // False: == on object compares references
-Console.WriteLine(o1.Equals(o2));          // True: Equals is virtual, so string's version runs
+// string compares the text
+Console.WriteLine(s1 == s2);               // True
+// == on object compares references
+Console.WriteLine(o1 == o2);               // False
+// Equals is virtual, so string's version runs
+Console.WriteLine(o1.Equals(o2));          // True
 
-public class PersonClass(string name) { public string Name { get; } = name; }
+public class PersonClass(string name)
+{
+    public string Name { get; } = name;
+}
 public record PersonRecord(string Name);
 ```
 
@@ -2280,24 +2472,33 @@ To compare a class by its values, implement `IEquatable<T>` and override `Equals
 ```csharp
 var price = new Money(10m, "EUR");
 var same = new Money(10m, "EUR");
-Console.WriteLine(price == same);                   // True
-Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
+Console.WriteLine(price == same);  // True
+Console.WriteLine(new HashSet<Money> { price, same }.Count);  // 1
 
 public sealed class Money : IEquatable<Money>
 {
     public decimal Amount { get; }
     public string Currency { get; }
 
-    public Money(decimal amount, string currency) => (Amount, Currency) = (amount, currency);
+    public Money(decimal amount, string currency) =>
+        (Amount, Currency) = (amount, currency);
 
     public bool Equals(Money? other) =>
-        other is not null && Amount == other.Amount && Currency == other.Currency;
+        other is not null
+        && Amount == other.Amount
+        && Currency == other.Currency;
 
-    public override bool Equals(object? obj) => Equals(obj as Money);
-    public override int GetHashCode() => HashCode.Combine(Amount, Currency);
+    public override bool Equals(object? obj) =>
+        Equals(obj as Money);
 
-    public static bool operator ==(Money? left, Money? right) => Equals(left, right);
-    public static bool operator !=(Money? left, Money? right) => !Equals(left, right);
+    public override int GetHashCode() =>
+        HashCode.Combine(Amount, Currency);
+
+    public static bool operator ==(Money? left, Money? right) =>
+        Equals(left, right);
+
+    public static bool operator !=(Money? left, Money? right) =>
+        !Equals(left, right);
 }
 ```
 
@@ -2313,9 +2514,11 @@ Console.WriteLine(x.SequenceEqual(y));     // True
 
 var o1 = new Order("1", ["apple"]);
 var o2 = new Order("1", ["apple"]);
-Console.WriteLine(o1 == o2);               // False: the two lists are different objects
+// The two lists are different objects
+Console.WriteLine(o1 == o2);               // False
 
-bool sameName = string.Equals("Ana", "ANA", StringComparison.OrdinalIgnoreCase);   // True
+bool sameName = string.Equals(
+    "Ana", "ANA", StringComparison.OrdinalIgnoreCase);  // True
 
 public record Order(string Id, List<string> Items);
 ```
@@ -2393,7 +2596,8 @@ TResult Convert<TSource, TResult>(TSource value)
     where TSource : notnull
     where TResult : class, new()
 {
-    var result = new TResult();   // new() lets you create a TResult
+    // new() lets you create a TResult
+    var result = new TResult();
     return result;
 }
 
@@ -2415,10 +2619,12 @@ Interfaces can declare `static abstract` and `static virtual` members. This lets
 ```csharp
 using System.Numerics;
 
-// Works for int, double, decimal, BigInteger, or any type implementing INumber<T>
+// Works for int, double, decimal, BigInteger, or any type
+// implementing INumber<T>
 public static T Sum<T>(IEnumerable<T> values) where T : INumber<T>
 {
-    T total = T.Zero;                 // Static member accessed through the type parameter
+    // Static member accessed through the type parameter
+    T total = T.Zero;
     foreach (T value in values)
         total += value;
     return total;
@@ -2513,9 +2719,10 @@ public class Person(string name, int age)
     public string Name { get; } = name;
     public int Age { get; } = age;
     
-    // Use the properties here. Reading 'name' in a method would store it
-    // a second time, in a hidden field (warning CS9124).
-    public virtual string Introduce() => $"My name is {Name} and I'm {Age} years old";
+    // Use the properties here. Reading 'name' in a method would
+    // store it a second time, in a hidden field (warning CS9124).
+    public virtual string Introduce() =>
+        $"My name is {Name} and I'm {Age} years old";
     
     // Can still have additional constructors
     public Person(string name) : this(name, 0)
@@ -2525,12 +2732,14 @@ public class Person(string name, int age)
 }
 
 // Inheritance with primary constructors
-public class Employee(string name, int age, string department) : Person(name, age)
+public class Employee(string name, int age, string department)
+    : Person(name, age)
 {
     public string Department { get; } = department;
     
     // Extends the base version
-    public override string Introduce() => $"{base.Introduce()} working in {Department}";
+    public override string Introduce() =>
+        $"{base.Introduce()} working in {Department}";
 }
 ```
 
@@ -2604,7 +2813,8 @@ public abstract class Shape
     // Concrete method
     public void PrintInfo()
     {
-        Console.WriteLine($"Area: {Area}, Perimeter: {Perimeter()}");
+        Console.WriteLine(
+            $"Area: {Area}, Perimeter: {Perimeter()}");
     }
 }
 
@@ -2650,14 +2860,15 @@ public class Derived : Base
 {
     public override void Method1() { }
     
-    // Sealed method (can't be overridden further in inheritance chain)
+    // Sealed method (can't be overridden further in
+    // inheritance chain)
     public sealed override void Method2() { }
 }
 
 public class Further : Derived
 {
     public override void Method1() { } // OK
-    // public override void Method2() { } // Error: cannot override sealed method
+    // public override void Method2() { } // Error: it is sealed
 }
 ```
 
@@ -2704,7 +2915,8 @@ Types can define how built-in operators behave on them. Operators are `public st
 Vector2 a = (1, 2);          // Implicit conversion from tuple
 Vector2 b = new(3, 4);
 Vector2 sum = a + b;         // (4, 6)
-a += b;                      // Calls the instance operator +=, no new value allocated
+// Calls the instance operator +=, no new value allocated
+a += b;
 double length = (double)b;   // 5
 
 public struct Vector2(double x, double y)
@@ -2713,20 +2925,27 @@ public struct Vector2(double x, double y)
     public double Y { get; set; } = y;
 
     // Binary operator (static, returns a new value)
-    public static Vector2 operator +(Vector2 a, Vector2 b) => new(a.X + b.X, a.Y + b.Y);
-    public static Vector2 operator *(Vector2 v, double k) => new(v.X * k, v.Y * k);
+    public static Vector2 operator +(Vector2 a, Vector2 b) =>
+        new(a.X + b.X, a.Y + b.Y);
+    public static Vector2 operator *(Vector2 v, double k) =>
+        new(v.X * k, v.Y * k);
 
     // Unary operator
-    public static Vector2 operator -(Vector2 v) => new(-v.X, -v.Y);
+    public static Vector2 operator -(Vector2 v) =>
+        new(-v.X, -v.Y);
 
     // Comparison operators must be declared in pairs
-    public static bool operator ==(Vector2 a, Vector2 b) => a.X == b.X && a.Y == b.Y;
-    public static bool operator !=(Vector2 a, Vector2 b) => !(a == b);
-    public override bool Equals(object? obj) => obj is Vector2 v && this == v;
+    public static bool operator ==(Vector2 a, Vector2 b) =>
+        a.X == b.X && a.Y == b.Y;
+    public static bool operator !=(Vector2 a, Vector2 b) =>
+        !(a == b);
+    public override bool Equals(object? obj) =>
+        obj is Vector2 v && this == v;
     public override int GetHashCode() => HashCode.Combine(X, Y);
 
-    // User-defined compound assignment (C# 14+): mutates 'this', returns void
-    // Used for 'v += other' when the target is a variable; falls back to '+' otherwise
+    // User-defined compound assignment (C# 14+): mutates 'this',
+    // returns void. Used for 'v += other' when the target is a
+    // variable; falls back to '+' otherwise
     public void operator +=(Vector2 other)
     {
         X += other.X;
@@ -2741,8 +2960,10 @@ public struct Vector2(double x, double y)
     }
 
     // Implicit and explicit conversions
-    public static implicit operator Vector2((double X, double Y) t) => new(t.X, t.Y);
-    public static explicit operator double(Vector2 v) => Math.Sqrt(v.X * v.X + v.Y * v.Y);
+    public static implicit operator Vector2(
+        (double X, double Y) t) => new(t.X, t.Y);
+    public static explicit operator double(Vector2 v) =>
+        Math.Sqrt(v.X * v.X + v.Y * v.Y);
 }
 ```
 
@@ -2780,31 +3001,37 @@ Collection expressions are a concise way to initialize collections, introduced i
 int[] numbers = [1, 2, 3, 4, 5];                   // Array
 List<string> names = ["Alice", "Bob", "Charlie"];  // List
 HashSet<char> letters = ['a', 'b', 'c'];           // HashSet
-Span<int> span = [1, 2, 3];                        // Span (stack-allocated when possible)
+// Span (stack-allocated when possible)
+Span<int> span = [1, 2, 3];
 ReadOnlySpan<byte> bytes = [0x01, 0x02];
-IEnumerable<int> sequence = [1, 2, 3];             // Interfaces work too
-int[] empty = [];                                  // Empty collection
+IEnumerable<int> sequence = [1, 2, 3];  // Interfaces work too
+int[] empty = [];                       // Empty collection
 
-// Any type with a collection initializer (Add method) or a [CollectionBuilder] attribute works.
-// A Dictionary<TKey, TValue> takes only an empty []. The [key: value] form
-// (dictionary expressions) is still a proposal, so use a collection initializer.
+// Any type with a collection initializer (Add method) or a
+// [CollectionBuilder] attribute works.
+// A Dictionary<TKey, TValue> takes only an empty []. The
+// [key: value] form (dictionary expressions) is still a
+// proposal, so use a collection initializer.
 
 // Spread operator - combining collections
-int[] moreNumbers = [0, .. numbers, 6];     // [0, 1, 2, 3, 4, 5, 6]
-string[] firstTwo = [.. names.Take(2)];     // ["Alice", "Bob"]
-int[] copy = [.. numbers];                  // Shallow copy
+int[] moreNumbers = [0, .. numbers, 6];  // [0, 1, 2, 3, 4, 5, 6]
+string[] firstTwo = [.. names.Take(2)];  // ["Alice", "Bob"]
+int[] copy = [.. numbers];               // Shallow copy
 
 // Collection expression arguments (C# 15)
-// 'with(...)' must be the first element and passes constructor arguments.
-// Not available for arrays or spans.
+// 'with(...)' must be the first element and passes
+// constructor arguments. Not available for arrays or spans.
 List<string> sized = [with(capacity: 100), .. names];
-HashSet<string> ignoreCase = [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO"]; // 1 item
+// 1 item
+HashSet<string> ignoreCase =
+    [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO"];
 ```
 
 Collection expressions pair with **list patterns** for matching (see [List patterns](#list-patterns-c-110)):
 
 ```csharp
-bool IsValidPoint(int[] point) => point is [var x, var y] && x >= 0 && y >= 0;
+bool IsValidPoint(int[] point) =>
+    point is [var x, var y] && x >= 0 && y >= 0;
 ```
 
 ### First-class spans (C# 14+)
@@ -2813,12 +3040,19 @@ C# 14 adds implicit conversions between arrays, `Span<T>`, and `ReadOnlySpan<T>`
 
 ```csharp
 int[] data = [3, 1, 2];
-ReadOnlySpan<int> view = data;           // Array to ReadOnlySpan<T>, no copy
-Span<int> writable = data;               // Array to Span<T>
-ReadOnlySpan<int> readOnly = writable;   // Span<T> to ReadOnlySpan<T>
+// Array to ReadOnlySpan<T>, no copy
+ReadOnlySpan<int> view = data;
+
+// Array to Span<T>
+Span<int> writable = data;
+
+// Span<T> to ReadOnlySpan<T>
+ReadOnlySpan<int> readOnly = writable;
 
 // Extension methods declared on spans now bind to arrays directly
-int position = data.IndexOf(2);          // MemoryExtensions.IndexOf; before C# 14 this needed data.AsSpan()
+
+// Before C# 14 this needed data.AsSpan()
+int position = data.IndexOf(2);  // MemoryExtensions.IndexOf
 ```
 
 Because the span conversions are now part of overload resolution, a call that used to pick a LINQ overload can bind to a `MemoryExtensions` overload instead. The behavior is the same in almost every case, but check the breaking-changes list when upgrading a library to C# 14.
@@ -2829,19 +3063,28 @@ Arrays are fixed-size collections of elements of the same type. They provide eff
 
 ```csharp
 // Declaration and initialization
-int[] numbers = new int[5];                      // Array of 5 integers with default values (0)
-int[] initialized = new int[] { 1, 2, 3, 4, 5 }; // Initialized array
-int[] shorthand = { 1, 2, 3, 4, 5 };             // Shorthand initialization
+
+// Array of 5 integers with default values (0)
+int[] numbers = new int[5];
+
+// Initialized array
+int[] initialized = new int[] { 1, 2, 3, 4, 5 };
+
+// Shorthand initialization
+int[] shorthand = { 1, 2, 3, 4, 5 };
 string[] names = { "Alice", "Bob", "Charlie" };
 
 // Accessing elements
-int firstNumber = numbers[0];                     // First element (zero-based indexing)
-numbers[0] = 10;                                  // Assign value to first element
+
+// First element (zero-based indexing)
+int firstNumber = numbers[0];
+// Assign value to first element
+numbers[0] = 10;
 
 // Multi-dimensional arrays
-int[,] matrix = new int[3, 3];                    // 3x3 2D array
-matrix[0, 0] = 1;                                 // Assign to specific position
-int[,] initialized2D = {                          // Initialize 2D array
+int[,] matrix = new int[3, 3];  // 3x3 2D array
+matrix[0, 0] = 1;               // Assign to specific position
+int[,] initialized2D = {        // Initialize 2D array
     { 1, 2, 3 },
     { 4, 5, 6 },
     { 7, 8, 9 }
@@ -2854,11 +3097,12 @@ jagged[1] = new int[] { 4, 5 };
 jagged[2] = new int[] { 6, 7, 8, 9 };
 
 // Array properties and methods
-int length = numbers.Length;                      // Number of elements
-Array.Sort(numbers);                              // Sort array in-place
-Array.Reverse(numbers);                           // Reverse array in-place
-int index = Array.IndexOf(names, "Bob");          // Find index of element
-bool exists = Array.Exists(numbers, n => n > 10); // Check if condition exists
+int length = numbers.Length;             // Number of elements
+Array.Sort(numbers);                     // Sort array in-place
+Array.Reverse(numbers);                  // Reverse array in-place
+int index = Array.IndexOf(names, "Bob"); // Find index of element
+// Check if condition exists
+bool exists = Array.Exists(numbers, n => n > 10);
 ```
 
 ## Indices and ranges (C# 8.0+)
@@ -2868,7 +3112,8 @@ The `^` operator counts from the end and the `..` operator slices. They work on 
 ```csharp
 int[] numbers = [10, 20, 30, 40, 50];
 
-int last = numbers[^1];            // 50  (^1 is the last element, ^0 is one past the end)
+// ^1 is the last element, ^0 is one past the end
+int last = numbers[^1];            // 50
 int secondLast = numbers[^2];      // 40
 
 int[] firstTwo = numbers[..2];     // [10, 20]  (end is exclusive)
@@ -2877,7 +3122,8 @@ int[] middle = numbers[1..^1];     // [20, 30, 40]
 int[] all = numbers[..];           // Copy of the whole array
 
 List<int> list = [10, 20, 30];
-List<int> firstTwoItems = list[..2]; // [10, 20], a new list (.NET 8+)
+// A new list (.NET 8+)
+List<int> firstTwoItems = list[..2]; // [10, 20]
 
 // Index and Range are real types you can store and pass around
 Index lastIndex = ^1;
@@ -2914,34 +3160,39 @@ Lists are dynamic arrays that can grow or shrink in size. They provide flexibili
 using System.Collections.Generic;
 
 // Create a list
-List<string> names = new List<string>();          // Empty list
-List<int> numbers = new List<int> { 1, 2, 3 };    // Initialized list
+List<string> names = new List<string>();      // Empty list
+List<int> numbers = new List<int> { 1, 2, 3 }; // Initialized list
 
 // Add elements  
-names.Add("Alice");                               // Add single element
-names.AddRange(new[] { "Bob", "Charlie" });       // Add multiple elements
+names.Add("Alice");  // Add single element
+// Add multiple elements
+names.AddRange(new[] { "Bob", "Charlie" });
 
 // Access elements
-string first = names[0];                          // Access by index
-names[0] = "Alicia";                              // Modify by index
+string first = names[0];  // Access by index
+names[0] = "Alicia";      // Modify by index
 
 // Remove elements
-names.Remove("Bob");                              // Remove specific element
-names.RemoveAt(0);                                // Remove element at index
-names.RemoveAll(x => x.StartsWith("C"));          // Remove all that match condition
-names.Clear();                                    // Remove all elements
+names.Remove("Bob");  // Remove specific element
+names.RemoveAt(0);    // Remove element at index
+// Remove all that match condition
+names.RemoveAll(x => x.StartsWith("C"));
+names.Clear();        // Remove all elements
 
 // Search and query
-bool contains = numbers.Contains(2);              // Check if contains value
-int index = numbers.IndexOf(3);                   // Find index of element
-List<int> filtered = numbers.FindAll(n => n > 1); // Find all matching elements
-int found = numbers.Find(n => n > 2);             // Find first matching element
+bool contains = numbers.Contains(2);  // Check if contains value
+int index = numbers.IndexOf(3);       // Find index of element
+// Find all matching elements
+List<int> filtered = numbers.FindAll(n => n > 1);
+// Find first matching element
+int found = numbers.Find(n => n > 2);
 
 // Other operations
-int count = numbers.Count;                       // Number of elements
-numbers.Sort();                                  // Sort list in-place
-numbers.Reverse();                               // Reverse list in-place
-numbers.ForEach(n => Console.WriteLine(n));      // Perform action on each element
+int count = numbers.Count;  // Number of elements
+numbers.Sort();             // Sort list in-place
+numbers.Reverse();          // Reverse list in-place
+// Perform action on each element
+numbers.ForEach(n => Console.WriteLine(n));
 ```
 
 ## Dictionary
@@ -2953,13 +3204,15 @@ using System.Collections.Generic;
 
 // Create a dictionary
 Dictionary<string, int> ages = new Dictionary<string, int>();
-Dictionary<string, string> capitals = new Dictionary<string, string>
-{
-    { "USA", "Washington D.C." },
-    { "UK", "London" }
-};
+Dictionary<string, string> capitals =
+    new Dictionary<string, string>
+    {
+        { "USA", "Washington D.C." },
+        { "UK", "London" }
+    };
 
-// Index initializer, the other syntax (one initializer can't mix the two)
+// Index initializer, the other syntax (one initializer can't
+// mix the two)
 var moreCapitals = new Dictionary<string, string>
 {
     ["France"] = "Paris",
@@ -2968,11 +3221,14 @@ var moreCapitals = new Dictionary<string, string>
 
 // Add entries
 ages.Add("Alice", 30);
-ages["Bob"] = 25;                     // Add or update using indexer
+ages["Bob"] = 25;  // Add or update using indexer
 
 // Access values
-int aliceAge = ages["Alice"];         // Access by key (throws if not found)
-bool success = ages.TryGetValue("Charlie", out int charlieAge); // Safe access
+
+// Access by key (throws if not found)
+int aliceAge = ages["Alice"];
+// Safe access
+bool success = ages.TryGetValue("Charlie", out int charlieAge);
 
 // Check existence
 bool containsKey = ages.ContainsKey("Alice");
@@ -3003,12 +3259,14 @@ using System.Collections.Generic;
 
 // Create a HashSet
 HashSet<int> uniqueNumbers = new HashSet<int>();
-HashSet<string> fruits = new HashSet<string> { "Apple", "Banana", "Orange" };
+HashSet<string> fruits =
+    new HashSet<string> { "Apple", "Banana", "Orange" };
 
 // Add elements
-uniqueNumbers.Add(1);                 // Returns true if added
-uniqueNumbers.Add(1);                 // Returns false (already exists)
-uniqueNumbers.UnionWith(new[] { 2, 3, 4 }); // Add multiple elements
+uniqueNumbers.Add(1);  // Returns true if added
+uniqueNumbers.Add(1);  // Returns false (already exists)
+// Add multiple elements
+uniqueNumbers.UnionWith(new[] { 2, 3, 4 });
 
 // Check membership
 bool contains = fruits.Contains("Apple"); // Fast lookup
@@ -3020,8 +3278,11 @@ bool removed = fruits.Remove("Banana");
 HashSet<int> setA = new HashSet<int> { 1, 2, 3 };
 HashSet<int> setB = new HashSet<int> { 3, 4, 5 };
 
-// Each method changes the set it is called on, so start from a copy
-var unionSet = new HashSet<int>(setA);   // Not "union": that word starts a union type in C# 15
+// Each method changes the set it is called on,
+// so start from a copy
+
+// Not "union": that word starts a union type in C# 15
+var unionSet = new HashSet<int>(setA);
 unionSet.UnionWith(setB);             // Union: { 1, 2, 3, 4, 5 }
 
 var intersection = new HashSet<int>(setA);
@@ -3031,7 +3292,8 @@ var difference = new HashSet<int>(setA);
 difference.ExceptWith(setB);          // Difference: { 1, 2 }
 
 var symmetric = new HashSet<int>(setA);
-symmetric.SymmetricExceptWith(setB);  // Symmetric difference: { 1, 2, 4, 5 }
+// Symmetric difference
+symmetric.SymmetricExceptWith(setB);  // { 1, 2, 4, 5 }
 
 bool isSubset = setA.IsSubsetOf(setB);
 bool isSuperset = setA.IsSupersetOf(setB);
@@ -3050,9 +3312,10 @@ queue.Enqueue("First");               // Add to end
 queue.Enqueue("Second");
 queue.Enqueue("Third");
 
-string next = queue.Peek();           // View next item without removing
-string dequeued = queue.Dequeue();    // Remove and return next item
-int count = queue.Count;              // Number of items
+// View next item without removing
+string next = queue.Peek();
+string dequeued = queue.Dequeue();  // Remove and return next item
+int count = queue.Count;            // Number of items
 bool contains = queue.Contains("Second");
 
 // Stack (Last In, First Out)
@@ -3061,9 +3324,9 @@ stack.Push(1);                        // Add to top
 stack.Push(2);
 stack.Push(3);
 
-int top = stack.Peek();               // View top item without removing
-int popped = stack.Pop();             // Remove and return top item
-int stackCount = stack.Count;         // Number of items
+int top = stack.Peek();        // View top item without removing
+int popped = stack.Pop();      // Remove and return top item
+int stackCount = stack.Count;  // Number of items
 bool stackContains = stack.Contains(2);
 ```
 
@@ -3083,56 +3346,117 @@ bool stackContains = stack.Contains(2);
 
 LINQ (Language Integrated Query) is a set of methods that filter, sort, group and transform collections, such as `Where`, `Select` and `GroupBy`. The same methods work on lists in memory and, through Entity Framework, on databases.
 
+The examples on this page use this list:
+
 ```csharp
 using System.Linq;
 
-List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+List<int> numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+```
 
-// Filtering
-var evens = numbers.Where(n => n % 2 == 0);        // [2, 4, 6, 8, 10]
-var greaterThanFive = numbers.Where(n => n > 5);   // [6, 7, 8, 9, 10]
+## Filtering
 
-// Transformation
-var doubled = numbers.Select(n => n * 2);          // [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
-var numberObjects = numbers.Select(n => new { Value = n, IsEven = n % 2 == 0 });
+`Where` keeps only the items that match a condition.
 
-// Ordering
-var ascending = numbers.OrderBy(n => n);           // [1, 2, 3, ...]
-var descending = numbers.OrderByDescending(n => n); // [10, 9, 8, ...]
-var complex = numbers.OrderBy(n => n % 3).ThenByDescending(n => n); // Multiple criteria
+```csharp
+// [2, 4, 6, 8, 10]
+var evens = numbers.Where(n => n % 2 == 0);
+// [6, 7, 8, 9, 10]
+var greaterThanFive = numbers.Where(n => n > 5);
+```
 
-// Aggregation
+## Projection
+
+`Select` turns each item into a new value.
+
+```csharp
+// [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+var doubled = numbers.Select(n => n * 2);
+var numberObjects = numbers
+    .Select(n => new { Value = n, IsEven = n % 2 == 0 });
+```
+
+## Ordering
+
+`OrderBy` sorts by a key, and `ThenBy` or `ThenByDescending` adds a second key.
+
+```csharp
+// [1, 2, 3, ...]
+var ascending = numbers.OrderBy(n => n);
+
+// [10, 9, 8, ...]
+var descending = numbers.OrderByDescending(n => n);
+
+// Multiple criteria
+var complex = numbers
+    .OrderBy(n => n % 3)
+    .ThenByDescending(n => n);
+```
+
+## Aggregation
+
+These methods turn the whole sequence into one value.
+
+```csharp
 int sum = numbers.Sum();                           // 55
 int min = numbers.Min();                           // 1
 int max = numbers.Max();                           // 10
 double average = numbers.Average();                // 5.5
-int product = numbers.Aggregate((a, b) => a * b);  // 3628800 (factorial of 10)
+// Factorial of 10
+int product = numbers.Aggregate((a, b) => a * b);  // 3628800
+```
 
-// Quantifiers
+## Quantifiers
+
+`All`, `Any` and `Contains` check the items and return a `bool`.
+
+```csharp
 bool allEven = numbers.All(n => n % 2 == 0);       // false
 bool anyEven = numbers.Any(n => n % 2 == 0);       // true
 bool containsSeven = numbers.Contains(7);          // true
+```
 
-// Partitioning
-var firstThree = numbers.Take(3);                  // [1, 2, 3]
-var skipFirstThree = numbers.Skip(3);              // [4, 5, 6, 7, 8, 9, 10]
-var takeLast = numbers.TakeLast(2);                // [9, 10]
-var skipLast = numbers.SkipLast(2);                // [1, 2, 3, 4, 5, 6, 7, 8]
+## Partitioning
 
-// Element operations
+These methods take or skip items at the start or at the end of a sequence.
+
+```csharp
+var firstThree = numbers.Take(3);      // [1, 2, 3]
+var skipFirstThree = numbers.Skip(3);  // [4, 5, 6, 7, 8, 9, 10]
+var takeLast = numbers.TakeLast(2);    // [9, 10]
+var skipLast = numbers.SkipLast(2);    // [1, 2, 3, 4, 5, 6, 7, 8]
+```
+
+## Element operations
+
+These methods return one item instead of a sequence.
+
+```csharp
 int first = numbers.First();                       // 1
 int firstEven = numbers.First(n => n % 2 == 0);    // 2
 int lastOdd = numbers.Last(n => n % 2 != 0);       // 9
 int single = numbers.Where(n => n == 5).Single();  // 5
+```
 
-// Grouping
-var groups = numbers.GroupBy(n => n % 3);          // Groups by remainder when divided by 3
+## Grouping
+
+`GroupBy` puts the items with the same key into one group.
+
+```csharp
+// Groups by remainder when divided by 3
+var groups = numbers.GroupBy(n => n % 3);
 foreach (var group in groups)
 {
-    Console.WriteLine($"Remainder {group.Key}: {string.Join(", ", group)}");
+    Console.WriteLine(
+        $"Remainder {group.Key}: {string.Join(", ", group)}");
 }
+```
 
-// Query syntax (alternative to method syntax)
+## Query syntax
+
+Query syntax is an alternative to method syntax, and the compiler turns it into the same method calls.
+
+```csharp
 var queryResult = from n in numbers
                   where n > 5
                   orderby n descending
@@ -3147,40 +3471,60 @@ These ship with the runtime, so what you can use depends on the target framework
 var people = new List<Person> { /* ... */ };
 var orders = new List<Order> { /* ... */ };
 
-// .NET 6: Chunk, MinBy / MaxBy, DistinctBy, ExceptBy, IntersectBy, UnionBy, TryGetNonEnumeratedCount
-var pages = numbers.Chunk(3);                                  // [[1,2,3],[4,5,6],...]
-var oldest = people.MaxBy(p => p.Age);                         // The Person, not the age
+// .NET 6: Chunk, MinBy / MaxBy, DistinctBy, ExceptBy,
+// IntersectBy, UnionBy, TryGetNonEnumeratedCount
+var pages = numbers.Chunk(3);           // [[1,2,3],[4,5,6],...]
+var oldest = people.MaxBy(p => p.Age);  // The Person, not the age
 var uniqueByName = people.DistinctBy(p => p.Name);
 
-// .NET 7: Order / OrderDescending for sequences that are their own key
-var sorted = numbers.Order();                                  // Same as OrderBy(n => n)
+// .NET 7: Order / OrderDescending for sequences that are
+// their own key
+var sorted = numbers.Order();  // Same as OrderBy(n => n)
 
 // .NET 9: CountBy, AggregateBy, Index
-var wordCounts = words.CountBy(w => w);                        // KeyValuePair<string, int> per key
+
+// KeyValuePair<string, int> per key
+var wordCounts = words.CountBy(w => w);
 var scoreByCategory = items.AggregateBy(
     keySelector: i => i.Category,
     seed: 0,
     func: (total, i) => total + i.Score);
-foreach (var (index, person) in people.Index())                // (int Index, T Item) tuples
+// (int Index, T Item) tuples
+foreach (var (index, person) in people.Index())
     Console.WriteLine($"{index}: {person.Name}");
 
-// .NET 10: LeftJoin / RightJoin, Shuffle, Sequence, InfiniteSequence
-var withOrders = people.LeftJoin(orders,                       // Every person, order may be null
+// .NET 10: LeftJoin / RightJoin, Shuffle, Sequence,
+// InfiniteSequence
+
+// Every person, order may be null
+var withOrders = people.LeftJoin(orders,
     p => p.Id,
     o => o.CustomerId,
     (p, o) => new { p.Name, Total = o?.Total ?? 0m });
-var randomOrder = numbers.Shuffle();                           // Uniformly shuffled sequence
-var evens = Enumerable.Sequence(0, 100, step: 2);              // 0, 2, 4, ... 100 (inclusive)
-var ids = Enumerable.InfiniteSequence(1, 1).Take(5);           // 1, 2, 3, 4, 5 (start, step)
 
-// .NET 11: FullJoin, and Join / GroupJoin / FullJoin overloads without a result selector (they return tuples)
-foreach (var (person, order) in people.FullJoin(orders,       // Keeps unmatched rows from both sides
+// Uniformly shuffled sequence
+var randomOrder = numbers.Shuffle();
+
+// 0, 2, 4, ... 100 (inclusive)
+var evens = Enumerable.Sequence(0, 100, step: 2);
+
+// 1, 2, 3, 4, 5 (start, step)
+var ids = Enumerable.InfiniteSequence(1, 1).Take(5);
+
+// .NET 11: FullJoin, and Join / GroupJoin / FullJoin overloads
+// without a result selector (they return tuples)
+
+// Keeps unmatched rows from both sides
+foreach (var (person, order) in people.FullJoin(orders,
     p => p.Id,
     o => o.CustomerId))
-    Console.WriteLine($"{person?.Name ?? "(no customer)"}: {order?.Total ?? 0m}");
+    Console.WriteLine($"{person?.Name ?? "(no customer)"}: " +
+        $"{order?.Total ?? 0m}");
 
 // .NET 11: build an equality comparer from a key
-var byName = EqualityComparer<Person>.Create(p => p?.Name);   // The key selector also gets null
+
+// The key selector also gets null
+var byName = EqualityComparer<Person>.Create(p => p?.Name);
 var uniquePeople = people.Distinct(byName);
 ```
 
@@ -3279,7 +3623,8 @@ string GetQuadrant(int x, int y) => (x, y) switch
 // 'and', 'or', and 'not' patterns (C# 9.0+)
 if (person is { Age: > 20 and < 30, Name: "Alice" or "Bob" })
 {
-    Console.WriteLine("Person is between 20-30 and named Alice or Bob");
+    Console.WriteLine(
+        "Person is between 20-30 and named Alice or Bob");
 }
 
 // In switch expression
@@ -3301,14 +3646,16 @@ string CheckValue(int value) => value switch
 // List pattern in C# 11
 var numbers = new[] { 1, 2, 3, 4 };
 
-bool IsFirstTwoPositive(int[] numbers) => numbers is [> 0, > 0, ..];
+bool IsFirstTwoPositive(int[] numbers) =>
+    numbers is [> 0, > 0, ..];
 
 string DescribeArray(int[] arr) => arr switch
 {
     [] => "Empty array",
     [var single] => $"Single item: {single}",
     [var first, var second] => $"Two items: {first}, {second}",
-    [var first, .. var middle, var last] => $"Multiple items, starts with {first}, ends with {last}",
+    [var first, .. var middle, var last] =>
+        $"Multiple items, starts with {first}, ends with {last}",
     _ => "Unknown pattern"
 };
 ```
@@ -3340,19 +3687,23 @@ double Area(Shape shape) => shape switch
 {
     Circle(var r) => Math.PI * r * r,
     Square(var s) => s * s,
-    // No warning and no default arm: the compiler knows these are all the cases
+    // No warning and no default arm: the compiler knows these
+    // are all the cases
 };
 
-Pet pet = new Dog("Rex");            // Implicit conversion from each case type
+// Implicit conversion from each case type
+Pet pet = new Dog("Rex");
 
 string name = pet switch
 {
     Dog d => d.Name,
     Cat c => c.Name,
-    Bird b => b.Name,                // Exhaustive: adding a case type breaks this switch
+    // Exhaustive: adding a case type breaks this switch
+    Bird b => b.Name,
 };
 
-// Closed hierarchy: 'closed' implies abstract; derived types must be in this assembly
+// Closed hierarchy: 'closed' implies abstract; derived types
+// must be in this assembly
 public closed record class Shape;
 public record class Circle(double Radius) : Shape;
 public record class Square(double Side) : Shape;
@@ -3372,23 +3723,29 @@ A union has a few more rules:
 ```csharp
 // Uses Pet and pet from the example above
 
-// The compiler generates a struct with a Value property of type object?
-Pet nobody = default;                          // A default union holds null
+// The compiler generates a struct with a Value property of
+// type object?
+Pet nobody = default;  // A default union holds null
 string label = nobody switch
 {
     Dog d => d.Name,
     Cat c => c.Name,
     Bird b => b.Name,
-    null => "no pet",                          // Without this arm, null throws SwitchExpressionException
+    // Without this arm, null throws SwitchExpressionException
+    null => "no pet",
 };
 
 // Type patterns test the contents, not the union itself
 bool isRex = pet is Dog { Name: "Rex" };
 
-// Case types can be any type: classes, structs, records, interfaces, primitives
-public union IntOrString(int, string);         // Value-type cases are boxed
+// Case types can be any type: classes, structs, records,
+// interfaces, primitives
 
-// A union can have a body, but no instance fields or auto-properties
+// Value-type cases are boxed
+public union IntOrString(int, string);
+
+// A union can have a body, but no instance fields or
+// auto-properties
 public record class Meters(double Value);
 public record class Feet(double Value);
 
@@ -3398,7 +3755,8 @@ public union Length(Meters, Feet)
     {
         Meters m => m.Value,
         Feet f => f.Value * 0.3048,
-        null => throw new InvalidOperationException("Length has no value"),
+        null => throw new InvalidOperationException(
+            "Length has no value"),
     };
 }
 ```
@@ -3423,7 +3781,8 @@ try
     // Code that might throw an exception
     int divisor = 0;
     int result = 10 / divisor; // Will throw DivideByZeroException
-    File.ReadAllText("nonexistent.txt"); // Will throw FileNotFoundException
+    // Will throw FileNotFoundException
+    File.ReadAllText("nonexistent.txt");
 }
 catch (DivideByZeroException ex)
 {
@@ -3432,11 +3791,14 @@ catch (DivideByZeroException ex)
     // Log the exception details for developers
     Logger.LogError(ex, "Division by zero occurred");
     // Provide user-friendly message
-    ShowUserErrorMessage("A calculation error occurred. Please try different input values.");
+    ShowUserErrorMessage("A calculation error occurred. " +
+        "Please try different input values.");
 }
-catch (FileNotFoundException ex) when (ex.FileName.Contains("nonexistent"))
+catch (FileNotFoundException ex)
+    when (ex.FileName.Contains("nonexistent"))
 {
-    // Exception filter (C# 6.0+) allows conditionals to catch blocks
+    // Exception filter (C# 6.0+) allows conditionals to catch
+    // blocks
     Console.WriteLine($"File not found: {ex.FileName}");
 }
 catch (IOException ex)
@@ -3452,7 +3814,8 @@ catch (Exception ex)
 }
 finally
 {
-    // Code that always executes, whether an exception occurred or not
+    // Code that always executes, whether an exception occurred
+    // or not
     Console.WriteLine("This always runs");
     // Common cleanup operations:
     // - Close file handles
@@ -3492,17 +3855,20 @@ void ProcessData(string data)
 {
     if (data == null)
     {
-        throw new ArgumentNullException(nameof(data), "Data cannot be null.");
+        throw new ArgumentNullException(
+            nameof(data), "Data cannot be null.");
     }
     
     if (data.Length == 0)
     {
-        throw new ArgumentException("Data cannot be empty.", nameof(data));
+        throw new ArgumentException(
+            "Data cannot be empty.", nameof(data));
     }
     
     if (!IsValidFormat(data))
     {
-        throw new FormatException($"Data '{data}' is not in the required format.");
+        throw new FormatException(
+            $"Data '{data}' is not in the required format.");
     }
     
     // Process valid data...
@@ -3564,15 +3930,19 @@ public class CustomerNotFoundException : Exception
         CustomerId = customerId;
     }
     
-    public CustomerNotFoundException(int customerId, Exception innerException)
-        : base($"Customer with ID {customerId} was not found", innerException)
+    public CustomerNotFoundException(
+        int customerId, Exception innerException)
+        : base($"Customer with ID {customerId} was not found",
+            innerException)
     {
         CustomerId = customerId;
     }
 }
 
-// Note: the old serialization constructor and GetObjectData override are obsolete since .NET 8
-// (warning SYSLIB0051). BinaryFormatter is removed in .NET 9, so don't add them to new exceptions.
+// Note: the old serialization constructor and GetObjectData
+// override are obsolete since .NET 8 (warning SYSLIB0051).
+// BinaryFormatter is removed in .NET 9, so don't add them to
+// new exceptions.
 ```
 ## Performance considerations
 
@@ -3622,7 +3992,8 @@ void WriteReport()
 Types that need asynchronous work to clean up, such as flushing a stream to the network, implement `IAsyncDisposable`. Use `await using` with them.
 
 ```csharp
-await using var stream = File.Create("log.txt");    // FileStream implements IAsyncDisposable
+// FileStream implements IAsyncDisposable
+await using var stream = File.Create("log.txt");
 await stream.WriteAsync("Started\n"u8.ToArray());
 
 await using (var connection = await OpenConnectionAsync())
@@ -3641,11 +4012,13 @@ public sealed class ReportWriter : IDisposable
     private readonly StreamWriter _writer;
     private bool _disposed;
 
-    public ReportWriter(string path) => _writer = new StreamWriter(path);
+    public ReportWriter(string path) =>
+        _writer = new StreamWriter(path);
 
     public void Write(string line)
     {
-        ObjectDisposedException.ThrowIf(_disposed, this);   // .NET 7+
+        // .NET 7+
+        ObjectDisposedException.ThrowIf(_disposed, this);
         _writer.WriteLine(line);
     }
 
@@ -3670,7 +4043,8 @@ public class Connection : IDisposable
     public void Dispose()
     {
         Dispose(disposing: true);
-        GC.SuppressFinalize(this);       // No finalizer needs to run for this object
+        // No finalizer needs to run for this object
+        GC.SuppressFinalize(this);
     }
 
     protected virtual void Dispose(bool disposing)
@@ -3680,7 +4054,8 @@ public class Connection : IDisposable
         {
             // Dispose the managed objects this class owns
         }
-        // Free unmanaged resources here, if the class owns any directly
+        // Free unmanaged resources here, if the class owns any
+        // directly
         _disposed = true;
     }
 }
@@ -3739,7 +4114,8 @@ Don't use it for **CPU-bound operations**. For computationally intensive work, u
 ## Async and await basics
 
 ```csharp
-// Create one HttpClient and reuse it. A new client per request can run out of sockets.
+// Create one HttpClient and reuse it. A new client per request
+// can run out of sockets.
 // In ASP.NET Core, get clients from IHttpClientFactory instead.
 private static readonly HttpClient client = new HttpClient();
 
@@ -3758,7 +4134,8 @@ public async Task ProcessDataAsync()
     Console.WriteLine("Starting data download...");
     
     // Await the asynchronous operation
-    string data = await DownloadDataAsync("https://example.com/api/data");
+    string data = await DownloadDataAsync(
+        "https://example.com/api/data");
     
     Console.WriteLine($"Downloaded {data.Length} characters");
 }
@@ -3809,9 +4186,12 @@ public Task<int> CalculateAsync(int a, int b)
 // Task.WhenAll - run multiple tasks in parallel
 public async Task ProcessMultipleAsync()
 {
-    Task<string> task1 = DownloadDataAsync("https://example.com/api/1");
-    Task<string> task2 = DownloadDataAsync("https://example.com/api/2");
-    Task<string> task3 = DownloadDataAsync("https://example.com/api/3");
+    Task<string> task1 = DownloadDataAsync(
+        "https://example.com/api/1");
+    Task<string> task2 = DownloadDataAsync(
+        "https://example.com/api/2");
+    Task<string> task3 = DownloadDataAsync(
+        "https://example.com/api/3");
     
     // Wait for all tasks to complete
     string[] results = await Task.WhenAll(task1, task2, task3);
@@ -3826,8 +4206,10 @@ public async Task ProcessMultipleAsync()
 // Task.WhenAny - wait for the first task to complete
 public async Task<string> GetFastestResponseAsync()
 {
-    Task<string> task1 = DownloadDataAsync("https://example.com/api/1");
-    Task<string> task2 = DownloadDataAsync("https://example.com/api/2");
+    Task<string> task1 = DownloadDataAsync(
+        "https://example.com/api/1");
+    Task<string> task2 = DownloadDataAsync(
+        "https://example.com/api/2");
     
     // Wait for the first task to complete
     Task<string> completedTask = await Task.WhenAny(task1, task2);
@@ -3836,20 +4218,27 @@ public async Task<string> GetFastestResponseAsync()
     return await completedTask;
 }
 
-// Task.WhenEach (.NET 9+) - process tasks in the order they finish
-public async Task ProcessAsTheyCompleteAsync(IEnumerable<string> urls)
+// Task.WhenEach (.NET 9+) - process tasks in the order they
+// finish
+public async Task ProcessAsTheyCompleteAsync(
+    IEnumerable<string> urls)
 {
-    List<Task<string>> downloads = urls.Select(DownloadDataAsync).ToList();
+    List<Task<string>> downloads =
+        urls.Select(DownloadDataAsync).ToList();
 
-    await foreach (Task<string> finished in Task.WhenEach(downloads))
+    await foreach (Task<string> finished in
+        Task.WhenEach(downloads))
     {
-        string result = await finished;   // Already completed, so this just unwraps or throws
+        // Already completed, so this just unwraps or throws
+        string result = await finished;
         Console.WriteLine($"Got {result.Length} characters");
     }
 }
 
-// Task.WaitAsync (.NET 6+) - add a timeout or cancellation to any task
-string data = await DownloadDataAsync(url).WaitAsync(TimeSpan.FromSeconds(5));
+// Task.WaitAsync (.NET 6+) - add a timeout or cancellation to
+// any task
+string data = await DownloadDataAsync(url)
+    .WaitAsync(TimeSpan.FromSeconds(5));
 ```
 
 When to use different task composition methods:
@@ -3867,7 +4256,8 @@ public async Task ExceptionHandlingExampleAsync()
     try
     {
         // Multiple awaits in one try block
-        string data = await DownloadDataAsync("https://example.com/api/data");
+        string data = await DownloadDataAsync(
+            "https://example.com/api/data");
         int result = await ParseDataAsync(data);
         await SaveResultAsync(result);
     }
@@ -3917,7 +4307,8 @@ public async Task HandleMultipleExceptionsAsync()
         {
             if (task.Exception != null)
             {
-                Console.WriteLine(task.Exception.InnerException.Message);
+                Console.WriteLine(
+                    task.Exception.InnerException.Message);
             }
         }
     }
@@ -3940,7 +4331,8 @@ Cancellation allows long-running operations to be stopped gracefully. The `Cance
 public async Task DemonstrateCancellationAsync()
 {
     // Create cancellation token source
-    using CancellationTokenSource cts = new CancellationTokenSource();
+    using CancellationTokenSource cts =
+        new CancellationTokenSource();
     
     // Set timeout after 5 seconds
     cts.CancelAfter(TimeSpan.FromSeconds(5));
@@ -3955,7 +4347,8 @@ public async Task DemonstrateCancellationAsync()
     }
 }
 
-public async Task LongRunningOperationAsync(CancellationToken cancellationToken)
+public async Task LongRunningOperationAsync(
+    CancellationToken cancellationToken)
 {
     for (int i = 0; i < 100; i++)
     {
@@ -3971,9 +4364,11 @@ public async Task LongRunningOperationAsync(CancellationToken cancellationToken)
 }
 
 // Example of cancelling a web request
-public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
+public async Task<string> DownloadWithTimeoutAsync(
+    string url, TimeSpan timeout)
 {
-    using CancellationTokenSource cts = new CancellationTokenSource(timeout);
+    using CancellationTokenSource cts =
+        new CancellationTokenSource(timeout);
     
     try
     {
@@ -3981,7 +4376,9 @@ public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
     }
     catch (OperationCanceledException)
     {
-        throw new TimeoutException($"The request to {url} timed out after {timeout.TotalSeconds} seconds");
+        throw new TimeoutException(
+            $"The request to {url} timed out after " +
+            $"{timeout.TotalSeconds} seconds");
     }
 }
 ```
@@ -3991,8 +4388,10 @@ public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
 `ValueTask` and async streams are newer features that enhance async programming in specific scenarios by improving performance and extending the asynchronous model to sequences.
 
 ```csharp
-// ValueTask for potentially synchronous, high-performance scenarios
-public ValueTask<int> GetValueAsync(bool alreadyCached, int cachedValue)
+// ValueTask for potentially synchronous, high-performance
+// scenarios
+public ValueTask<int> GetValueAsync(
+    bool alreadyCached, int cachedValue)
 {
     if (alreadyCached)
     {
@@ -4011,8 +4410,10 @@ private async Task<int> GetValueSlowlyAsync()
 }
 
 // Async streams with IAsyncEnumerable
+// Needs using System.Runtime.CompilerServices;
 public async IAsyncEnumerable<string> GetDataStreamAsync(
-    [EnumeratorCancellation] CancellationToken cancellationToken = default)   // using System.Runtime.CompilerServices;
+    [EnumeratorCancellation]
+    CancellationToken cancellationToken = default)
 {
     for (int i = 0; i < 10; i++)
     {
@@ -4036,11 +4437,13 @@ public async Task ConsumeAsyncStreamAsync()
     }
     
     // With cancellation
-    using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+    using CancellationTokenSource cts =
+        new CancellationTokenSource(TimeSpan.FromSeconds(1));
     
     try
     {
-        await foreach (string item in GetDataStreamAsync().WithCancellation(cts.Token))
+        await foreach (string item in
+            GetDataStreamAsync().WithCancellation(cts.Token))
         {
             Console.WriteLine(item);
         }
@@ -4097,7 +4500,8 @@ Using directives specify which namespaces are referenced in your code, allowing 
 
 ```csharp
 // Global using (C# 10.0+), applies to every file in the project.
-// Many projects keep them together in one file, such as GlobalUsings.cs.
+// Many projects keep them together in one file, such as
+// GlobalUsings.cs.
 // Global using directives come before all other using directives.
 global using System;
 global using System.Collections.Generic;
@@ -4140,11 +4544,13 @@ namespace MyApp.Services;
 // File-scoped type - only accessible within this file
 file class UserValidator
 {
-    public bool Validate(User user) => !string.IsNullOrEmpty(user.Name);
+    public bool Validate(User user) =>
+        !string.IsNullOrEmpty(user.Name);
 }
 
-// A public class can use the file-scoped type inside its method bodies.
-// It can't use it as the type of a field, property, parameter or return value.
+// A public class can use the file-scoped type inside its method
+// bodies. It can't use it as the type of a field, property,
+// parameter or return value.
 public class UserService
 {
     public bool RegisterUser(User user)
@@ -4204,14 +4610,22 @@ public partial class Customer
     }
 }
 
-// Partial members: one defining declaration, one implementing declaration
+// Partial members: one defining declaration, one implementing
+// declaration
 // File: Settings.cs (hand-written)
 public partial class Settings
 {
-    public partial string ConnectionString { get; set; }   // Partial property (C# 13+)
-    public partial Settings(string path);                   // Partial constructor (C# 14+)
-    public partial event EventHandler? Changed;             // Partial event (C# 14+)
-    private partial void OnLoaded();                        // Partial method
+    // Partial property (C# 13+)
+    public partial string ConnectionString { get; set; }
+
+    // Partial constructor (C# 14+)
+    public partial Settings(string path);
+
+    // Partial event (C# 14+)
+    public partial event EventHandler? Changed;
+
+    // Partial method
+    private partial void OnLoaded();
 }
 
 // File: Settings.g.cs (typically generated)
@@ -4221,16 +4635,19 @@ public partial class Settings
     public partial string ConnectionString
     {
         get => _connectionString;
-        set => _connectionString = value ?? throw new ArgumentNullException(nameof(value));
+        set => _connectionString = value
+            ?? throw new ArgumentNullException(nameof(value));
     }
 
-    // Only the implementing declaration may include a this(...) or base(...) initializer
+    // Only the implementing declaration may include a this(...)
+    // or base(...) initializer
     public partial Settings(string path)
     {
         ConnectionString = File.ReadAllText(path);
     }
 
-    // The implementing declaration of an event must have add and remove
+    // The implementing declaration of an event must have add
+    // and remove
     public partial event EventHandler? Changed
     {
         add => _changed += value;
@@ -4250,12 +4667,23 @@ Access modifiers control the visibility and accessibility of types and type memb
 // Access modifiers
 public class AccessModifierDemo
 {
-    public int PublicField;                        // Accessible from anywhere
-    private int _privateField;                     // Accessible only within the class
-    protected int ProtectedField;                  // Accessible within the class and derived classes
-    internal int InternalField;                    // Accessible within the same assembly
-    protected internal int ProtectedInternalField; // Accessible within the same assembly or derived classes
-    private protected int PrivateProtectedField;   // Accessible within the same assembly from derived classes
+    // Accessible from anywhere
+    public int PublicField;
+
+    // Accessible only within the class
+    private int _privateField;
+
+    // Accessible within the class and derived classes
+    protected int ProtectedField;
+
+    // Accessible within the same assembly
+    internal int InternalField;
+
+    // Accessible within the same assembly or derived classes
+    protected internal int ProtectedInternalField;
+
+    // Accessible within the same assembly from derived classes
+    private protected int PrivateProtectedField;
 }
 ```
 
@@ -4286,8 +4714,9 @@ public class PropertyDemo
         set { _age = value < 0 ? 0 : value; }
     }
 
-    // The field keyword (C# 14+) - same thing without declaring the backing field.
-    // 'field' refers to the compiler-generated backing field and is only valid inside accessors.
+    // The field keyword (C# 14+) - same thing without declaring
+    // the backing field. 'field' refers to the compiler-generated
+    // backing field and is only valid inside accessors.
     public int Hours
     {
         get;
@@ -4297,7 +4726,8 @@ public class PropertyDemo
     // Lazy initialization with field
     public string DisplayName => field ??= ComputeDisplayName();
 
-    // If the type already has a member named 'field', use @field or this.field to reach it
+    // If the type already has a member named 'field', use @field
+    // or this.field to reach it
     
     // Expression-bodied property (C# 6.0+)
     public bool IsAdult => Age >= 18;
@@ -4340,7 +4770,8 @@ The SDK reads the rest of a `#:` line as the directive's value, so a comment on 
 
 ```csharp
 #!/usr/bin/env -S dotnet --
-// NuGet package reference. Without central package management, give a version or @* for the latest.
+// NuGet package reference. Without central package management,
+// give a version or @* for the latest.
 #:package Spectre.Console@0.49.1
 // Use a different SDK, for example for a minimal API
 #:sdk Microsoft.NET.Sdk.Web
@@ -4358,7 +4789,8 @@ AnsiConsole.MarkupLine("[green]Hello from a file-based app[/]");
 
 ```bash
 dotnet run app.cs            # Build and run
-chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
+# Run directly on Linux/macOS via the shebang line
+chmod +x app.cs && ./app.cs
 dotnet project convert app.cs
 ```
 
@@ -4393,30 +4825,30 @@ A quick index of the newest language features, with links to where each one is c
 
 ## C# 14 (.NET 10, released November 2025)
 
-| Feature | One-liner | Covered in |
-|---|---|---|
-| Extension members | `extension(T receiver) { ... }` blocks with extension properties, static members, and operators | [Extension members](#extension-members-c-14) |
-| `field` keyword | Access the auto-generated backing field inside a property accessor | [Properties and indexers](#properties-and-indexers) |
-| Null-conditional assignment | `customer?.Order = value;` and `?.` with compound assignment | [Control flow](#control-flow) |
-| `nameof` unbound generics | `nameof(List<>)` evaluates to `"List"` | [Basic types and literals](#basic-types-and-literals) |
-| First-class spans | Implicit conversions among `T[]`, `Span<T>`, `ReadOnlySpan<T>`; spans as extension receivers | [Collection expressions](#collection-expressions-c-12) |
-| Lambda parameter modifiers | `(text, out result) => ...` without parameter types | [Lambda expressions](#lambda-expressions) |
-| Partial constructors and events | Complete the partial member story for source generators | [Partial classes and members](#partial-classes-and-members) |
-| User-defined compound assignment | Instance `operator +=` and `operator ++` that mutate in place | [Operator overloading](#operator-overloading) |
-| File-based app directives | `#:package`, `#:sdk`, `#:property`, `#:project` | [File-based apps](#file-based-apps-net-10) |
+| Feature | One-liner |
+|---|---|
+| [Extension members](#extension-members-c-14) | `extension(T receiver) { ... }` blocks with extension properties, static members, and operators |
+| [`field` keyword](#properties-and-indexers) | Access the auto-generated backing field inside a property accessor |
+| [Null-conditional assignment](#control-flow) | `customer?.Order = value;` and `?.` with compound assignment |
+| [`nameof` unbound generics](#basic-types-and-literals) | `nameof(List<>)` evaluates to `"List"` |
+| [First-class spans](#collection-expressions-c-12) | Implicit conversions among `T[]`, `Span<T>`, `ReadOnlySpan<T>`; spans as extension receivers |
+| [Lambda parameter modifiers](#lambda-expressions) | `(text, out result) => ...` without parameter types |
+| [Partial constructors and events](#partial-classes-and-members) | Complete the partial member story for source generators |
+| [User-defined compound assignment](#operator-overloading) | Instance `operator +=` and `operator ++` that mutate in place |
+| [File-based app directives](#file-based-apps-net-10) | `#:package`, `#:sdk`, `#:property`, `#:project` |
 
 ## C# 15 (.NET 11, released November 2026)
 
-| Feature | One-liner | Covered in |
-|---|---|---|
-| Union types | `public union Pet(Cat, Dog, Bird);` with exhaustive `switch` | [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15) |
-| Closed hierarchies | `closed` classes with a fixed set of subclasses per assembly | [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15) |
-| Extension indexers | `this[int i]` inside an `extension` block | [Extension members](#extension-members-c-14) |
-| Labeled `break` and `continue` | `break outer;` from a nested loop | [Loops](#loops) |
-| Collection expression arguments | `[with(capacity: 10), .. items]` | [Collection expressions](#collection-expressions-c-12) |
-| Memory safety, step one (preview) | Pointers and `fixed` without `unsafe`; `unsafe(expr)` | [Unsafe code](#unsafe-code) |
-| Static interface members on older runtimes | Non-virtual `static` members in interfaces, even without runtime support for default interface methods | [Interfaces](#interfaces) |
-| File-based app updates (.NET 11 SDK) | `#:include`, quoted directive values | [File-based apps](#file-based-apps-net-10) |
+| Feature | One-liner |
+|---|---|
+| [Union types](#closed-hierarchies-and-union-types-c-15) | `public union Pet(Cat, Dog, Bird);` with exhaustive `switch` |
+| [Closed hierarchies](#closed-hierarchies-and-union-types-c-15) | `closed` classes with a fixed set of subclasses per assembly |
+| [Extension indexers](#extension-members-c-14) | `this[int i]` inside an `extension` block |
+| [Labeled `break` and `continue`](#loops) | `break outer;` from a nested loop |
+| [Collection expression arguments](#collection-expressions-c-12) | `[with(capacity: 10), .. items]` |
+| [Memory safety, step one (preview)](#unsafe-code) | Pointers and `fixed` without `unsafe`; `unsafe(expr)` |
+| [Static interface members on older runtimes](#interfaces) | Non-virtual `static` members in interfaces, even without runtime support for default interface methods |
+| [File-based app updates (.NET 11 SDK)](#file-based-apps-net-10) | `#:include`, quoted directive values |
 
 **Additional resources:**
 

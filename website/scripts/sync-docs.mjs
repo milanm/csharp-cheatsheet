@@ -8,13 +8,13 @@
 //   - README links such as (#list-patterns-c-110) point to the right page
 //   - links to other files in docs/, such as (../11-pattern-matching.md#...), point to their page
 
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import GithubSlugger from "github-slugger";
 import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readSections, readTrack, tracks, anchorMap, pagePath, headings, headingText, repoRoot } from "./docs-model.mjs";
+import { readSections, readTrack, tracks, topicGroups, anchorMap, pagePath, headings, headingText, repoRoot } from "./docs-model.mjs";
 import { seo, site, typescriptPairs } from "./seo.mjs";
 import { versionsPage, versionsSlug } from "./versions-page.mjs";
 
@@ -77,19 +77,13 @@ function frontmatter(fields, extraYaml = "") {
 // The home page leads with what a visitor came for: the topics, the TypeScript guide,
 // the one-page sheet and the mind map. The longer introduction and the version map
 // follow under "About this cheat sheet".
-const topicGroups = [
-  { label: "Basics", items: ["program-structure", "strings", "string-formatting", "basic-types-and-literals", "conversions", "operators", "statements", "methods-and-functions", "comments"] },
-  {
-    label: "Types and data",
-    items: ["data-types", ["Records", "data-types", "records-c-90"], "equality", "classes-and-inheritance", "generics", "collections", "linq"],
-  },
-  {
-    label: "Advanced",
-    items: ["pattern-matching", "exceptions", "disposing-resources", "asynchronous-programming", "delegates-and-events", "code-organization", "whats-new-in-c-14-and-c-15"],
-  },
-];
 
 const shortTitle = (title) => title.replace(/\s*\([^)]*\)$/, "");
+
+// Every C# and XML block gets a title bar ("C#", "XML"), like the TypeScript pairs.
+// The copy button then sits in that bar and never covers the first line of code.
+const codeTitles = (body) =>
+  body.replace(/^([ \t]*)```(csharp|xml)[ \t]*$/gm, (m, indent, lang) => `${indent}\`\`\`${lang} title="${lang === "xml" ? "XML" : "C#"}"`);
 
 // Home page: the three ways in that are not topics, right under the intro.
 function startLinks() {
@@ -243,18 +237,25 @@ const preview = (file, alt, full) => {
   return `<a href="/${full}"><img src="/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></a>`;
 };
 
+// The PDF preview shows only the top of the page (its text is too small to read at this
+// size), with the download as a button under it.
+const pdfKb = Math.round(statSync(join(repoRoot, "one-page", "csharp-cheatsheet.pdf")).size / 1024);
 const homeImages = `
 ## One-page cheat sheet
 
-The whole language on a single page, for printing or keeping open on a second screen. It covers C# 15 and .NET 11. [Download the PDF](/one-page/csharp-cheatsheet.pdf) or click the image for the full-size version.
+The whole language on a single page, for printing or keeping open on a second screen. It covers C# 15 and .NET 11.
 
-${preview("one-page/csharp-cheatsheet-preview.webp", "C# one-page cheat sheet", "one-page/csharp-cheatsheet.png")}
+<div class="home-preview">${preview("one-page/csharp-cheatsheet-preview.webp", "C# one-page cheat sheet", "one-page/csharp-cheatsheet.png")}</div>
+
+<p class="home-actions"><a class="home-button" href="/one-page/csharp-cheatsheet.pdf">Download the PDF (${pdfKb} KB)</a> <a href="/one-page/csharp-cheatsheet.png">Open full size</a></p>
 
 ## Mind map
 
 An overview of the C# language features and concepts covered in this cheat sheet.
 
 ${preview("csharp-mindmap-preview.webp", "Mind map of modern C# in seven areas, from data types to code organization", "csharp-mindmap.png")}
+
+<p class="home-actions"><a href="/csharp-mindmap.png">Open full size</a></p>
 `;
 
 // Page bodies for llms-full.txt: the whole cheat sheet as one Markdown file.
@@ -321,7 +322,7 @@ for (const page of allPages) {
         ...(page.track ? { tableOfContents: false } : {}),
       },
       (updated ? `lastUpdated: ${updated}\n` : "") + meta.head,
-    ) + body,
+    ) + codeTitles(body),
   );
 }
 
@@ -334,13 +335,8 @@ const featureData = JSON.parse(readFileSync(featuresFile, "utf8"));
   const page = { slug: versionsSlug, file: "csharp-versions", title: "C# version history", gitPath: "data/csharp-features.json" };
   const meta = pageMeta(page);
   const updated = lastUpdated(page);
-  // llms-full.txt gets the page without the picker and with the overview as a plain list.
-  const plainOverview = versions.body.replace(/<div class="cv-overview">[\s\S]*?\n<\/div>/, (block) =>
-    [...block.matchAll(/<a class="cv-version" href="#[^"]*">([^<]*)<\/a>.*?<p>(.*?)<\/p>/g)]
-      .map((m) => `- ${m[1]}: ${m[2].replace(/<a href="#[^"]*">([^<]*)<\/a>/g, "$1").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")}`)
-      .join("\n"),
-  );
-  fullText.push({ page, body: plainOverview.replace(/<div class="cv-picker"[\s\S]*?<script src="\/versions.js" defer><\/script>/, "") });
+  // llms-full.txt gets the page without the picker and with the list of versions as plain Markdown.
+  fullText.push({ page, body: versions.plainBody });
   writeFileSync(
     join(outDir, `${versionsSlug}.md`),
     frontmatter(

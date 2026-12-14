@@ -7,14 +7,16 @@ C# checks types like TypeScript in strict mode, but the types stay in the compil
 <div class="pair">
 
 ```ts title="TypeScript"
-let count = 0;           // Inferred as number
-const name = "Ana";      // Can't be reassigned
+let count = 0;  // Inferred as number
+// Can't be reassigned
+const name = "Ana";
 let total: number = 10.5;
 ```
 
 ```csharp title="C#"
-var count = 0;                // Inferred as int
-const string Name = "Ana";    // Compile-time constant only
+var count = 0;  // Inferred as int
+// Compile-time constant only
+const string Name = "Ana";
 double total = 10.5;
 ```
 
@@ -35,9 +37,10 @@ const big = 2n ** 64n;     // bigint
 ```csharp title="C#"
 using System.Numerics;
 
-int half = 7 / 2;               // 3, integer division
-double exact = 7 / 2.0;         // 3.5
-decimal sum = 0.1m + 0.2m;      // 0.3, use decimal for money
+int half = 7 / 2;           // 3, integer division
+double exact = 7 / 2.0;     // 3.5
+// Use decimal for money
+decimal sum = 0.1m + 0.2m;  // 0.3
 var big = BigInteger.Pow(2, 64);
 ```
 
@@ -50,14 +53,16 @@ Use `int` or `long` for whole numbers, `double` for measurements, and `decimal` 
 <div class="pair">
 
 ```ts title="TypeScript"
-const greeting = `Hello, ${name}! You have ${count} messages.`;
+const greeting =
+  `Hello, ${name}! You have ${count} messages.`;
 const json = `{
   "name": "${name}"
 }`;
 ```
 
 ```csharp title="C#"
-var greeting = $"Hello, {Name}! You have {count} messages.";
+var greeting =
+    $"Hello, {Name}! You have {count} messages.";
 var json = $$"""
     {
       "name": "{{Name}}"
@@ -79,13 +84,17 @@ interface Point {
   y: number;
 }
 
-const p: Point = { x: 1, y: 2 };   // Any object with this shape fits
-const moved = { ...p, x: 5 };      // Copy with one change
+// Any object with this shape fits
+const p: Point = { x: 1, y: 2 };
+// Copy with one change
+const moved = { ...p, x: 5 };
 ```
 
 ```csharp title="C#"
-var p = new Point(1, 2);           // Only a Point is a Point
-var moved = p with { X = 5 };      // Copy with one change
+// Only a Point is a Point
+var p = new Point(1, 2);
+// Copy with one change
+var moved = p with { X = 5 };
 
 public record Point(int X, int Y);
 ```
@@ -106,7 +115,8 @@ class Circle {
   area() { return Math.PI * this.radius ** 2; }
 }
 
-const shape: Shape = new Circle(2);  // OK: same shape
+// OK: same shape
+const shape: Shape = new Circle(2);
 ```
 
 ```csharp title="C#"
@@ -117,9 +127,11 @@ public interface IShape
     double Area();
 }
 
-public class Circle(double radius) : IShape   // Must say it
+// Must say it
+public class Circle(double radius) : IShape
 {
-    public double Area() => Math.PI * radius * radius;
+    public double Area() =>
+        Math.PI * radius * radius;
 }
 ```
 
@@ -135,8 +147,10 @@ const pair: [string, number] = ["Ana", 30];
 ```
 
 ```csharp title="C#"
-var user = new { Name = "Ana", Age = 30 };   // Anonymous type
-(string Name, int Age) pair = ("Ana", 30);    // Tuple
+// Anonymous type
+var user = new { Name = "Ana", Age = 30 };
+// Tuple
+(string Name, int Age) pair = ("Ana", 30);
 ```
 
 </div>
@@ -153,7 +167,7 @@ type Point3D = [number, number, number];
 ```
 
 ```csharp title="C#"
-using UserId = string;                       // C# 12+
+using UserId = string;  // C# 12+
 using Point3D = (double X, double Y, double Z);
 ```
 
