@@ -177,10 +177,37 @@ main { position: relative; padding: 28px 40px 32px; }
 .d v { color: var(--purple-deep); font-weight: 700; font-style: normal; white-space: nowrap; }
 .cmt { color: #8A93A8; }
 
-/* Accent panel: New in C# 14 */
+/* Accent panel: New in C# 15 */
 .p.acc { border-color: var(--purple-deep); }
 .p.acc > h2 { background: var(--purple); }
 .p.acc .r > pre { background: rgba(135, 85, 255, 0.10); }
+
+/* ---------------- Flat layout and the site fonts ----------------
+   White paper, no card frames, one solid line between rows. Notes in DM Sans and code
+   in JetBrains Mono, the same fonts as the website and the social card. Druk Wide stays
+   for the title and the panel bars. Both fonts load from the website's npm packages. */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../website/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2') format('woff2');
+  font-weight: 100 1000;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../website/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+}
+:root { --paper: #FFFFFF; --mono: 'JetBrains Mono', monospace; }
+body { font-family: 'DM Sans', sans-serif; }
+.hexes { display: none; }
+.p { background: transparent; border: 0; border-radius: 0; }
+.p > h2 { border-radius: 6px; }
+.b { padding: 4px 0 6px; }
+.r { border-bottom: 1px solid #E2DFEC; }
+.p.acc { border: 0; }
+.p.acc > h2 { background: var(--purple-deep); }   /* 5.62:1 with the white text */
+.r > .d { font-size: 15.5px; }
+.r > pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.sub { font-size: 20px; }
 </style>
 </head>
 <body>
