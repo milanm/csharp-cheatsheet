@@ -88,6 +88,8 @@ const topicGroups = [
   },
 ];
 
+const shortTitle = (title) => title.replace(/\s*\([^)]*\)$/, "");
+
 function topicsBlock() {
   const bySlug = new Map(sections.map((s) => [s.slug, s]));
   const used = new Set(topicGroups.flatMap((g) => g.items.filter((i) => typeof i === "string")));
@@ -97,7 +99,7 @@ function topicsBlock() {
     if (typeof i !== "string") return `- [${i[0]}](${pagePath(i[1])}#${i[2]})`;
     const section = bySlug.get(i);
     if (!section) throw new Error(`Topic list names a missing page: ${i}`);
-    return `- [${section.title}](${pagePath(i)})`;
+    return `- [${shortTitle(section.title)}](${pagePath(i)})`;
   };
   const columns = groups.map((g) => `<div>\n\n### ${g.label}\n\n${g.items.map(item).join("\n")}\n\n</div>`).join("\n");
   return `## Topics\n\n<div class="topics">\n${columns}\n</div>\n\nKnow TypeScript? [Compare it with C#](/typescript/), side by side.\n`;
@@ -296,7 +298,8 @@ for (const page of allPages) {
         description: meta.description,
         editUrl,
         // The track index sits under a group with the same name, so call it Overview.
-        sidebar: isTrackIndex ? { order: page.order, label: "Overview" } : { order: page.order },
+        // A long title such as "LINQ (Language Integrated Query)" gets a short sidebar label.
+        sidebar: isTrackIndex ? { order: page.order, label: "Overview" } : { order: page.order, label: shortTitle(page.title) },
         // Track pages show code side by side, so they use the full width.
         ...(page.track ? { tableOfContents: false } : {}),
       },

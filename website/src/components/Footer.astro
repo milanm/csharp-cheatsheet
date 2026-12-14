@@ -6,14 +6,8 @@ import Default from "@astrojs/starlight/components/Footer.astro";
 
 <Default><slot /></Default>
 <div class="author">
-  <p>
-    Written by <a href="https://milan.milanovic.org">Dr. Milan Milanović</a>, CTO at
-    <a href="https://www.truckinghub.com/">Trucking Hub</a> and Microsoft MVP for Developer Technologies.
-  </p>
-  <p>
-    If you want to learn more about C# and .NET technologies, be sure to subscribe to
-    <a href="https://newsletter.techworld-with-milan.com/">my newsletter</a>.
-  </p>
+  <p>Written by <a href="https://milan.milanovic.org">Dr. Milan Milanović</a>, CTO at <a href="https://www.truckinghub.com/">Trucking Hub</a> and Microsoft MVP for Developer Technologies.</p>
+  <p>If you want to learn more about C# and .NET technologies, be sure to subscribe to <a href="https://newsletter.techworld-with-milan.com/">my newsletter</a>.</p>
 </div>
 
 <style>
@@ -25,5 +19,8 @@ import Default from "@astrojs/starlight/components/Footer.astro";
   }
   .author p + p {
     margin-top: 0.5rem;
+  }
+  .author a {
+    color: var(--sl-color-text-accent);
   }
 </style>

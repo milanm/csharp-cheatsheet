@@ -171,7 +171,7 @@ string name = pet switch
 };
 ```
 
-Closedness is not transitive. A non-closed descendant of a closed class can still be subclassed elsewhere, so mark intermediate classes `closed` too if you want exhaustiveness all the way down.
+A class that derives from a closed class is not closed itself, so other assemblies can still derive from it. Mark those classes `closed` too if you want every `switch` to stay exhaustive all the way down.
 
 A union has a few more rules:
 
