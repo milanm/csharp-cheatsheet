@@ -28,6 +28,11 @@ export const seo = {
     description:
       "Modern C# cheat sheet through C# 15 and .NET 11: syntax, LINQ, async and await, pattern matching and records. Version-labeled examples and a free one-page PDF.",
   },
+  "program-structure": {
+    title: "C# Program Structure: Top-Level Statements, Main, dotnet",
+    description:
+      "How a C# program starts: dotnet new and dotnet run, top-level statements, the Main method, the .csproj file with implicit usings, and console input and output.",
+  },
   comments: {
     title: "C# Comments Cheat Sheet: XML Documentation Comments",
     description:
@@ -47,6 +52,11 @@ export const seo = {
     title: "C# Basic Types and Literals Cheat Sheet",
     description:
       "C# built-in types and literals: int, long, double, decimal, bool, char, DateTime, nullable types, default values, const vs readonly, init and required.",
+  },
+  conversions: {
+    title: "C# Type Conversion Cheat Sheet: Cast, Parse, Convert",
+    description:
+      "C# conversions with examples: implicit and explicit casts, Parse vs TryParse with culture, the Convert class, Math.Round and banker's rounding, as and is.",
   },
   operators: {
     title: "C# Operators Cheat Sheet: ?., ??, ??=, =>, ^ and ..",
@@ -72,6 +82,11 @@ export const seo = {
     title: "C# Data Types: Classes, Structs, Records, Enums, Tuples",
     description:
       "C# data types side by side: classes and structs, records and record structs, interfaces, enums, tuples and nullable types, with version labels up to C# 15.",
+  },
+  equality: {
+    title: "C# Equality: == vs Equals, IEquatable, Records",
+    description:
+      "How C# compares values: == and Equals for classes, structs, records and strings, IEquatable<T> with GetHashCode, SequenceEqual, and choosing class or record.",
   },
   generics: {
     title: "C# Generics Cheat Sheet: Constraints and Generic Math",
@@ -102,6 +117,11 @@ export const seo = {
     title: "C# Exceptions Cheat Sheet: try/catch, throw, Filters",
     description:
       "C# exception handling: try-catch-finally, exception filters with when, throw vs throw ex, custom exceptions, and performance tips for when to use each one.",
+  },
+  "disposing-resources": {
+    title: "C# IDisposable and using: Dispose, await using, Patterns",
+    description:
+      "Releasing resources in C#: using statements and declarations, await using with IAsyncDisposable, writing a disposable class, and the dispose pattern.",
   },
   "asynchronous-programming": {
     title: "C# Async/Await Cheat Sheet: Task, ValueTask, Cancellation",

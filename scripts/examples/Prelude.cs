@@ -18,6 +18,7 @@ public static partial class __Stubs
     public static HttpClient http = new();
 
     public static Task<string> DownloadDataAsync(string url) => Task.FromResult(url);
+    public static Task<SqlConnection> OpenConnectionAsync() => Task.FromResult(new SqlConnection(""));
 }
 
 public class Person { public int Id { get; set; } public string Name { get; set; } = ""; public int Age { get; set; } public string City { get; set; } = ""; }
@@ -31,7 +32,7 @@ public class Circle : Shape { public double Radius { get; set; } }
 public class Rectangle : Shape { public double Length { get; set; } public double Width { get; set; } }
 public class Cat(string name) : Animal(name) { }
 public class Rabbit(string name) : Animal(name) { }
-public class SqlConnection(string connectionString) : IDisposable { public void Open() { } public void Dispose() { } }
+public class SqlConnection(string connectionString) : IDisposable, IAsyncDisposable { public void Open() { } public void Dispose() { } public ValueTask DisposeAsync() => ValueTask.CompletedTask; }
 public class SqlCommand(string sql, SqlConnection connection) : IDisposable { public SqlDataReader ExecuteReader() => new(); public void Dispose() { } }
 public class SqlDataReader : IDisposable { public bool Read() => false; public void Dispose() { } }
 public class Animal(string name) { public string Name { get; set; } = name; public virtual void MakeSound() { } }

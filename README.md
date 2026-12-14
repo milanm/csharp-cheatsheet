@@ -70,6 +70,12 @@ If you like or are using this project to learn or start your solution, please gi
 
 ## Table of contents
 
+- [Program structure](#program-structure)
+  - [Create and run a project](#create-and-run-a-project)
+  - [Top-level statements](#top-level-statements-c-9)
+  - [The Main method](#the-main-method)
+  - [The project file](#the-project-file)
+  - [Input and output](#input-and-output)
 - [Comments](#comments)
 - [Strings](#strings)
   - [String interpolation](#string-interpolation)
@@ -94,6 +100,13 @@ If you like or are using this project to learn or start your solution, please gi
   - [Type aliases and nameof](#type-aliases-and-nameof)
   - [Type inference with var](#type-inference-with-var)
   - [Constants, readonly, init and required](#constants-readonly-init-and-required)
+- [Conversions](#conversions)
+  - [Implicit and explicit conversions](#implicit-and-explicit-conversions)
+  - [Parsing strings](#parsing-strings)
+  - [The Convert class](#the-convert-class)
+  - [Rounding numbers](#rounding-numbers)
+  - [Cast, as and is for reference types](#cast-as-and-is-for-reference-types)
+  - [Your own conversions](#your-own-conversions)
 - [Operators](#operators)
   - [Null-conditional operator (?. and ?[])](#null-conditional-operator--and-)
   - [Null-coalescing operators (?? and ??=)](#null-coalescing-operators--and-)
@@ -135,6 +148,11 @@ If you like or are using this project to learn or start your solution, please gi
   - [Enums](#enums)
   - [Tuples](#tuples)
   - [Nullable types](#nullable-types)
+- [Equality](#equality)
+  - [== and Equals by kind of type](#-and-equals-by-kind-of-type)
+  - [Value equality in a class](#value-equality-in-a-class-iequatablet)
+  - [Collections, lists inside records, and strings](#collections-lists-inside-records-and-strings)
+  - [class, struct, record or record struct?](#class-struct-record-or-record-struct)
 - [Generics](#generics)
   - [Generic classes](#generic-classes)
   - [Generic methods](#generic-methods)
@@ -170,6 +188,13 @@ If you like or are using this project to learn or start your solution, please gi
   - [Try-Catch-Finally](#try-catch-finally)
   - [Throwing exceptions](#throwing-exceptions)
   - [Custom exceptions](#custom-exceptions)
+- [Disposing resources](#disposing-resources)
+  - [using statements and declarations](#using-statements-and-declarations)
+  - [await using and IAsyncDisposable](#await-using-and-iasyncdisposable)
+  - [Writing a disposable type](#writing-a-disposable-type)
+  - [The dispose pattern for base classes](#the-dispose-pattern-for-base-classes)
+  - [Writing an async disposable type](#writing-an-async-disposable-type)
+  - [Rules to remember](#rules-to-remember)
 - [Asynchronous programming](#asynchronous-programming)
   - [Async and await basics](#async-and-await-basics)
   - [Task-based asynchronous pattern](#task-based-asynchronous-pattern)
@@ -193,6 +218,111 @@ If you like or are using this project to learn or start your solution, please gi
   - [Arrays and LINQ](docs/typescript/05-arrays-and-linq.md)
   - [Modules and packages](docs/typescript/06-modules-and-packages.md)
 
+<div id="program-structure"></div>
+
+# Program structure
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/program-structure/)
+
+A C# program starts either in the top-level statements of one file or in a `Main` method. This page shows both, the commands that create and run a program, and the project file that holds the settings.
+
+## Create and run a project
+
+The `dotnet` command line comes with the .NET SDK. It creates, builds and runs projects.
+
+```bash
+dotnet new console -o HelloApp   # A new console project in the HelloApp folder
+cd HelloApp
+dotnet run                       # Build and run
+dotnet build                     # Build only
+dotnet watch                     # Run, and restart after every change you save
+dotnet test                      # Run the tests in a test project
+```
+
+For a quick script, a single `.cs` file is enough, and `dotnet run app.cs` runs it without a project. [File-based apps](#file-based-apps-net-10) shows how.
+
+## Top-level statements (C# 9+)
+
+The statements at the top of `Program.cs` are the program. The compiler puts them into a `Main` method for you. Only one file in a project can have top-level statements, and type declarations go after the statements.
+
+```csharp
+// Program.cs: the whole program
+Console.WriteLine("Hello, World!");
+
+if (args.Length > 0)                    // Command-line arguments are in args
+{
+    Console.WriteLine($"Hi, {args[0]}");
+}
+
+await Task.Delay(100);                  // await works here too
+return 0;                               // Optional exit code
+
+// Types come after the statements
+record Greeting(string Text);
+```
+
+## The Main method
+
+Before C# 9, every program had a `Main` method, and you can still write one. It must be `static`. It can return `void`, `int`, `Task` or `Task<int>`, and it can take the command-line arguments as `string[] args`.
+
+```csharp
+namespace HelloApp;
+
+public static class Program
+{
+    public static async Task<int> Main(string[] args)
+    {
+        Console.WriteLine($"Started with {args.Length} arguments");
+        await Task.Delay(100);
+        return 0;                       // 0 means success to the caller
+    }
+}
+```
+
+## The project file
+
+The `.csproj` file holds the project settings. A new console project on .NET 11 looks like this:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+```
+
+- `TargetFramework` picks the .NET version, and with it the C# version: `net11.0` means C# 15.
+- `ImplicitUsings` adds the common namespaces to every file. For a console project these are `System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Net.Http`, `System.Net.Http.Json`, `System.Threading` and `System.Threading.Tasks`.
+- `Nullable` turns on the warnings for `null`, described in [Nullable types](#nullable-types).
+
+Add a NuGet package with `dotnet add package Serilog`. The command writes a `PackageReference` line into the project file.
+
+## Input and output
+
+`Console` reads from the keyboard and writes to the screen. Errors go to standard error, so a script that calls your program can tell them apart from normal output.
+
+```csharp
+Console.Write("Your name: ");
+string? name = Console.ReadLine();             // null when the input ends
+Console.WriteLine($"Hello, {name ?? "stranger"}!");
+
+Console.Error.WriteLine("Something went wrong");
+
+string? home = Environment.GetEnvironmentVariable("HOME");   // An environment variable
+Environment.ExitCode = 1;                      // Exit code without returning from Main
+```
+
+**Additional resources:**
+
+- [Top-level statements (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements)
+- [Main() and command-line arguments (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/main-command-line)
+- [.NET CLI overview (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/core/tools/)
+- [Implicit using directives (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/overview#implicit-using-directives)
 <div id="comments"></div>
 
 # Comments
@@ -618,6 +748,124 @@ public required string Name { get; init; }
 - [Constants (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/const)
 - [DateOnly and timeOnly types (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-6#dateonly-and-timeonly)
 
+<div id="conversions"></div>
+
+# Conversions
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/conversions/)
+
+C# converts between types in a few ways. An implicit conversion is always safe, so the compiler does it for you. Everything else needs a cast, a parse method or the `Convert` class, and it can lose data or fail.
+
+## Implicit and explicit conversions
+
+A conversion that can't lose data is implicit, such as `int` to `long`. A conversion that can lose data needs a cast. A cast from `double` to `int` drops the decimal part, and a cast to a smaller integer type keeps only the bits that fit.
+
+```csharp
+int small = 42;
+long big = small;                  // Implicit: every int fits in a long
+double asDouble = small;           // Implicit
+
+double price = 9.99;
+int whole = (int)price;            // 9: the cast drops the decimal part, it does not round
+int negative = (int)-9.99;         // -9
+
+long huge = long.MaxValue;
+int cut = (int)huge;               // -1: only the low 32 bits are kept
+int safe = checked((int)huge);     // Throws OverflowException instead
+```
+
+## Parsing strings
+
+`Parse` throws an exception when the text is not a valid number or date. `TryParse` returns `false` instead, so use it for input from users, files and the network. Both use the current culture unless you pass one.
+
+```csharp
+using System.Globalization;
+
+int count = int.Parse("123");                          // Throws FormatException for "abc"
+
+if (int.TryParse("abc", out int value))                // false, value is 0
+{
+    Console.WriteLine(value);
+}
+
+decimal price = decimal.Parse("19.99", CultureInfo.InvariantCulture);
+decimal usNumber = decimal.Parse("1,5", CultureInfo.GetCultureInfo("en-US"));   // 15: the comma is a thousands separator
+decimal deNumber = decimal.Parse("1,5", CultureInfo.GetCultureInfo("de-DE"));   // 1.5
+
+DateTime date = DateTime.Parse("2026-12-14", CultureInfo.InvariantCulture);
+bool ok = DateOnly.TryParseExact("14.12.2026", "dd.MM.yyyy", out DateOnly day);  // Exact format
+
+DayOfWeek friday = Enum.Parse<DayOfWeek>("Friday");
+bool found = Enum.TryParse("friday", ignoreCase: true, out DayOfWeek parsed);
+```
+
+## The Convert class
+
+`Convert` converts between the built-in types. It rounds numbers to the nearest whole number, and when a number is exactly in the middle, it rounds to the even one. It also reads and writes numbers in other bases.
+
+```csharp
+int fromText = Convert.ToInt32("42");
+int fromNull = Convert.ToInt32((string?)null);   // 0, where int.Parse(null) throws
+int down = Convert.ToInt32(2.5);                 // 2: rounds to the even number
+int up = Convert.ToInt32(3.5);                   // 4
+bool flag = Convert.ToBoolean("True");           // true, case does not matter
+
+string binary = Convert.ToString(10, 2);         // "1010"
+int fromHex = Convert.ToInt32("FF", 16);         // 255
+string hex = Convert.ToHexString([255, 16]);     // "FF10" (.NET 5+)
+byte[] bytes = Convert.FromBase64String("SGk="); // The bytes of "Hi"
+```
+
+## Rounding numbers
+
+`Math.Round` also rounds a middle value to the even number by default, which surprises many people. Pass `MidpointRounding.AwayFromZero` to get the rounding taught in school.
+
+```csharp
+double a = Math.Round(2.5);                                  // 2
+double b = Math.Round(2.5, MidpointRounding.AwayFromZero);   // 3
+double c = Math.Round(2.345, 2);                             // 2.35
+double floor = Math.Floor(-2.5);                             // -3
+double ceiling = Math.Ceiling(2.1);                          // 3
+double truncate = Math.Truncate(-2.7);                       // -2
+```
+
+## Cast, as and is for reference types
+
+For reference types, a cast throws `InvalidCastException` when the object is of another type. `as` returns `null` instead, and `is` tests the type and gives you a typed variable in one step.
+
+```csharp
+object value = "text";
+
+string s1 = (string)value;          // Throws InvalidCastException if value is not a string
+string? s2 = value as string;       // null if value is not a string
+
+if (value is string s3)             // Test and convert in one step
+{
+    Console.WriteLine(s3.Length);
+}
+```
+
+## Your own conversions
+
+A type can define its own conversions with `implicit operator` and `explicit operator`. Make a conversion implicit only when it can never fail or lose data.
+
+```csharp
+public readonly record struct Meters(double Value)
+{
+    public static implicit operator double(Meters m) => m.Value;   // Always safe
+    public static explicit operator Meters(double v) => new(v);    // The caller has to say so
+}
+
+Meters distance = (Meters)5.0;
+double raw = distance;              // 5
+```
+
+**Additional resources:**
+
+- [Casting and type conversions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/types/casting-and-type-conversions)
+- [Parsing numeric strings (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/base-types/parsing-numeric)
+- [Convert class (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.convert)
+- [User-defined conversion operators (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/user-defined-conversion-operators)
 <div id="operators"></div>
 
 # Operators
@@ -1979,6 +2227,107 @@ int? length = nullableString?.Length; // null if nullableString is null
 nullableString ??= "Default";
 ```
 
+<div id="equality"></div>
+
+# Equality
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/equality/)
+
+Equality in C# answers one of two questions. Are these the same object (reference equality)? Or do they hold the same values (value equality)? Which one `==` answers depends on the kind of type.
+
+## == and Equals by kind of type
+
+| Type | `==` compares | `Equals` compares |
+|---|---|---|
+| `class` | References, unless the class overloads `==` | References, unless the class overrides `Equals` |
+| `struct` | Does not compile, unless the struct overloads `==` | All fields. It can use reflection, which is slow, so override it |
+| `record` (class) | All properties | All properties |
+| `record struct` | All properties | All properties |
+| `string` | The text | The text |
+
+```csharp
+var a = new PersonClass("Ana");
+var b = new PersonClass("Ana");
+Console.WriteLine(a == b);                 // False: two different objects
+Console.WriteLine(a.Equals(b));            // False
+
+var r1 = new PersonRecord("Ana");
+var r2 = new PersonRecord("Ana");
+Console.WriteLine(r1 == r2);               // True: same values
+Console.WriteLine(ReferenceEquals(r1, r2)); // False: still two objects
+
+string s1 = "hi";
+string s2 = new string(['h', 'i']);
+object o1 = s1, o2 = s2;
+Console.WriteLine(s1 == s2);               // True: string compares the text
+Console.WriteLine(o1 == o2);               // False: == on object compares references
+Console.WriteLine(o1.Equals(o2));          // True: Equals is virtual, so string's version runs
+
+public class PersonClass(string name) { public string Name { get; } = name; }
+public record PersonRecord(string Name);
+```
+
+## Value equality in a class (`IEquatable<T>`)
+
+To compare a class by its values, implement `IEquatable<T>` and override `Equals(object)` and `GetHashCode`. Override them together. Two equal objects must have the same hash code, or a `Dictionary` or a `HashSet` can't find them. A `record` writes all of this for you.
+
+```csharp
+public sealed class Money : IEquatable<Money>
+{
+    public decimal Amount { get; }
+    public string Currency { get; }
+
+    public Money(decimal amount, string currency) => (Amount, Currency) = (amount, currency);
+
+    public bool Equals(Money? other) =>
+        other is not null && Amount == other.Amount && Currency == other.Currency;
+
+    public override bool Equals(object? obj) => Equals(obj as Money);
+    public override int GetHashCode() => HashCode.Combine(Amount, Currency);
+
+    public static bool operator ==(Money? left, Money? right) => Equals(left, right);
+    public static bool operator !=(Money? left, Money? right) => !Equals(left, right);
+}
+
+var price = new Money(10m, "EUR");
+var same = new Money(10m, "EUR");
+Console.WriteLine(price == same);                   // True
+Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
+```
+
+## Collections, lists inside records, and strings
+
+`==` on two lists compares references, so use `SequenceEqual` to compare the items. A record compares each property with its own `Equals`, so a list inside a record is still compared by reference. Strings have more than one correct comparison, so say which one you mean.
+
+```csharp
+List<int> x = [1, 2, 3];
+List<int> y = [1, 2, 3];
+Console.WriteLine(x == y);                 // False
+Console.WriteLine(x.SequenceEqual(y));     // True
+
+var o1 = new Order("1", ["apple"]);
+var o2 = new Order("1", ["apple"]);
+Console.WriteLine(o1 == o2);               // False: the two lists are different objects
+
+bool sameName = string.Equals("Ana", "ANA", StringComparison.OrdinalIgnoreCase);   // True
+
+public record Order(string Id, List<string> Items);
+```
+
+## class, struct, record or record struct?
+
+| Use | When the type is |
+|---|---|
+| `class` | An object with an identity whose state changes over time, such as a customer, an order being edited or a service |
+| `record` | Data you compare by value and don't change after you create it, such as a DTO, a message or an event |
+| `readonly record struct` | A small value compared by value, such as a point, a money amount or an ID |
+| `struct` | A small value type that you change in place for speed. Keep it small: Microsoft's guideline is under 16 bytes |
+
+**Additional resources:**
+
+- [Equality comparisons (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/equality-comparisons)
+- [Value equality in records (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record#value-equality)
+- [Choosing between class and struct (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/choosing-between-class-and-struct)
 <div id="generics"></div>
 
 # Generics
@@ -3229,6 +3578,129 @@ Exception handling has performance implications that should be considered in you
 - [IDisposable pattern (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose)
 - [Exception handling with tasks (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library)
 
+<div id="disposing-resources"></div>
+
+# Disposing resources
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/disposing-resources/)
+
+Some objects hold resources that the garbage collector does not free in time, such as open files, network sockets and database connections. These types implement `IDisposable`. Call `Dispose` when you are done with them, and let a `using` statement do it for you, so it also happens when an exception is thrown.
+
+## using statements and declarations
+
+A `using` statement calls `Dispose` at the end of its block. A `using` declaration (C# 8+) calls it at the end of the enclosing scope, and it saves a level of indentation.
+
+```csharp
+using (var reader = new StreamReader("data.txt"))
+{
+    Console.WriteLine(reader.ReadLine());
+}   // reader.Dispose() runs here, also after an exception
+
+void WriteReport()
+{
+    using var writer = new StreamWriter("report.txt");   // C# 8+
+    writer.WriteLine("Total: 42");
+}   // writer.Dispose() runs here
+```
+
+## await using and IAsyncDisposable
+
+Types that need asynchronous work to clean up, such as flushing a stream to the network, implement `IAsyncDisposable`. Use `await using` with them.
+
+```csharp
+await using var stream = File.Create("log.txt");    // FileStream implements IAsyncDisposable
+await stream.WriteAsync("Started\n"u8.ToArray());
+
+await using (var connection = await OpenConnectionAsync())
+{
+    // Use the connection
+}   // await connection.DisposeAsync() runs here
+```
+
+## Writing a disposable type
+
+When your class owns a disposable object, the class must be disposable too. For a `sealed` class that owns only managed objects, this is enough. Make `Dispose` safe to call twice, and throw `ObjectDisposedException` when someone uses the object after that.
+
+```csharp
+public sealed class ReportWriter : IDisposable
+{
+    private readonly StreamWriter _writer;
+    private bool _disposed;
+
+    public ReportWriter(string path) => _writer = new StreamWriter(path);
+
+    public void Write(string line)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);   // .NET 7+
+        _writer.WriteLine(line);
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _writer.Dispose();
+        _disposed = true;
+    }
+}
+```
+
+## The dispose pattern for base classes
+
+A class that others can inherit from uses the full pattern. A derived class overrides `Dispose(bool)` to clean up its own resources and then calls the base version. Add a finalizer only if the class itself holds an unmanaged resource, such as a raw handle. Even then, a `SafeHandle` is the better choice, because it has its own finalizer.
+
+```csharp
+public class Connection : IDisposable
+{
+    private bool _disposed;
+
+    public void Dispose()
+    {
+        Dispose(disposing: true);
+        GC.SuppressFinalize(this);       // No finalizer needs to run for this object
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (_disposed) return;
+        if (disposing)
+        {
+            // Dispose the managed objects this class owns
+        }
+        // Free unmanaged resources here, if the class owns any directly
+        _disposed = true;
+    }
+}
+```
+
+## Writing an async disposable type
+
+Implement `IAsyncDisposable` when the cleanup itself is asynchronous. `DisposeAsync` returns a `ValueTask`.
+
+```csharp
+public sealed class Uploader : IAsyncDisposable
+{
+    private readonly Stream _buffer = new MemoryStream();
+
+    public async ValueTask DisposeAsync()
+    {
+        await _buffer.FlushAsync();
+        await _buffer.DisposeAsync();
+    }
+}
+```
+
+## Rules to remember
+
+- Dispose what you create. Don't dispose an object that someone passed to you, unless the API says you own it.
+- Don't create and dispose an `HttpClient` for every request. Reuse one, or use `IHttpClientFactory`, as shown in [Asynchronous programming](#asynchronous-programming).
+- In ASP.NET Core and other apps with dependency injection, the container disposes the services it creates. Don't dispose them yourself.
+- The `using` statement works with any `ref struct` that has a public `Dispose` method, even without the interface (C# 8+).
+
+**Additional resources:**
+
+- [Implement a Dispose method (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose)
+- [Implement a DisposeAsync method (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-disposeasync)
+- [using statement (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using)
 <div id="asynchronous-programming"></div>
 
 # Asynchronous programming
