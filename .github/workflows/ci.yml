@@ -20,12 +20,18 @@ jobs:
       - name: README matches docs/
         run: node scripts/gen-readme.mjs --check
 
+      - name: Agent rules match data/
+        run: node scripts/gen-agent-rules.mjs --check
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
 
       - name: C# examples compile
         run: dotnet run scripts/check-examples.cs
+
+      - name: Feature examples match their C# version
+        run: dotnet run scripts/check-versions.cs
 
       - name: Build the website
         working-directory: website

@@ -21,6 +21,8 @@ Read this cheat sheet as a website, with search and dark mode, at **[csharpcheat
 
 Know TypeScript? The website also has **[C# for TypeScript developers](https://csharpcheatsheet.dev/typescript/)**, with TypeScript and C# side by side.
 
+On an older C# version? The **[C# version history](https://csharpcheatsheet.dev/csharp-versions/)** shows the main features from C# 6 to C# 15 with before and after code, and lists what you are missing. Coding agents can use the same list as **[rules for modern C#](agents/README.md)**.
+
 ## Introduction
 
 This C# cheat sheet is a quick reference for C# developers at every level. It covers the language features, modern patterns and good practices as of 2026.
@@ -2376,6 +2378,8 @@ Constraints limit which types can be used as type arguments, and in return let y
 | `where T : new()` | Has a public parameterless constructor (must be last) |
 | `where T : BaseClass` | Derives from `BaseClass` |
 | `where T : IInterface` | Implements `IInterface` |
+| `where T : struct, Enum` | An enum type (C# 7.3+). `Enum` alone also allows `System.Enum` itself |
+| `where T : Delegate` | A delegate type, such as `Action` or `Func<int>` (C# 7.3+) |
 | `where T : U` | `T` derives from another type parameter `U` |
 | `where T : allows ref struct` | `T` may be a ref struct such as `Span<T>` (C# 13+) |
 

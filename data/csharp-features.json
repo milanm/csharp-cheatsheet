@@ -1,0 +1,1207 @@
+{
+  "versions": [
+    {
+      "version": "6",
+      "released": "2015-07",
+      "dotnet": "Visual Studio 2015",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-60"
+    },
+    {
+      "version": "7",
+      "released": "2017-03",
+      "dotnet": "Visual Studio 2017",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-70"
+    },
+    {
+      "version": "7.1",
+      "released": "2017-08",
+      "dotnet": "Visual Studio 2017 15.3",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-71"
+    },
+    {
+      "version": "7.2",
+      "released": "2017-12",
+      "dotnet": "Visual Studio 2017 15.5",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-72"
+    },
+    {
+      "version": "7.3",
+      "released": "2018-05",
+      "dotnet": "Visual Studio 2017 15.7",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-73"
+    },
+    {
+      "version": "8",
+      "released": "2019-09",
+      "dotnet": ".NET Core 3.0",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-80"
+    },
+    {
+      "version": "9",
+      "released": "2020-11",
+      "dotnet": ".NET 5",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-9"
+    },
+    {
+      "version": "10",
+      "released": "2021-11",
+      "dotnet": ".NET 6",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-10"
+    },
+    {
+      "version": "11",
+      "released": "2022-11",
+      "dotnet": ".NET 7",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-11"
+    },
+    {
+      "version": "12",
+      "released": "2023-11",
+      "dotnet": ".NET 8",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-12"
+    },
+    {
+      "version": "13",
+      "released": "2024-11",
+      "dotnet": ".NET 9",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13"
+    },
+    {
+      "version": "14",
+      "released": "2025-11",
+      "dotnet": ".NET 10",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14"
+    },
+    {
+      "version": "15",
+      "released": "2026-11",
+      "dotnet": ".NET 11",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15"
+    }
+  ],
+  "defaults": [
+    {
+      "framework": ".NET 11",
+      "csharp": "15"
+    },
+    {
+      "framework": ".NET 10",
+      "csharp": "14"
+    },
+    {
+      "framework": ".NET 9",
+      "csharp": "13"
+    },
+    {
+      "framework": ".NET 8",
+      "csharp": "12"
+    },
+    {
+      "framework": ".NET 7",
+      "csharp": "11"
+    },
+    {
+      "framework": ".NET 6",
+      "csharp": "10"
+    },
+    {
+      "framework": ".NET 5",
+      "csharp": "9"
+    },
+    {
+      "framework": ".NET Core 3.x",
+      "csharp": "8"
+    },
+    {
+      "framework": ".NET Core 2.x",
+      "csharp": "7.3"
+    },
+    {
+      "framework": ".NET Standard 2.1",
+      "csharp": "8"
+    },
+    {
+      "framework": ".NET Standard 2.0",
+      "csharp": "7.3"
+    },
+    {
+      "framework": ".NET Standard 1.x",
+      "csharp": "7.3"
+    },
+    {
+      "framework": ".NET Framework",
+      "csharp": "7.3"
+    }
+  ],
+  "features": [
+    {
+      "id": "string-interpolation",
+      "version": "6",
+      "name": "String interpolation",
+      "deck": true,
+      "summary": "Put values straight into a string with `$\"...{value}...\"` instead of numbered placeholders. The text reads in the same order as the output.",
+      "before": "public class Order\n{\n    public int Id { get; set; }\n    public decimal Total { get; set; }\n\n    public string Describe()\n    {\n        return string.Format(\"Order {0} costs {1:C}\", Id, Total);\n    }\n}",
+      "after": "public class Order\n{\n    public int Id { get; set; }\n    public decimal Total { get; set; }\n\n    public string Describe()\n    {\n        return $\"Order {Id} costs {Total:C}\";\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated",
+      "sheet": "strings",
+      "verdict": {
+        "value": "use",
+        "note": "Interpolate display text, but use named placeholders like `{OrderId}` in `ILogger` templates to preserve structured fields.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "null-conditional-operators",
+      "version": "6",
+      "name": "Null-conditional operators",
+      "deck": true,
+      "summary": "`?.` and `?[]` read a member or an element only when the object is not null, and give null otherwise. Add `??` to get a fallback value.",
+      "before": "public class Address { public string City { get; set; } }\npublic class Customer { public Address Address { get; set; } }\n\npublic static class Labels\n{\n    public static string CityOf(Customer customer)\n    {\n        if (customer == null || customer.Address == null)\n            return \"Unknown\";\n        return customer.Address.City ?? \"Unknown\";\n    }\n}",
+      "after": "public class Address { public string City { get; set; } }\npublic class Customer { public Address Address { get; set; } }\n\npublic static class Labels\n{\n    public static string CityOf(Customer customer)\n    {\n        return customer?.Address?.City ?? \"Unknown\";\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators#null-conditional-operators--and-",
+      "sheet": "operators",
+      "verdict": {
+        "value": "use",
+        "note": "Use `user?.Name ?? \"Guest\"` when a missing user or name is a valid reason to show a fallback.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "auto-property-initializers",
+      "version": "6",
+      "name": "Auto-property initializers and read-only auto-properties",
+      "deck": true,
+      "summary": "Give an auto-property its starting value right where you declare it. A property with only `get` can be set there or in the constructor, and nowhere else.",
+      "before": "public class Order\n{\n    private readonly List<string> _notes = new List<string>();\n\n    public Order()\n    {\n        Currency = \"EUR\";\n    }\n\n    public string Currency { get; set; }\n    public List<string> Notes { get { return _notes; } }\n}",
+      "after": "public class Order\n{\n    public string Currency { get; set; } = \"EUR\";\n    public List<string> Notes { get; } = new List<string>();\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/auto-implemented-properties",
+      "verdict": {
+        "value": "use",
+        "note": "Set defaults inline and use a get-only property to prevent reassignment after construction.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "expression-bodied-members",
+      "version": "6",
+      "name": "Expression-bodied members",
+      "deck": true,
+      "summary": "A method or read-only property that returns a single expression can use `=>` instead of a block with `return`.",
+      "before": "public class Order\n{\n    public decimal Price { get; set; }\n    public int Quantity { get; set; }\n\n    public decimal Total { get { return Price * Quantity; } }\n\n    public override string ToString()\n    {\n        return \"Order total \" + Total;\n    }\n}",
+      "after": "public class Order\n{\n    public decimal Price { get; set; }\n    public int Quantity { get; set; }\n\n    public decimal Total => Price * Quantity;\n\n    public override string ToString() => \"Order total \" + Total;\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-operator#expression-body-definition",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "use",
+        "note": "Use `=>` when a single expression makes the result clear at a glance.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "index-initializers",
+      "version": "6",
+      "name": "Index initializers",
+      "deck": true,
+      "summary": "Fill a dictionary, or any type with an indexer, by writing `[key] = value` inside the initializer.",
+      "before": "public static class Prices\n{\n    public static Dictionary<string, decimal> Create()\n    {\n        return new Dictionary<string, decimal>\n        {\n            { \"coffee\", 2.50m },\n            { \"tea\", 1.80m }\n        };\n    }\n}",
+      "after": "public static class Prices\n{\n    public static Dictionary<string, decimal> Create()\n    {\n        return new Dictionary<string, decimal>\n        {\n            [\"coffee\"] = 2.50m,\n            [\"tea\"] = 1.80m\n        };\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/how-to-initialize-a-dictionary-with-a-collection-initializer",
+      "sheet": "collections",
+      "verdict": {
+        "value": "use",
+        "note": "In a `Dictionary`, `[key] = value` overwrites a duplicate key while `{ key, value }` throws.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "using-static",
+      "version": "6",
+      "name": "Using static directive",
+      "deck": true,
+      "summary": "Import the static members of a class once, then call them without writing the class name.",
+      "before": "public static class Pricing\n{\n    public static decimal WithTax(decimal price, decimal taxRate)\n    {\n        return Math.Round(price * (1 + taxRate), 2);\n    }\n}",
+      "after": "using static System.Math;\n\npublic static class Pricing\n{\n    public static decimal WithTax(decimal price, decimal taxRate)\n    {\n        return Round(price * (1 + taxRate), 2);\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive#the-static-modifier",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "careful",
+        "note": "Skip `using static` when the type name makes a call easier to recognize, as in `Math.Round`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "nameof",
+      "version": "6",
+      "name": "The nameof operator",
+      "deck": false,
+      "summary": "`nameof` turns the name of a variable, type or member into a string at compile time. When you rename the symbol, the string changes with it.",
+      "before": "public class Order\n{\n    public void Ship(string address)\n    {\n        if (address == null)\n            throw new ArgumentNullException(\"address\");\n    }\n}",
+      "after": "public class Order\n{\n    public void Ship(string address)\n    {\n        if (address == null)\n            throw new ArgumentNullException(nameof(address));\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/nameof",
+      "sheet": "operators",
+      "verdict": {
+        "value": "use",
+        "note": "Use `nameof` in exceptions and property change notifications so renames update the string too.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "tuples",
+      "version": "7",
+      "name": "Tuples",
+      "deck": true,
+      "summary": "Return or pass several values together without writing a class. Tuple elements can have names, and you can split a tuple back into separate variables.",
+      "before": "public static class OrderStats\n{\n    public static Tuple<int, decimal> Summarize(\n        List<decimal> prices)\n    {\n        return Tuple.Create(prices.Count, prices.Sum());\n    }\n\n    public static string Report(List<decimal> prices)\n    {\n        var stats = Summarize(prices);\n        return $\"{stats.Item1} orders, {stats.Item2:C}\";\n    }\n}",
+      "after": "public static class OrderStats\n{\n    public static (int Count, decimal Total) Summarize(\n        List<decimal> prices)\n    {\n        return (prices.Count, prices.Sum());\n    }\n\n    public static string Report(List<decimal> prices)\n    {\n        var (count, total) = Summarize(prices);\n        return $\"{count} orders, {total:C}\";\n    }\n}",
+      "needs": ".NET Framework 4.7 or later, .NET Core 2.0 or later, or .NET Standard 2.0 (older targets: the System.ValueTuple package)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-tuples",
+      "sheet": "data-types",
+      "verdict": {
+        "value": "use",
+        "note": "Return a named tuple from a small helper and prefer a dedicated type for a public API.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "type-patterns",
+      "version": "7",
+      "name": "Type patterns with is and switch",
+      "deck": true,
+      "summary": "Check the type of a value and get a typed variable in one step with `is Type name`. The same patterns work in `switch` case labels, together with `when` conditions.",
+      "before": "public class Order { public decimal Total { get; set; } }\npublic class Refund { public decimal Amount { get; set; } }\n\npublic static class Ledger\n{\n    public static decimal Amount(object entry)\n    {\n        var order = entry as Order;\n        if (order != null) return order.Total;\n        var refund = entry as Refund;\n        if (refund != null) return -refund.Amount;\n        return 0;\n    }\n}",
+      "after": "public class Order { public decimal Total { get; set; } }\npublic class Refund { public decimal Amount { get; set; } }\n\npublic static class Ledger\n{\n    public static decimal Amount(object entry)\n    {\n        if (entry is Order order) return order.Total;\n        if (entry is Refund refund) return -refund.Amount;\n        return 0;\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/patterns/pattern-matching",
+      "sheet": "pattern-matching",
+      "verdict": {
+        "value": "use",
+        "note": "Use `if (value is string text)` to check the type and bind a non-null variable in one step.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "local-functions",
+      "version": "7",
+      "name": "Local functions",
+      "deck": true,
+      "summary": "Declare a helper method inside another method. Only that method can call it, and the helper can use the outer method's variables.",
+      "before": "public static class Invoice\n{\n    public static decimal Total(\n        List<decimal> prices, decimal taxRate)\n    {\n        return prices.Sum(price => WithTax(price, taxRate));\n    }\n\n    private static decimal WithTax(decimal price, decimal taxRate)\n    {\n        return price * (1 + taxRate);\n    }\n}",
+      "after": "public static class Invoice\n{\n    public static decimal Total(\n        List<decimal> prices, decimal taxRate)\n    {\n        return prices.Sum(price => WithTax(price));\n\n        decimal WithTax(decimal price) => price * (1 + taxRate);\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/building-software/local-functions",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "use",
+        "note": "Keep a helper local when only one method needs it, and mark it `static` in C# 8+ to prevent accidental captures.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "out-variables",
+      "version": "7",
+      "name": "Out variables",
+      "deck": true,
+      "summary": "Declare the variable right where you pass it as an `out` argument, instead of on its own line before the call.",
+      "before": "public static class QuantityParser\n{\n    public static int Parse(string text)\n    {\n        int quantity;\n        if (int.TryParse(text, out quantity))\n            return quantity;\n        return 0;\n    }\n}",
+      "after": "public static class QuantityParser\n{\n    public static int Parse(string text)\n    {\n        if (int.TryParse(text, out int quantity))\n            return quantity;\n        return 0;\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/method-parameters#out-parameter-modifier",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "use",
+        "note": "Declare `out var value` at the call site and use `out _` when only the success flag matters.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "ref-returns",
+      "version": "7",
+      "name": "Ref returns and ref locals",
+      "deck": true,
+      "summary": "A method can return a reference to a variable, such as an array element. The caller keeps it in a `ref` local and changes the original in place.",
+      "before": "public class Inventory\n{\n    private readonly int[] _stock = new int[10];\n\n    public int IndexOf(int productId) =>\n        productId % _stock.Length;\n\n    public void AddStock(int productId, int amount)\n    {\n        int index = IndexOf(productId);\n        _stock[index] += amount;\n    }\n}",
+      "after": "public class Inventory\n{\n    private readonly int[] _stock = new int[10];\n\n    public ref int StockOf(int productId) =>\n        ref _stock[productId % _stock.Length];\n\n    public void AddStock(int productId, int amount)\n    {\n        ref int stock = ref StockOf(productId);\n        stock += amount;\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/jump-statements#ref-returns",
+      "verdict": {
+        "value": "rare",
+        "note": "Return by `ref` when callers need to modify the original value or avoid a costly struct copy.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "throw-expressions",
+      "version": "7",
+      "name": "Throw expressions",
+      "deck": true,
+      "summary": "`throw` can now be used as an expression, so it fits inside `??`, the `?:` operator and expression-bodied members.",
+      "before": "public class Customer\n{\n    private readonly string _email;\n\n    public Customer(string email)\n    {\n        if (email == null)\n            throw new ArgumentNullException(nameof(email));\n        _email = email;\n    }\n}",
+      "after": "public class Customer\n{\n    private readonly string _email;\n\n    public Customer(string email)\n    {\n        _email = email\n            ?? throw new ArgumentNullException(nameof(email));\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/exception-handling-statements#the-throw-expression",
+      "sheet": "operators",
+      "verdict": {
+        "value": "use",
+        "note": "Use `?? throw` in expressions and `ArgumentNullException.ThrowIfNull` for simple guards on .NET 6+.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "binary-literals-and-digit-separators",
+      "version": "7",
+      "name": "Binary literals and digit separators",
+      "deck": true,
+      "summary": "Write numbers in binary with the `0b` prefix, and put `_` between digits to make long numbers easier to read.",
+      "before": "public static class Limits\n{\n    public const int MaxOrderValue = 1000000;\n    public const byte ExpressFlag = 0x10;\n}",
+      "after": "public static class Limits\n{\n    public const int MaxOrderValue = 1_000_000;\n    public const byte ExpressFlag = 0b0001_0000;\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types#integer-literals",
+      "sheet": "basic-types-and-literals",
+      "verdict": {
+        "value": "use",
+        "note": "Group digits with `_` and write bit masks in binary, as in `0b1111_0000`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "async-main",
+      "version": "7.1",
+      "name": "Async Main",
+      "deck": true,
+      "summary": "The `Main` method can be `async` and return `Task` or `Task<int>`, so a console app can use `await` from the first line.",
+      "before": "public static class Program\n{\n    public static void Main()\n    {\n        var total = LoadTotalAsync().GetAwaiter().GetResult();\n        Console.WriteLine(total);\n    }\n\n    private static Task<decimal> LoadTotalAsync() =>\n        Task.FromResult(42m);\n}",
+      "after": "public static class Program\n{\n    public static async Task Main()\n    {\n        var total = await LoadTotalAsync();\n        Console.WriteLine(total); // prints 42\n    }\n\n    private static Task<decimal> LoadTotalAsync() =>\n        Task.FromResult(42m);\n}",
+      "output": "exe",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/main-command-line",
+      "sheet": "program-structure",
+      "verdict": {
+        "value": "use",
+        "note": "Choose `async Task<int> Main()` when a console app needs to await work and return an exit code.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "default-literal",
+      "version": "7.1",
+      "name": "Default literal",
+      "deck": true,
+      "summary": "Write `default` without the type name when the compiler already knows the type, for example in optional parameters.",
+      "before": "using System.Threading;\n\npublic class OrderRepository\n{\n    public Task<int> CountAsync(\n        CancellationToken token = default(CancellationToken))\n    {\n        return Task.FromResult(0);\n    }\n}",
+      "after": "using System.Threading;\n\npublic class OrderRepository\n{\n    public Task<int> CountAsync(CancellationToken token = default)\n    {\n        return Task.FromResult(0);\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default#default-literal",
+      "sheet": "basic-types-and-literals",
+      "verdict": {
+        "value": "use",
+        "note": "Write `default` when the type is clear and `default(T)` when you need to specify it.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "private-protected",
+      "version": "7.2",
+      "name": "Private protected access modifier",
+      "deck": true,
+      "summary": "A `private protected` member can be used only by derived classes that are in the same assembly.",
+      "before": "public class Order\n{\n    // every class in this assembly can call it\n    internal void Recalculate() { }\n}\n\npublic class RushOrder : Order\n{\n    public void Expedite() => Recalculate();\n}",
+      "after": "public class Order\n{\n    // only derived classes in this assembly can call it\n    private protected void Recalculate() { }\n}\n\npublic class RushOrder : Order\n{\n    public void Expedite() => Recalculate();\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/private-protected",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "rare",
+        "note": "Use `private protected` to share a base class member with subclasses in the same assembly only.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "span-and-ref-struct",
+      "version": "7.2",
+      "name": "Span<T> and ref struct",
+      "deck": true,
+      "summary": "`Span<T>` points to a block of memory, such as an array or stack memory, and lets you read, write and slice it without copying. C# 7.2 added the `ref struct` rules that keep a span on the stack.",
+      "before": "public static class Sku\n{\n    public static string Reverse(string sku)\n    {\n        // a new heap array on every call\n        char[] buffer = new char[sku.Length];\n        for (int i = 0; i < sku.Length; i++)\n            buffer[i] = sku[sku.Length - 1 - i];\n        return new string(buffer);\n    }\n}",
+      "after": "public static class Sku\n{\n    public static string Reverse(string sku)\n    {\n        // stack memory, no unsafe code; fine for a short SKU\n        Span<char> buffer = stackalloc char[sku.Length];\n        for (int i = 0; i < sku.Length; i++)\n            buffer[i] = sku[sku.Length - 1 - i];\n        return new string(buffer);\n    }\n}",
+      "needs": ".NET Core 2.1 or later, or .NET Standard 2.1 (older targets: the System.Memory package)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/ref-struct",
+      "verdict": {
+        "value": "careful",
+        "note": "Use spans for zero-copy slices, keep `stackalloc` small and never carry a span across `await`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "enum-delegate-unmanaged-constraints",
+      "version": "7.3",
+      "name": "Enum, Delegate and unmanaged constraints",
+      "deck": false,
+      "summary": "A type parameter can be limited to enums with `where T : Enum`, to delegates with `where T : Delegate` and to unmanaged types with `where T : unmanaged`. The compiler then rejects a wrong type argument, so the check at run time is not needed.",
+      "before": "public static class Options\n{\n    // any struct compiles, so a wrong type fails at run time\n    public static string[] For<T>() where T : struct\n    {\n        if (!typeof(T).IsEnum)\n            throw new ArgumentException(\"T must be an enum\");\n        return Enum.GetNames(typeof(T));\n    }\n}",
+      "after": "public static class Options\n{\n    // Options.For<int>() is now a compile error\n    public static string[] For<T>() where T : struct, Enum\n    {\n        return Enum.GetNames(typeof(T));\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters#enum-constraints",
+      "sheet": "generics",
+      "verdict": {
+        "value": "use",
+        "note": "For enum helpers, use `where T : struct, Enum` to exclude `System.Enum` itself.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "nullable-reference-types",
+      "version": "8",
+      "name": "Nullable reference types",
+      "deck": true,
+      "summary": "With the nullable context on, `string` means the value should not be null and `string?` means it can be null. The compiler then warns when code uses a value that can be null without a check.",
+      "before": "public class Customer\n{\n    public string Name { get; set; } = \"\";\n\n    // can be null, but only this comment says so\n    public string MiddleName { get; set; }\n\n    public int MiddleNameLength() => MiddleName?.Length ?? 0;\n}",
+      "after": "#nullable enable\npublic class Customer\n{\n    public string Name { get; set; } = \"\";\n    public string? MiddleName { get; set; }\n\n    public int MiddleNameLength() => MiddleName?.Length ?? 0;\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-reference-types",
+      "sheet": "data-types",
+      "verdict": {
+        "value": "use",
+        "note": "Enable nullable checks in new projects and migrate older code file by file, fixing warnings at their source.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "null-coalescing-assignment",
+      "version": "8",
+      "name": "Null-coalescing assignment",
+      "deck": true,
+      "summary": "`x ??= value` assigns `value` only when `x` is null. It is a short form of `x = x ?? value`.",
+      "before": "public class Order\n{\n    private List<string> _notes;\n\n    public void AddNote(string note)\n    {\n        if (_notes == null) _notes = new List<string>();\n        _notes.Add(note);\n    }\n}",
+      "after": "public class Order\n{\n    private List<string> _notes;\n\n    public void AddNote(string note)\n    {\n        _notes ??= new List<string>();\n        _notes.Add(note);\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator",
+      "sheet": "operators",
+      "verdict": {
+        "value": "use",
+        "note": "Use `??=` for local defaults and `Lazy<T>` or a lock if several threads could initialize the same object.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "switch-expressions",
+      "version": "8",
+      "name": "Switch expressions",
+      "deck": true,
+      "summary": "A `switch` expression maps a value to a result with short arms. Arms can match types, properties and constants, and `_` catches everything else.",
+      "before": "public class Car { public int Passengers { get; set; } }\n\npublic static class Toll\n{\n    public static decimal For(object vehicle)\n    {\n        switch (vehicle)\n        {\n            case Car car when car.Passengers == 0:\n                return 2.50m;\n            case Car car:\n                return 2.00m;\n            default:\n                throw new ArgumentException(\"Unknown vehicle\");\n        }\n    }\n}",
+      "after": "public class Car { public int Passengers { get; set; } }\n\npublic static class Toll\n{\n    public static decimal For(object vehicle) => vehicle switch\n    {\n        Car { Passengers: 0 } => 2.50m,\n        Car _ => 2.00m,\n        _ => throw new ArgumentException(\"Unknown vehicle\")\n    };\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/switch-expression",
+      "sheet": "statements",
+      "verdict": {
+        "value": "use",
+        "note": "Use a `switch` expression to map inputs to values and put specific cases before broader patterns.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "indices-and-ranges",
+      "version": "8",
+      "name": "Indices and ranges",
+      "deck": true,
+      "summary": "`^1` means the last element, and `a..b` takes the elements from index `a` up to, but not including, `b`.",
+      "before": "public static class OrderLog\n{\n    public static string Last(string[] ids) =>\n        ids[ids.Length - 1];\n\n    public static string[] AllButFirst(string[] ids)\n    {\n        var rest = new string[ids.Length - 1];\n        Array.Copy(ids, 1, rest, 0, rest.Length);\n        return rest;\n    }\n}",
+      "after": "public static class OrderLog\n{\n    public static string Last(string[] ids) => ids[^1];\n\n    public static string[] AllButFirst(string[] ids) => ids[1..];\n}",
+      "needs": ".NET Core 3.0 or later, or .NET Standard 2.1",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators#range-operator-",
+      "sheet": "collections",
+      "verdict": {
+        "value": "use",
+        "note": "Use `array.AsSpan()[1..]` for a view of the original data and `array[1..]` for a copy.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "default-interface-methods",
+      "version": "8",
+      "name": "Default interface methods",
+      "deck": true,
+      "summary": "An interface member can have a body. You can add a method to an interface that is already in use without breaking the classes that implement it.",
+      "before": "public interface IOrder\n{\n    decimal Total { get; }\n}\n\npublic static class OrderExtensions\n{\n    public static decimal TotalWithTax(\n        this IOrder order, decimal rate) =>\n        order.Total * (1 + rate);\n}",
+      "after": "public interface IOrder\n{\n    decimal Total { get; }\n\n    decimal TotalWithTax(decimal rate) => Total * (1 + rate);\n}",
+      "needs": ".NET Core 3.0 or later, or .NET Standard 2.1; .NET Framework cannot run it",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface#default-interface-members",
+      "sheet": "data-types",
+      "verdict": {
+        "value": "careful",
+        "note": "Before adding a default method, check runtime support and whether the fallback suits existing implementations.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "using-declarations",
+      "version": "8",
+      "name": "Using declarations",
+      "deck": true,
+      "summary": "Write `using var` and the object is disposed at the end of the enclosing scope, with no extra block or indentation.",
+      "before": "using System.IO;\n\npublic static class Report\n{\n    public static void Save(string path, string text)\n    {\n        using (var writer = new StreamWriter(path))\n        {\n            writer.Write(text);\n        }\n    }\n}",
+      "after": "using System.IO;\n\npublic static class Report\n{\n    public static void Save(string path, string text)\n    {\n        using var writer = new StreamWriter(path);\n        writer.Write(text);\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using",
+      "sheet": "disposing-resources",
+      "verdict": {
+        "value": "use",
+        "note": "Choose `using var` for disposal at scope exit and a `using` block when the resource should close sooner.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "async-streams",
+      "version": "8",
+      "name": "Async streams",
+      "deck": false,
+      "summary": "An `async` method can `yield return` items as an `IAsyncEnumerable<T>`. The caller reads them with `await foreach` while they arrive.",
+      "before": "public class Order { public int Id { get; set; } }\n\npublic class OrderFeed\n{\n    public async Task<List<Order>> LoadAllAsync()\n    {\n        var all = new List<Order>();\n        // the caller waits until every page is loaded\n        for (int page = 1; page <= 3; page++)\n            all.AddRange(await LoadPageAsync(page));\n        return all;\n    }\n\n    private Task<List<Order>> LoadPageAsync(int page) =>\n        Task.FromResult(new List<Order>());\n}",
+      "after": "public class Order { public int Id { get; set; } }\n\npublic class OrderFeed\n{\n    // read it with:\n    // await foreach (var order in feed.StreamAllAsync())\n    public async IAsyncEnumerable<Order> StreamAllAsync()\n    {\n        for (int page = 1; page <= 3; page++)\n            foreach (var order in await LoadPageAsync(page))\n                yield return order;\n    }\n\n    private Task<List<Order>> LoadPageAsync(int page) =>\n        Task.FromResult(new List<Order>());\n}",
+      "needs": ".NET Core 3.0 or later, or .NET Standard 2.1 (older targets: the Microsoft.Bcl.AsyncInterfaces package)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/generate-consume-asynchronous-stream",
+      "sheet": "asynchronous-programming",
+      "verdict": {
+        "value": "use",
+        "note": "In an async iterator, mark the token with `[EnumeratorCancellation]` and pass it to each cancellable operation.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "top-level-statements",
+      "version": "9",
+      "name": "Top-level statements",
+      "deck": true,
+      "summary": "Write the statements of a program directly in `Program.cs`, without a `Program` class or a `Main` method.",
+      "before": "public static class Program\n{\n    public static void Main(string[] args)\n    {\n        Console.WriteLine($\"Orders to ship: {args.Length}\");\n    }\n}",
+      "after": "Console.WriteLine($\"Orders to ship: {args.Length}\");",
+      "output": "exe",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements",
+      "sheet": "program-structure",
+      "verdict": {
+        "value": "use",
+        "note": "Keep top-level statements in one startup file and move business logic into named methods.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "records",
+      "version": "9",
+      "name": "Records",
+      "deck": true,
+      "summary": "A `record` is a class made for data. The compiler writes value equality and `ToString` for you, and `with` makes a copy with some properties changed.",
+      "before": "public class Customer : IEquatable<Customer>\n{\n    public Customer(string name, string email)\n    {\n        Name = name;\n        Email = email;\n    }\n\n    public string Name { get; }\n    public string Email { get; }\n\n    public Customer WithName(string name) =>\n        new Customer(name, Email);\n\n    public bool Equals(Customer other) =>\n        other != null\n        && Name == other.Name\n        && Email == other.Email;\n\n    public override bool Equals(object obj) =>\n        Equals(obj as Customer);\n\n    public override int GetHashCode() =>\n        HashCode.Combine(Name, Email);\n}",
+      "after": "public record Customer(string Name, string Email)\n{\n    public Customer WithName(string name) =>\n        this with { Name = name };\n}",
+      "needs": ".NET 5 or later (older targets: declare IsExternalInit yourself)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
+      "sheet": "data-types",
+      "verdict": {
+        "value": "use",
+        "note": "Records compare `List<T>` fields by reference, so separate lists with identical items can make two records unequal.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "init-only-setters",
+      "version": "9",
+      "name": "Init-only setters",
+      "deck": true,
+      "summary": "An `init` accessor lets callers set a property in an object initializer. After that, the value cannot change.",
+      "before": "public class Order\n{\n    public Order(int id, string customer)\n    {\n        Id = id;\n        Customer = customer;\n    }\n\n    public int Id { get; }\n    public string Customer { get; }\n\n    public static Order Sample() => new Order(42, \"Ana\");\n}",
+      "after": "public class Order\n{\n    public int Id { get; init; }\n    public string Customer { get; init; }\n\n    public static Order Sample() =>\n        new Order { Id = 42, Customer = \"Ana\" };\n}",
+      "needs": ".NET 5 or later (older targets: declare IsExternalInit yourself)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/init",
+      "sheet": "basic-types-and-literals",
+      "verdict": {
+        "value": "use",
+        "note": "Use `init` to prevent reassignment after construction and a separate immutable type to protect collection contents.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "relational-and-logical-patterns",
+      "version": "9",
+      "name": "Relational and logical patterns",
+      "deck": true,
+      "summary": "Patterns can compare with `<`, `>`, `<=` and `>=`, and combine with `and`, `or` and `not`. This also gives the null check `is not null`.",
+      "before": "public static class Shipping\n{\n    public static decimal Fee(decimal total)\n    {\n        if (total < 0 || total > 10000)\n            throw new ArgumentOutOfRangeException(nameof(total));\n        if (total < 50) return 5.00m;\n        if (total < 100) return 2.50m;\n        return 0m;\n    }\n}",
+      "after": "public static class Shipping\n{\n    public static decimal Fee(decimal total) => total switch\n    {\n        < 0 or > 10_000 =>\n            throw new ArgumentOutOfRangeException(nameof(total)),\n        < 50 => 5.00m,\n        < 100 => 2.50m,\n        _ => 0m\n    };\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns#relational-patterns",
+      "sheet": "pattern-matching",
+      "verdict": {
+        "value": "use",
+        "note": "Write `status is not (400 or 404)` to exclude both codes because `not` binds more tightly than `or`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "target-typed-new",
+      "version": "9",
+      "name": "Target-typed new",
+      "deck": true,
+      "summary": "When the type is already clear from the left side, write `new()` without repeating the type name.",
+      "before": "public class OrderBook\n{\n    private readonly Dictionary<string, decimal> _prices =\n        new Dictionary<string, decimal>();\n}",
+      "after": "public class OrderBook\n{\n    private readonly Dictionary<string, decimal> _prices = new();\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/new-operator#target-typed-new",
+      "verdict": {
+        "value": "use",
+        "note": "Write `List<int> ids = new()` or `var ids = new List<int>()` because `var ids = new()` has no target type.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "covariant-return-types",
+      "version": "9",
+      "name": "Covariant return types",
+      "deck": true,
+      "summary": "An override can return a more specific type than the method it overrides, so callers do not need a cast.",
+      "before": "public class Order\n{\n    public virtual Order Clone() => new Order();\n}\n\npublic class RushOrder : Order\n{\n    public override Order Clone() => new RushOrder();\n\n    public static RushOrder Copy(RushOrder rush) =>\n        (RushOrder)rush.Clone();\n}",
+      "after": "public class Order\n{\n    public virtual Order Clone() => new Order();\n}\n\npublic class RushOrder : Order\n{\n    public override RushOrder Clone() => new RushOrder();\n\n    public static RushOrder Copy(RushOrder rush) => rush.Clone();\n}",
+      "needs": ".NET 5 or later; older runtimes cannot run it",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override",
+      "verdict": {
+        "value": "rare",
+        "note": "Override a factory or `Clone` method with a more specific return type so callers can skip the cast.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "global-using-directives",
+      "version": "10",
+      "name": "Global using directives",
+      "deck": true,
+      "summary": "`global using` imports a namespace for every file in the project, so common usings are written once.",
+      "before": "// OrderExporter.cs\nusing System.Text.Json;\n\npublic class OrderExporter\n{\n    public string Export(object order) =>\n        JsonSerializer.Serialize(order);\n}",
+      "after": "// GlobalUsings.cs\nglobal using System.Text.Json;\n\n// OrderExporter.cs needs no using for JSON now\npublic class OrderExporter\n{\n    public string Export(object order) =>\n        JsonSerializer.Serialize(order);\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive#the-global-modifier",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "use",
+        "note": "Check the SDK's implicit imports before adding a `global using` for a namespace most files need.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "file-scoped-namespaces",
+      "version": "10",
+      "name": "File-scoped namespaces",
+      "deck": true,
+      "summary": "End the namespace line with `;` and it applies to the whole file, which removes one level of indentation.",
+      "before": "namespace Shop.Orders\n{\n    public class Order\n    {\n        public int Id { get; set; }\n    }\n}",
+      "after": "namespace Shop.Orders;\n\npublic class Order\n{\n    public int Id { get; set; }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/namespace",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "use",
+        "note": "Use a file-scoped namespace to remove one level of indentation in files with a single namespace.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "constant-interpolated-strings",
+      "version": "10",
+      "name": "Constant interpolated strings",
+      "deck": true,
+      "summary": "A `const string` can be built with interpolation when every value inside the braces is also a constant string.",
+      "before": "public static class Routes\n{\n    public const string Api = \"/api\";\n    public const string Orders = Api + \"/orders\";\n}",
+      "after": "public static class Routes\n{\n    public const string Api = \"/api\";\n    public const string Orders = $\"{Api}/orders\";\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated",
+      "verdict": {
+        "value": "use",
+        "note": "Use `const` interpolation for routes like `$\"{BasePath}/orders\"` when every placeholder holds a constant string.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "record-structs",
+      "version": "10",
+      "name": "Record structs",
+      "deck": true,
+      "summary": "`record struct` gives a value type the same generated equality and `ToString` as a record class. Add `readonly` to make it immutable.",
+      "before": "public readonly struct DeliveryPoint : IEquatable<DeliveryPoint>\n{\n    public DeliveryPoint(double latitude, double longitude)\n    {\n        Latitude = latitude;\n        Longitude = longitude;\n    }\n\n    public double Latitude { get; }\n    public double Longitude { get; }\n\n    public bool Equals(DeliveryPoint other) =>\n        Latitude == other.Latitude\n        && Longitude == other.Longitude;\n\n    public override bool Equals(object obj) =>\n        obj is DeliveryPoint other && Equals(other);\n\n    public override int GetHashCode() =>\n        HashCode.Combine(Latitude, Longitude);\n}",
+      "after": "public readonly record struct DeliveryPoint(\n    double Latitude, double Longitude);",
+      "needs": ".NET 5 or later for a positional readonly record struct, which has init properties (older targets: declare IsExternalInit yourself)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
+      "sheet": "data-types",
+      "verdict": {
+        "value": "use",
+        "note": "Prefer `readonly record struct` for small values unless you need writable positional properties.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "extended-property-patterns",
+      "version": "10",
+      "name": "Extended property patterns",
+      "deck": true,
+      "summary": "Reach a nested property in a pattern with a dot, as in `{ Address.City: \"Belgrade\" }`, instead of nesting braces.",
+      "before": "public class Address { public string City { get; set; } }\npublic class Customer { public Address Address { get; set; } }\n\npublic static class Delivery\n{\n    public static bool IsLocal(Customer customer) =>\n        customer is { Address: { City: \"Belgrade\" } };\n}",
+      "after": "public class Address { public string City { get; set; } }\npublic class Customer { public Address Address { get; set; } }\n\npublic static class Delivery\n{\n    public static bool IsLocal(Customer customer) =>\n        customer is { Address.City: \"Belgrade\" };\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns#property-pattern",
+      "verdict": {
+        "value": "use",
+        "note": "With `order is { Customer.Id: 42 }`, a null `order` or `Customer` makes the match fail without throwing.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "struct-parameterless-constructors",
+      "version": "10",
+      "name": "Parameterless struct constructors and field initializers",
+      "deck": true,
+      "summary": "A struct can declare its own parameterless constructor and give fields and properties starting values.",
+      "before": "public struct Money\n{\n    public Money(decimal amount, string currency)\n    {\n        Amount = amount;\n        Currency = currency;\n    }\n\n    public decimal Amount { get; }\n    public string Currency { get; }\n\n    public static Money Zero() => new Money(0, \"EUR\");\n}",
+      "after": "public struct Money\n{\n    public Money() { }\n    public decimal Amount { get; init; } = 0;\n    public string Currency { get; init; } = \"EUR\";\n\n    public static Money Zero() => new Money();\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/struct#struct-initialization-and-default-values",
+      "sheet": "data-types",
+      "verdict": {
+        "value": "careful",
+        "note": "Keep the zero value valid because `default(T)` and new array elements skip the parameterless struct constructor.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "static-abstract-interface-members",
+      "version": "11",
+      "name": "Static abstract interface members",
+      "deck": true,
+      "summary": "An interface can require static members, such as operators or factory methods. This is what makes generic math work, for example one `Sum<T>` for every number type.",
+      "before": "public static class Totals\n{\n    public static int Sum(int[] values)\n    {\n        int total = 0;\n        foreach (var value in values) total += value;\n        return total;\n    }\n\n    // and the same code again for decimal, double, long ...\n    public static decimal Sum(decimal[] values)\n    {\n        decimal total = 0;\n        foreach (var value in values) total += value;\n        return total;\n    }\n}",
+      "after": "using System.Numerics;\n\npublic static class Totals\n{\n    public static T Sum<T>(T[] values) where T : INumber<T>\n    {\n        T total = T.Zero;\n        foreach (var value in values) total += value;\n        return total;\n    }\n}",
+      "needs": ".NET 7 or later; .NET Framework cannot run it",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface#static-abstract-and-virtual-members",
+      "sheet": "generics",
+      "verdict": {
+        "value": "rare",
+        "note": "Reserve static abstract members for generic algorithms where each type supplies an operator or a method like `Parse`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "list-patterns",
+      "version": "11",
+      "name": "List patterns",
+      "deck": true,
+      "summary": "Match arrays and lists by their elements with patterns like `[first, .., last]`, where `..` matches any number of items.",
+      "before": "public static class Cart\n{\n    public static string Summary(decimal[] prices)\n    {\n        if (prices.Length == 0) return \"Empty cart\";\n        if (prices.Length == 1) return $\"One item: {prices[0]}\";\n        return $\"First {prices[0]}, last {prices[^1]}\";\n    }\n}",
+      "after": "public static class Cart\n{\n    public static string Summary(decimal[] prices) =>\n        prices switch\n        {\n            [] => \"Empty cart\",\n            [var only] => $\"One item: {only}\",\n            [var first, .., var last] =>\n                $\"First {first}, last {last}\"\n        };\n}",
+      "needs": ".NET Core 3.0 or later, or .NET Standard 2.1",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns#list-patterns",
+      "sheet": "pattern-matching",
+      "verdict": {
+        "value": "use",
+        "note": "Use a list pattern like `args is [\"open\", var path]` when both position and length matter.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "required-members",
+      "version": "11",
+      "name": "Required members",
+      "deck": true,
+      "summary": "Mark a property `required` and the compiler makes every object initializer set it.",
+      "before": "public class Customer\n{\n    public Customer(string email) { Email = email; }\n    public string Email { get; init; }\n    public string Name { get; init; }\n\n    public static Customer Sample() =>\n        new Customer(\"ana@example.com\") { Name = \"Ana\" };\n}",
+      "after": "public class Customer\n{\n    public required string Email { get; init; }\n    public string Name { get; init; }\n\n    public static Customer Sample() =>\n        new Customer { Email = \"ana@example.com\", Name = \"Ana\" };\n}",
+      "needs": ".NET 7 or later (older targets: declare RequiredMemberAttribute and CompilerFeatureRequiredAttribute yourself)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required",
+      "sheet": "basic-types-and-literals",
+      "verdict": {
+        "value": "use",
+        "note": "Validate the value separately because `required` enforces initialization but still allows `null`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "raw-string-literals",
+      "version": "11",
+      "name": "Raw string literals",
+      "deck": true,
+      "summary": "Text between `\"\"\"` quotes is taken exactly as written, so JSON, SQL or regex need no escaping. Add `$$` when the text itself has braces.",
+      "before": "public static class Payloads\n{\n    public static string Order(int id) => $@\"{{\n    \"\"id\"\": {id},\n    \"\"status\"\": \"\"new\"\"\n}}\";\n}",
+      "after": "public static class Payloads\n{\n    public static string Order(int id) => $$\"\"\"\n        {\n            \"id\": {{id}},\n            \"status\": \"new\"\n        }\n        \"\"\";\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/raw-string",
+      "sheet": "strings",
+      "verdict": {
+        "value": "use",
+        "note": "Align the closing quotes of a multiline raw string to control how far each line shifts left.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "utf8-string-literals",
+      "version": "11",
+      "name": "UTF-8 string literals",
+      "deck": true,
+      "summary": "Add the `u8` suffix to a string literal to get its UTF-8 bytes as a `ReadOnlySpan<byte>`, made at compile time.",
+      "before": "public static class Http\n{\n    private static readonly byte[] ContentType =\n        Encoding.UTF8.GetBytes(\"application/json\");\n\n    public static int ContentTypeLength() => ContentType.Length;\n}",
+      "after": "public static class Http\n{\n    private static ReadOnlySpan<byte> ContentType =>\n        \"application/json\"u8;\n\n    public static int ContentTypeLength() => ContentType.Length;\n}",
+      "needs": ".NET Core 2.1 or later, or .NET Standard 2.1 (older targets: the System.Memory package)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/reference-types#utf-8-string-literals",
+      "sheet": "strings",
+      "verdict": {
+        "value": "rare",
+        "note": "Use `\"GET\"u8` when an API takes UTF-8 bytes directly and you want to avoid encoding a string at runtime.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "extended-nameof-scope",
+      "version": "11",
+      "name": "Extended nameof scope",
+      "deck": true,
+      "summary": "In an attribute on a method, `nameof` can name that method's parameters, so the attribute stays correct when a parameter is renamed.",
+      "before": "using System.Diagnostics.CodeAnalysis;\n\npublic static class CustomerIds\n{\n    [return: NotNullIfNotNull(\"customerId\")]\n    public static string Normalize(string customerId) =>\n        customerId?.Trim();\n}",
+      "after": "using System.Diagnostics.CodeAnalysis;\n\npublic static class CustomerIds\n{\n    [return: NotNullIfNotNull(nameof(customerId))]\n    public static string Normalize(string customerId) =>\n        customerId?.Trim();\n}",
+      "check": "none",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/nameof",
+      "verdict": {
+        "value": "use",
+        "note": "Use `[CallerArgumentExpression(nameof(value))]` so the attribute stays in sync when you rename `value`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "collection-expressions",
+      "version": "12",
+      "name": "Collection expressions",
+      "deck": true,
+      "summary": "Create arrays, lists, spans and other collections with `[a, b, c]`, and spread another collection into it with `..`.",
+      "before": "public static class Menu\n{\n    public static List<string> Drinks(string[] specials)\n    {\n        var drinks = new List<string> { \"Coffee\", \"Tea\" };\n        drinks.AddRange(specials);\n        return drinks;\n    }\n}",
+      "after": "public static class Menu\n{\n    public static List<string> Drinks(string[] specials) =>\n        [\"Coffee\", \"Tea\", .. specials];\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions",
+      "sheet": "collections",
+      "verdict": {
+        "value": "use",
+        "note": "Give the literal a target type with `int[] ids = [1, 2]` because `var ids = [1, 2]` won't compile.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "primary-constructors",
+      "version": "12",
+      "name": "Primary constructors",
+      "deck": true,
+      "summary": "Put constructor parameters right after the class or struct name and use them anywhere in the type.",
+      "before": "public interface IOrderRepository\n{\n    decimal TotalFor(int orderId);\n}\n\npublic class OrderService\n{\n    private readonly IOrderRepository _repository;\n\n    public OrderService(IOrderRepository repository)\n    {\n        _repository = repository;\n    }\n\n    public decimal Total(int orderId) =>\n        _repository.TotalFor(orderId);\n}",
+      "after": "public interface IOrderRepository\n{\n    decimal TotalFor(int orderId);\n}\n\npublic class OrderService(IOrderRepository repository)\n{\n    public decimal Total(int orderId) =>\n        repository.TotalFor(orderId);\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors",
+      "sheet": "classes-and-inheritance",
+      "verdict": {
+        "value": "careful",
+        "note": "A captured constructor parameter can change, so copy it to a `readonly` field if reassignment would be a bug.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "alias-any-type",
+      "version": "12",
+      "name": "Alias any type",
+      "deck": true,
+      "summary": "A `using` alias can now name any type, such as a tuple or an array, not only a named class.",
+      "before": "public static class Geo\n{\n    public static double Distance(\n        (double Lat, double Lng) from,\n        (double Lat, double Lng) to) =>\n        Math.Sqrt(\n            Math.Pow(to.Lat - from.Lat, 2) +\n            Math.Pow(to.Lng - from.Lng, 2));\n}",
+      "after": "using Location = (double Lat, double Lng);\n\npublic static class Geo\n{\n    public static double Distance(Location from, Location to) =>\n        Math.Sqrt(\n            Math.Pow(to.Lat - from.Lat, 2) +\n            Math.Pow(to.Lng - from.Lng, 2));\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive#the-using-alias",
+      "sheet": "basic-types-and-literals",
+      "verdict": {
+        "value": "careful",
+        "note": "Use an alias for readability and a distinct type if the compiler must catch mixed-up values.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "default-lambda-parameters",
+      "version": "12",
+      "name": "Default lambda parameters",
+      "deck": true,
+      "summary": "Lambda parameters can have default values, the same way method parameters can.",
+      "before": "public static class Pricing\n{\n    public static decimal Example()\n    {\n        Func<decimal, decimal, decimal> withTax =\n            (price, rate) => price * (1 + rate);\n        return withTax(100m, 0.20m);\n    }\n}",
+      "after": "public static class Pricing\n{\n    public static decimal Example()\n    {\n        var withTax = (decimal price, decimal rate = 0.20m) =>\n            price * (1 + rate);\n        return withTax(100m); // returns 120.00\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions#input-parameters-of-a-lambda-expression",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "rare",
+        "note": "Let `var` infer the delegate type so callers can omit arguments with default values.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "inline-arrays",
+      "version": "12",
+      "name": "Inline arrays",
+      "deck": true,
+      "summary": "Mark a struct with `[InlineArray(n)]` to get a fixed-size buffer of n elements stored inside the struct, without `unsafe` code.",
+      "before": "public unsafe struct RecentPrices\n{\n    // needs unsafe code and works only with primitive types\n    private fixed int _cents[5];\n\n    public int First() => _cents[0];\n}",
+      "after": "using System.Runtime.CompilerServices;\n\n[InlineArray(5)]\npublic struct RecentPrices\n{\n    // repeated 5 times in memory, not limited to primitive types\n    private decimal _element;\n\n    public decimal First() => this[0];\n}",
+      "needs": ".NET 8 or later; older runtimes cannot run it",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/struct#inline-arrays",
+      "verdict": {
+        "value": "rare",
+        "note": "Use inline arrays for small, fixed-size buffers when a separate array allocation is too costly.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "params-collections",
+      "version": "13",
+      "name": "Params collections",
+      "deck": true,
+      "summary": "`params` now works with spans, lists and collection interfaces, not only arrays. With `params ReadOnlySpan<T>` a call can avoid allocating an array.",
+      "before": "public static class Cart\n{\n    public static decimal Total(params decimal[] prices)\n    {\n        decimal total = 0;\n        foreach (var price in prices) total += price;\n        return total;\n    }\n}",
+      "after": "public static class Cart\n{\n    public static decimal Total(\n        params ReadOnlySpan<decimal> prices)\n    {\n        decimal total = 0;\n        foreach (var price in prices) total += price;\n        return total;\n    }\n}",
+      "needs": ".NET Core 2.1 or later, or .NET Standard 2.1, for a span parameter (older targets: the System.Memory package); other collection types work on any target",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/method-parameters#params-modifier",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "careful",
+        "note": "Test callers before adding a `params ReadOnlySpan<T>` overload because existing expression trees can stop compiling.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "lock-object",
+      "version": "13",
+      "name": "New lock object",
+      "deck": true,
+      "summary": "Lock on a `System.Threading.Lock` instead of a plain `object`. The `lock` statement sees the type and uses its `EnterScope()` API instead of `Monitor`.",
+      "before": "public class OrderCounter\n{\n    private readonly object _sync = new object();\n    private int _count;\n\n    public void Increment()\n    {\n        lock (_sync) { _count++; }\n    }\n}",
+      "after": "using System.Threading;\n\npublic class OrderCounter\n{\n    private readonly Lock _sync = new();\n    private int _count;\n\n    public void Increment()\n    {\n        lock (_sync) { _count++; }\n    }\n}",
+      "needs": ".NET 9 or later",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock",
+      "sheet": "statements",
+      "verdict": {
+        "value": "use",
+        "note": "Declare the field as `System.Threading.Lock` because `lock` falls back to `Monitor` if you cast it to `object`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "partial-properties",
+      "version": "13",
+      "name": "Partial properties",
+      "deck": true,
+      "summary": "A property can be declared `partial` in one part of a class and implemented in another. Source generators use this to write property bodies for you.",
+      "before": "public partial class Customer\n{\n    // your file: only a method could be split between the parts\n    public partial string GetName();\n}\n\npublic partial class Customer\n{\n    // generated file\n    private string _name = \"\";\n    public partial string GetName() => _name;\n}",
+      "after": "public partial class Customer\n{\n    // your file\n    public partial string Name { get; set; }\n}\n\npublic partial class Customer\n{\n    // generated file\n    private string _name = \"\";\n    public partial string Name\n    {\n        get => _name;\n        set => _name = value;\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/partial-member",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "rare",
+        "note": "Declare a partial property when a source generator supplies its accessors.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "method-group-natural-type",
+      "version": "13",
+      "name": "Method group natural type",
+      "deck": true,
+      "summary": "`var` can infer a delegate type from a method group in more cases. The compiler now skips overloads that cannot match, such as a generic method with nothing to infer from.",
+      "before": "public class Order\n{\n    public void Ship() { }\n    public void Ship<TCarrier>(TCarrier carrier) { }\n\n    public void Schedule(List<Action> jobs)\n    {\n        Action ship = Ship; // C# 12 needs the delegate type here\n        jobs.Add(ship);\n    }\n}",
+      "after": "public class Order\n{\n    public void Ship() { }\n    public void Ship<TCarrier>(TCarrier carrier) { }\n\n    public void Schedule(List<Action> jobs)\n    {\n        // the generic overload is skipped, so ship is an Action\n        var ship = Ship;\n        jobs.Add(ship);\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13#method-group-natural-type",
+      "verdict": {
+        "value": "use",
+        "note": "Use `var` for a method group with one clear signature and an explicit delegate type to select an overload.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "escape-character",
+      "version": "13",
+      "name": "The \\e escape sequence",
+      "deck": true,
+      "summary": "`\\e` is the escape character (U+001B) that starts ANSI color codes in a terminal. It replaces `\\x1b`, which can swallow the hex digits that follow it.",
+      "before": "public static class ConsoleColors\n{\n    public const string Red = \"\\u001b[31m\";\n    public const string Reset = \"\\u001b[0m\";\n}",
+      "after": "public static class ConsoleColors\n{\n    public const string Red = \"\\e[31m\";\n    public const string Reset = \"\\e[0m\";\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/#string-escape-sequences",
+      "sheet": "strings",
+      "verdict": {
+        "value": "use",
+        "note": "Use `\\e` in terminal codes because `\\x1b` can absorb the next character if it's a hex digit.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "allows-ref-struct",
+      "version": "13",
+      "name": "Ref structs as type arguments",
+      "deck": true,
+      "summary": "A type parameter can say `where T : allows ref struct`, so `Span<T>` and other ref struct types can be used as type arguments.",
+      "before": "public static class Measure\n{\n    public static int Apply<T>(T value, Func<T, int> measure) =>\n        measure(value);\n\n    // a span cannot be a type argument, so it needs its own code\n    public static int SkuLength(ReadOnlySpan<char> sku) =>\n        sku.Length;\n}",
+      "after": "public static class Measure\n{\n    public static int Apply<T>(T value, Func<T, int> measure)\n        where T : allows ref struct =>\n        measure(value);\n\n    public static int SkuLength(ReadOnlySpan<char> sku) =>\n        Apply(sku, s => s.Length);\n}",
+      "needs": ".NET 9 or later; older runtimes cannot run it",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters#allows-ref-struct",
+      "sheet": "generics",
+      "verdict": {
+        "value": "rare",
+        "note": "Use `where T : allows ref struct` when a generic API needs to accept stack-only types such as `Span<T>`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "extension-members",
+      "version": "14",
+      "name": "Extension members",
+      "deck": true,
+      "summary": "An `extension` block can add properties, static members and operators to a type you do not own, not only instance methods.",
+      "before": "public static class SequenceExtensions\n{\n    public static bool IsEmpty<T>(this IEnumerable<T> source) =>\n        !source.Any();\n}\n\npublic static class Cart\n{\n    public static string Status(List<decimal> prices) =>\n        prices.IsEmpty() ? \"Empty\" : \"Ready\";\n}",
+      "after": "public static class SequenceExtensions\n{\n    extension<T>(IEnumerable<T> source)\n    {\n        public bool IsEmpty => !source.Any();\n    }\n}\n\npublic static class Cart\n{\n    public static string Status(List<decimal> prices) =>\n        prices.IsEmpty ? \"Empty\" : \"Ready\";\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/extension",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "use",
+        "note": "Keep existing extension methods and use an `extension` block when you need properties or static members.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "field-keyword",
+      "version": "14",
+      "name": "The field keyword",
+      "deck": true,
+      "summary": "Inside a property accessor, `field` means the backing field that the compiler creates, so you can add logic without declaring a private field.",
+      "before": "public class Customer\n{\n    private string _email = \"\";\n\n    public string Email\n    {\n        get => _email;\n        set => _email = value.Trim().ToLowerInvariant();\n    }\n}",
+      "after": "public class Customer\n{\n    public string Email\n    {\n        get;\n        set => field = value.Trim().ToLowerInvariant();\n    } = \"\";\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "use",
+        "note": "Inside an accessor, `field` refers to generated storage and `this.field` selects an existing instance field.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "null-conditional-assignment",
+      "version": "14",
+      "name": "Null-conditional assignment",
+      "deck": true,
+      "summary": "`?.` and `?[]` can now be on the left side of `=` or `+=`. The right side runs only when the target is not null.",
+      "before": "public class Order { public string Status { get; set; } = \"\"; }\n\npublic static class Orders\n{\n    public static void Cancel(Order order)\n    {\n        if (order is not null) order.Status = \"Cancelled\";\n    }\n}",
+      "after": "public class Order { public string Status { get; set; } = \"\"; }\n\npublic static class Orders\n{\n    public static void Cancel(Order order)\n    {\n        order?.Status = \"Cancelled\";\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators#null-conditional-operators--and-",
+      "sheet": "operators",
+      "verdict": {
+        "value": "careful",
+        "note": "Use `target?.Value = Compute()` only if it's safe to skip `Compute()` when `target` is null.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "lambda-parameter-modifiers",
+      "version": "14",
+      "name": "Modifiers on simple lambda parameters",
+      "deck": true,
+      "summary": "Lambda parameters can use modifiers such as `ref`, `in`, `out` and `scoped` without writing their types.",
+      "before": "public delegate bool TryParse<T>(string text, out T result);\n\npublic static class Parsers\n{\n    public static readonly TryParse<decimal> Price =\n        (string text, out decimal result) =>\n            decimal.TryParse(text, out result);\n}",
+      "after": "public delegate bool TryParse<T>(string text, out T result);\n\npublic static class Parsers\n{\n    public static readonly TryParse<decimal> Price =\n        (text, out result) => decimal.TryParse(text, out result);\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions#input-parameters-of-a-lambda-expression",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "use",
+        "note": "Let the delegate supply the types for `ref`, `in` and `out` lambda parameters, but spell them out for `params`.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "partial-constructors-and-events",
+      "version": "14",
+      "name": "Partial constructors and events",
+      "deck": true,
+      "summary": "Instance constructors and events can now be `partial`, with one declaring part and one implementing part. This is mainly for source generators.",
+      "before": "public partial class Order\n{\n    // your file: the constructor calls a hook\n    // that the generator fills in\n    public Order(int id) { Id = id; OnCreated(); }\n    public int Id { get; }\n    partial void OnCreated();\n}\n\npublic partial class Order\n{\n    // generated file\n    partial void OnCreated() { }\n}",
+      "after": "public partial class Order\n{\n    // your file\n    public partial Order(int id);\n    public int Id { get; }\n}\n\npublic partial class Order\n{\n    // generated file\n    public partial Order(int id) { Id = id; }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/partial-member",
+      "sheet": "code-organization",
+      "verdict": {
+        "value": "rare",
+        "note": "Use a partial constructor or event to pair a declaration in your code with a source-generated implementation.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "implicit-span-conversions",
+      "version": "14",
+      "name": "Implicit span conversions",
+      "deck": true,
+      "summary": "Arrays and strings now convert to `Span<T>` and `ReadOnlySpan<T>` in more places, so you can call span extension methods directly on an array.",
+      "before": "public static class PriceMath\n{\n    public static int CountAbove(\n        this ReadOnlySpan<decimal> prices, decimal limit)\n    {\n        int count = 0;\n        foreach (var price in prices)\n            if (price > limit) count++;\n        return count;\n    }\n\n    public static int Expensive(decimal[] prices) =>\n        CountAbove(prices, 100m);\n}",
+      "after": "public static class PriceMath\n{\n    public static int CountAbove(\n        this ReadOnlySpan<decimal> prices, decimal limit)\n    {\n        int count = 0;\n        foreach (var price in prices)\n            if (price > limit) count++;\n        return count;\n    }\n\n    public static int Expensive(decimal[] prices) =>\n        prices.CountAbove(100m);\n}",
+      "needs": ".NET Core 2.1 or later, or .NET Standard 2.1 (older targets: the System.Memory package)",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14#implicit-span-conversions",
+      "sheet": "collections",
+      "verdict": {
+        "value": "careful",
+        "note": "Retest interpreted expression trees after recompiling, since calls on arrays can select span overloads and fail at runtime.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "union-types",
+      "version": "15",
+      "name": "Union types",
+      "deck": true,
+      "summary": "A `union` declares a type whose value is exactly one of a fixed list of case types. A `switch` over a union that misses a case gets a compiler warning.",
+      "before": "public record CardPayment(string Last4, decimal Amount);\npublic record CashPayment(decimal Amount);\n\npublic static class Payments\n{\n    public static decimal AmountOf(object payment) =>\n        payment switch\n        {\n            CardPayment card => card.Amount,\n            CashPayment cash => cash.Amount,\n            // any other object can get here\n            _ => throw new ArgumentException(\"Unknown payment\")\n        };\n}",
+      "after": "public record CardPayment(string Last4, decimal Amount);\npublic record CashPayment(decimal Amount);\npublic union Payment(CardPayment, CashPayment);\n\npublic static class Payments\n{\n    // both cases are handled, so there is no default arm\n    public static decimal AmountOf(Payment payment) =>\n        payment switch\n        {\n            CardPayment card => card.Amount,\n            CashPayment cash => cash.Amount\n        };\n}",
+      "needs": ".NET 11 or later",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/union",
+      "sheet": "pattern-matching",
+      "verdict": {
+        "value": "careful",
+        "note": "Handle `null` if a `default` union can reach your switch, even when every declared case is non-nullable.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "closed-hierarchies",
+      "version": "15",
+      "name": "Closed hierarchies",
+      "deck": true,
+      "summary": "Only the declaring assembly can derive from a `closed` class, so the compiler knows every direct subclass and a `switch` over them needs no default arm.",
+      "before": "public abstract record OrderState;\npublic record Pending : OrderState;\npublic record Shipped(string TrackingCode) : OrderState;\n\npublic static class Tracking\n{\n    public static string Describe(OrderState state) =>\n        state switch\n        {\n            Pending => \"Waiting\",\n            Shipped s => $\"Shipped, tracking {s.TrackingCode}\",\n            // other assemblies can add states\n            _ => throw new InvalidOperationException()\n        };\n}",
+      "after": "public closed record OrderState;\npublic record Pending : OrderState;\npublic record Shipped(string TrackingCode) : OrderState;\n\npublic static class Tracking\n{\n    public static string Describe(OrderState state) =>\n        state switch\n        {\n            Pending => \"Waiting\",\n            Shipped s => $\"Shipped, tracking {s.TrackingCode}\"\n        };\n}",
+      "needs": ".NET 11 or later",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/closed",
+      "sheet": "pattern-matching",
+      "verdict": {
+        "value": "use",
+        "note": "Mark intermediate classes `closed` too if you want exhaustiveness checks down to the leaves.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "collection-expression-arguments",
+      "version": "15",
+      "name": "Collection expression arguments",
+      "deck": true,
+      "summary": "Start a collection expression with `with(...)` to pass arguments to the collection's constructor, such as a capacity or a comparer.",
+      "before": "public static class Tags\n{\n    public static HashSet<string> Create(string[] tags)\n    {\n        var set = new HashSet<string>(\n            tags, StringComparer.OrdinalIgnoreCase);\n        set.Add(\"all\");\n        return set;\n    }\n}",
+      "after": "public static class Tags\n{\n    public static HashSet<string> Create(string[] tags) =>\n        [with(StringComparer.OrdinalIgnoreCase), .. tags, \"all\"];\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions#collection-expression-arguments",
+      "sheet": "collections",
+      "verdict": {
+        "value": "use",
+        "note": "Put `with(...)` first in the collection expression to pass a comparer or an initial capacity.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "extension-indexers",
+      "version": "15",
+      "name": "Extension indexers",
+      "deck": true,
+      "summary": "An `extension` block can now declare an indexer, so you can use `[]` on a type you do not own.",
+      "before": "using System.Text.Json;\n\npublic static class Orders\n{\n    public static string CustomerName(JsonElement order) =>\n        order.GetProperty(\"customer\")\n            .GetProperty(\"name\")\n            .GetString();\n}",
+      "after": "using System.Text.Json;\n\npublic static class JsonElementExtensions\n{\n    extension(JsonElement element)\n    {\n        public JsonElement this[string name] =>\n            element.GetProperty(name);\n    }\n}\n\npublic static class Orders\n{\n    public static string CustomerName(JsonElement order) =>\n        order[\"customer\"][\"name\"].GetString();\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/extension#extension-indexers",
+      "sheet": "methods-and-functions",
+      "verdict": {
+        "value": "careful",
+        "note": "Reserve `[]` for cheap lookups and use a named method if finding an element requires scanning the sequence.",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "labeled-break-and-continue",
+      "version": "15",
+      "name": "Labeled break and continue",
+      "deck": true,
+      "summary": "`break` and `continue` can name the label of an outer loop, so you can leave nested loops without a flag variable or `goto`.",
+      "before": "public static class Warehouse\n{\n    public static string FindEmpty(bool[][] taken)\n    {\n        string result = \"full\";\n        bool found = false;\n        for (int row = 0; row < taken.Length && !found; row++)\n            for (int slot = 0; slot < taken[row].Length; slot++)\n                if (!taken[row][slot])\n                {\n                    result = $\"{row}/{slot}\";\n                    found = true;\n                    break;\n                }\n        return result;\n    }\n}",
+      "after": "public static class Warehouse\n{\n    public static string FindEmpty(bool[][] taken)\n    {\n        string result = \"full\";\n        rows: for (int row = 0; row < taken.Length; row++)\n            for (int slot = 0; slot < taken[row].Length; slot++)\n                if (!taken[row][slot])\n                {\n                    result = $\"{row}/{slot}\";\n                    break rows;\n                }\n        return result;\n    }\n}",
+      "learn": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/jump-statements",
+      "sheet": "statements",
+      "verdict": {
+        "value": "use",
+        "note": "With a loop labeled `outer`, use `break outer` to exit it or `continue outer` to skip to its next iteration.",
+        "status": "approved"
+      }
+    }
+  ]
+}

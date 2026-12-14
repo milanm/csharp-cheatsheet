@@ -267,3 +267,115 @@ main:has(.pair) {
     border-inline-width: 0;
   }
 }
+
+/* C# version history: the "What am I missing?" picker. Flat, divided by lines. */
+.sl-markdown-content .cv-picker {
+  border-block: 1px solid var(--tw-line);
+  padding-block: 1rem;
+}
+.sl-markdown-content .cv-picker > * {
+  margin-top: 0;
+}
+.sl-markdown-content .cv-picker > * + * {
+  margin-top: 0.75rem;
+}
+.sl-markdown-content .cv-ask > * {
+  margin-top: 0;
+}
+.sl-markdown-content .cv-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+.sl-markdown-content .cv-picker select,
+.sl-markdown-content .cv-picker button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--sl-color-white);
+  background: transparent;
+  /* Controls need 3:1 against the page, so their border is darker than the divider lines. */
+  border: 1px solid var(--sl-color-gray-3);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  max-width: 100%;
+}
+:root[data-theme="light"] .sl-markdown-content .cv-picker select,
+:root[data-theme="light"] .sl-markdown-content .cv-picker button {
+  border-color: var(--sl-color-gray-4);
+}
+.sl-markdown-content .cv-picker select option {
+  color: initial;
+}
+.sl-markdown-content .cv-picker button {
+  cursor: pointer;
+}
+.sl-markdown-content .cv-picker button:hover,
+.sl-markdown-content .cv-picker select:hover {
+  border-color: var(--sl-color-accent);
+}
+.sl-markdown-content .cv-result {
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content .cv-missing:empty {
+  display: none;
+}
+.sl-markdown-content .cv-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--tw-line);
+}
+.sl-markdown-content .cv-row p {
+  margin: 0;
+}
+.sl-markdown-content .cv-version {
+  align-self: start;
+  font-weight: 700;
+  text-decoration: none;
+}
+/* "All versions": the same rows as the picker, with the date under the version. */
+.sl-markdown-content .cv-overview .cv-row {
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+}
+.sl-markdown-content .cv-overview .cv-row > div {
+  display: flex;
+  flex-direction: column;
+}
+.sl-markdown-content .cv-overview .cv-row:last-child {
+  border-bottom: 1px solid var(--tw-line);
+}
+.sl-markdown-content .cv-meta {
+  margin-top: 0;
+  font-size: var(--sl-text-sm);
+  line-height: 1.4;
+  color: var(--sl-color-gray-3);
+}
+@media (max-width: 30rem) {
+  .sl-markdown-content .cv-overview .cv-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+/* Milan's verdict on a feature, shown only once he approves it. */
+.sl-markdown-content .cv-verdict .cv-pill {
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+.sl-markdown-content .cv-pill.cv-use { color: #1f7a4d; }
+.sl-markdown-content .cv-pill.cv-careful { color: #9a5b00; }
+.sl-markdown-content .cv-pill.cv-rare { color: var(--sl-color-gray-3); }
+:root:not([data-theme="light"]) .sl-markdown-content .cv-pill.cv-use { color: #6fd3a0; }
+:root:not([data-theme="light"]) .sl-markdown-content .cv-pill.cv-careful { color: #f2b85c; }
+.sl-markdown-content .cv-share {
+  font-size: var(--sl-text-sm);
+}

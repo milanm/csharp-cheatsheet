@@ -44,6 +44,8 @@ Constraints limit which types can be used as type arguments, and in return let y
 | `where T : new()` | Has a public parameterless constructor (must be last) |
 | `where T : BaseClass` | Derives from `BaseClass` |
 | `where T : IInterface` | Implements `IInterface` |
+| `where T : struct, Enum` | An enum type (C# 7.3+). `Enum` alone also allows `System.Enum` itself |
+| `where T : Delegate` | A delegate type, such as `Action` or `Func<int>` (C# 7.3+) |
 | `where T : U` | `T` derives from another type parameter `U` |
 | `where T : allows ref struct` | `T` may be a ref struct such as `Span<T>` (C# 13+) |
 

@@ -43,6 +43,7 @@ export default defineConfig({
       ],
       sidebar: [
         { label: "Introduction", link: "/" },
+        { label: "C# version history", link: "/csharp-versions/", badge: "New" },
         { label: "Language", items: sections.map((section) => section.slug) },
         ...tracks.map((track) => ({
           label: track.label,

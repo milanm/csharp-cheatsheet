@@ -133,6 +133,11 @@ export const seo = {
     description:
       "C# code organization: file-scoped namespaces, global using, file-local types, partial classes, access modifiers, the field keyword (C# 14) and file-based apps.",
   },
+  "csharp-versions": {
+    title: "C# Version History: Every Feature from C# 6 to C# 15",
+    description:
+      "Every important C# feature from C# 6 to C# 15, with before and after code tested on each version. Pick your C# version and see the features you are missing.",
+  },
   "whats-new-in-c-14-and-c-15": {
     title: "What's New in C# 14 and C# 15: Feature Cheat Sheet",
     description:
