@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Social share card for csharpcheatsheet.dev (og:image), 1200 x 630.
+     Render it to ../public/og/csharp-cheatsheet.png at 1200 px wide in a headless browser. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500&display=block');
+html, body { margin: 0; padding: 0; background: #1F2535; }
+</style>
+</head>
+<body>
+<svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#1F2535"/>
+
+  <!-- Title -->
+  <text x="72" y="196" font-family="'DM Sans'" font-weight="800" font-size="104" fill="#FFFFFF" letter-spacing="-2">
+    <tspan fill="#B79CFF">C#</tspan> Cheat
+  </text>
+  <text x="72" y="306" font-family="'DM Sans'" font-weight="800" font-size="104" fill="#FFFFFF" letter-spacing="-2">Sheet</text>
+  <text x="72" y="392" font-family="'DM Sans'" font-weight="700" font-size="44" fill="#B79CFF">C# 15 · .NET 11</text>
+
+  <!-- Domain and logo -->
+  <line x1="72" y1="500" x2="1128" y2="500" stroke="#3A4258" stroke-width="2"/>
+  <text x="72" y="560" font-family="'DM Sans'" font-weight="700" font-size="34" fill="#FFFFFF">csharpcheatsheet.dev</text>
+  <image href="../src/assets/logo-dark-theme.png" x="1003" y="522" width="125" height="85" preserveAspectRatio="xMaxYMid meet"/>
+
+  <!-- Code panel: flat, thin border all round -->
+  <rect x="610" y="96" width="518" height="340" rx="14" fill="#161B28" stroke="#3A4258" stroke-width="2"/>
+  <g style="font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0" font-family="'JetBrains Mono'" font-weight="500" font-size="23" fill="#E6E8F0">
+    <text x="640" y="150"><tspan fill="#B79CFF">public union</tspan> Pet(Cat, Dog);</text>
+    <text x="640" y="214"><tspan fill="#B79CFF">string</tspan> name = pet <tspan fill="#B79CFF">switch</tspan></text>
+    <text x="640" y="250">{</text>
+    <text x="696" y="286">Dog d =&gt; d.Name,</text>
+    <text x="696" y="322">Cat c =&gt; c.Name,</text>
+    <text x="640" y="358">};</text>
+    <text x="640" y="404" fill="#8A93AA">// No default arm needed</text>
+  </g>
+</svg>
+</body>
+</html>

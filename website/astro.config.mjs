@@ -18,6 +18,14 @@ export default defineConfig({
         alt: "Tech World With Milan",
       },
       favicon: "/favicon.png",
+      // Social share card. Source: og/card.html, rendered to public/og/csharp-cheatsheet.png.
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: "https://csharpcheatsheet.dev/og/csharp-cheatsheet.png" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "C# Cheat Sheet: C# 15 and .NET 11, at csharpcheatsheet.dev" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: "https://csharpcheatsheet.dev/og/csharp-cheatsheet.png" } },
+      ],
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/milanm/csharp-cheatsheet" },
         { icon: "substack", label: "Newsletter", href: "https://newsletter.techworld-with-milan.com/" },
