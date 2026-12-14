@@ -752,9 +752,28 @@ site-search dialog {
     display: none;
   }
 }
-/* Laptops at 1152 to 1344px: a narrower sidebar leaves room for 66-character code lines. */
+/* Laptops at 1152 to 1344px: a narrower sidebar leaves room for 66-character code
+   lines, and for 50 characters in each TypeScript and C# column (Windows scrollbar included). */
 @media (min-width: 72rem) and (max-width: 84rem) {
   :root {
-    --sl-sidebar-width: 16rem;
+    --sl-sidebar-width: 15rem;
+  }
+  /* Keeps the "New" badge on the line of its label in the narrower sidebar. */
+  .sidebar-pane .sidebar-content {
+    padding-inline-end: 0;
+  }
+}
+
+/* The copy button sits in the title bar, so the first code line does not need the
+   room Expressive Code keeps free for it at the right. */
+.expressive-code .frame:is(.has-title, .is-terminal) :nth-child(1 of .ec-line) .code {
+  padding-inline-end: var(--ec-codePadInl);
+}
+/* TypeScript and C# side by side: a little less padding, so a 50-character line
+   fits a column on a 1280px laptop. */
+@media (min-width: 72rem) {
+  .sl-markdown-content .pair .expressive-code {
+    --ec-codePadInl: 0.75rem;
+    --ec-uiPadInl: 0.75rem;
   }
 }

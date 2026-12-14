@@ -10,6 +10,7 @@ import { pagePath } from "./docs-model.mjs";
 const pickerScript = readFileSync(new URL("./versions-picker.js", import.meta.url), "utf8").trim();
 
 export const versionsSlug = "csharp-versions";
+const repoAgents = "https://github.com/milanm/csharp-cheatsheet/tree/main/agents";
 
 // The versions in order. C# 5 is only a starting point for the picker.
 const order = ["5", "6", "7", "7.1", "7.2", "7.3", "8", "9", "10", "11", "12", "13", "14", "15"];
@@ -171,12 +172,15 @@ ${pickerScript}
 
   // Opens the row a shared link points to before the first paint (versions-picker.js).
   const openOnLoad = `<script>window.cvOpen?.(location.hash.slice(1));</script>`;
-  const body = [lead, `## Which C# version do you use?`, picker, defaultsTable, pickerResult, overview, pickerShare, pickerScripts, ...versionBlocks, openOnLoad]
+  // The same data as rules for coding agents (scripts/gen-agent-rules.mjs), served from /agents/.
+  const agents = `The same list is also a rules file for coding agents such as Claude Code, GitHub Copilot and Cursor: [modern-csharp.md](/agents/modern-csharp.md). With it, the agent checks the C# version and target framework of your project first and then writes the newest code they allow. [How to add it to your agent](${repoAgents}).`;
+  const body = [lead, agents, `## Which C# version do you use?`, picker, defaultsTable, pickerResult, overview, pickerShare, pickerScripts, ...versionBlocks, openOnLoad]
     .filter(Boolean)
     .join("\n\n");
   // llms-full.txt: no picker, the defaults as a plain section, the list as plain Markdown.
   const plainBody = [
     lead,
+    agents.replace("](/agents/", "](https://csharpcheatsheet.dev/agents/"),
     defaultsText ? `## Default C# version for each target framework\n\n${defaultsText}` : "",
     `## All versions\n\n${plainOverview}`,
     ...plainBlocks,
