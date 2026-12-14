@@ -1,0 +1,16 @@
+name: Missing topic
+description: Suggest a C# feature or a TypeScript to C# comparison that the cheat sheet should cover.
+labels: ["topic"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: String formatting, IDisposable, equality...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What should the section show?
+      description: A short example or a link to the docs helps.

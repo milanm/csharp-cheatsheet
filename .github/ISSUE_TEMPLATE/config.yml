@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the cheat sheet
+    url: https://csharpcheatsheet.dev
+    about: The website version, with search and dark mode.

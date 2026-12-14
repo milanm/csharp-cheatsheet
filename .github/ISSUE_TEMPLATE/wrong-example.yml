@@ -1,0 +1,24 @@
+name: Wrong or outdated example
+description: An example does not compile, gives a different result, or is out of date.
+labels: ["example"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The page on csharpcheatsheet.dev, or the file in docs/.
+      placeholder: https://csharpcheatsheet.dev/pattern-matching/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Paste the code, the compiler error or the result you got, and the .NET version you used.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. A pull request is welcome too.
