@@ -8,10 +8,11 @@
 //   - README links such as (#list-patterns-c-110) point to the right page
 //   - links to other files in docs/, such as (../11-pattern-matching.md#...), point to their page
 
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import sharp from "sharp";
 import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readSections, readTrack, tracks, anchorMap, pagePath, headings } from "./docs-model.mjs";
+import { readSections, readTrack, tracks, anchorMap, pagePath, headings, repoRoot } from "./docs-model.mjs";
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(siteDir, "src", "content", "docs");
@@ -73,12 +74,43 @@ const linkList = (pages) => pages.map((p) => `- [${p.title}](${pagePath(p.slug)}
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
+// Images that already live in the repo: the one-page sheet (PNG and PDF) and the mind map.
+// The full files are copied as they are; the home page shows a smaller WebP preview.
+const publicDir = join(siteDir, "public");
+const images = [
+  { from: "one-page/csharp-cheatsheet.png", preview: "one-page/csharp-cheatsheet-preview.webp" },
+  { from: "one-page/csharp-cheatsheet.pdf" },
+  { from: "csharp-mindmap.png", preview: "csharp-mindmap-preview.webp" },
+];
+for (const image of images) {
+  const target = join(publicDir, image.from);
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(join(repoRoot, image.from), target);
+  if (image.preview) {
+    await sharp(join(repoRoot, image.from)).resize({ width: 1200 }).webp({ quality: 82 }).toFile(join(publicDir, image.preview));
+  }
+}
+
+const homeImages = `
+## One-page cheat sheet
+
+The whole language on a single page, for printing or keeping open on a second screen. It covers C# 14 and .NET 10, the current LTS release. [Download the PDF](/one-page/csharp-cheatsheet.pdf) or click the image for the full-size version.
+
+[![C# one-page cheat sheet](/one-page/csharp-cheatsheet-preview.webp)](/one-page/csharp-cheatsheet.png)
+
+## Mind map
+
+An overview of the C# language features and concepts covered in this cheat sheet.
+
+[![C# mind map](/csharp-mindmap-preview.webp)](/csharp-mindmap.png)
+`;
+
 for (const page of allPages) {
   const editUrl = `${repoUrl}/edit/main/docs/${page.file}`;
   let body = pageBody(page);
 
   if (page.isHome) {
-    body = `${body.trimEnd()}\n\n## Sections\n\n${linkList(sections.filter((s) => !s.isHome))}\n`;
+    body = `${body.trimEnd()}\n${homeImages}\n## Sections\n\n${linkList(sections.filter((s) => !s.isHome))}\n`;
     for (const track of tracks) {
       body += `\n## ${track.label}\n\n${linkList(trackPages.filter((p) => p.track === track.folder))}\n`;
     }

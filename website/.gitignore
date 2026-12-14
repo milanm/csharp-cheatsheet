@@ -3,3 +3,6 @@ dist/
 .astro/
 # Generated from ../docs by scripts/sync-docs.mjs
 src/content/docs/
+# Copied from the repo root by scripts/sync-docs.mjs
+public/one-page/
+public/csharp-mindmap*

@@ -80,3 +80,9 @@ main:has(.pair) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
+
+/* Images in the text: flat, with a thin line around them. */
+.sl-markdown-content a > img {
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 6px;
+}
