@@ -8,7 +8,9 @@ The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-ch
 
 The image below shows an **overview of the C# language features and concepts** covered in this cheat sheet:
 
-![C# Mind map](csharp-mindmap.png)
+![Mind map of modern C# in seven areas, from data types to code organization](csharp-mindmap.png)
+
+The map is drawn from [csharp-mindmap.html](csharp-mindmap.html).
 
 ## Support my work
 

@@ -237,7 +237,7 @@ ${preview("one-page/csharp-cheatsheet-preview.webp", "C# one-page cheat sheet", 
 
 An overview of the C# language features and concepts covered in this cheat sheet.
 
-${preview("csharp-mindmap-preview.webp", "C# mind map", "csharp-mindmap.png")}
+${preview("csharp-mindmap-preview.webp", "Mind map of modern C# in seven areas, from data types to code organization", "csharp-mindmap.png")}
 `;
 
 // Page bodies for llms-full.txt: the whole cheat sheet as one Markdown file.
