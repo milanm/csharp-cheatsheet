@@ -1,0 +1,64 @@
+/* Tech World With Milan colors on top of Starlight.
+   Purple is the only accent. Flat surfaces, separated by lines. */
+
+:root {
+  --sl-color-accent-low: #2a1d52;
+  --sl-color-accent: #8755ff;
+  --sl-color-accent-high: #d9ccff;
+
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eeecf6;
+  --sl-color-gray-2: #c9cdda;
+  --sl-color-gray-3: #9aa2b6;
+  --sl-color-gray-4: #5e6880;
+  --sl-color-gray-5: #353d52;
+  --sl-color-gray-6: #1f2535;
+  --sl-color-black: #161b28;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #ece5ff;
+  --sl-color-accent: #6a3fe0;
+  --sl-color-accent-high: #3a1f8f;
+
+  --sl-color-white: #1f2535;
+  --sl-color-gray-1: #262d40;
+  --sl-color-gray-2: #353d52;
+  --sl-color-gray-3: #4a5468;
+  --sl-color-gray-4: #7c849a;
+  --sl-color-gray-5: #c9cdda;
+  --sl-color-gray-6: #eeecf6;
+  --sl-color-gray-7: #f6f5fb;
+  --sl-color-black: #ffffff;
+}
+
+/* Tables: rows divided by lines, no zebra fill. */
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+}
+.sl-markdown-content :is(th, td) {
+  border-inline: 0;
+  vertical-align: top;
+}
+.sl-markdown-content td:nth-child(-n + 3):not(:last-child) {
+  white-space: nowrap;
+}
+.sl-markdown-content tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.site-title img {
+  height: 2.5rem;
+  width: auto;
+}
+
+/* One flat surface: header and sidebar use the page background, lines divide them. */
+:root {
+  --sl-color-bg-nav: var(--sl-color-bg);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+}
+:root[data-theme="light"] {
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+}

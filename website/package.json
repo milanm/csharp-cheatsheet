@@ -1,0 +1,17 @@
+{
+  "name": "csharp-cheatsheet-site",
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
+    "github-slugger": "^2.0.0",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module"
+}

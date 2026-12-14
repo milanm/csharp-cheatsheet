@@ -1,0 +1,8 @@
+# The website lives in website/ and reads the cheat sheet from docs/.
+[build]
+  base = "website"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.23.5"
