@@ -72,7 +72,11 @@ for (const section of sections) {
           "A quick reference for modern C#, through C# 15 and .NET 11. Every example that needs a specific language or runtime version is labeled.",
         editUrl,
         tableOfContents: false,
-      }) + body,
+      }).replace(
+        /\n---\n\n$/,
+        // The page title equals the site title, so set the browser tab text directly.
+        '\nhead:\n  - tag: title\n    content: "C# Cheat Sheet: modern C# through C# 15 and .NET 11"\n---\n\n',
+      ) + body,
     );
     continue;
   }

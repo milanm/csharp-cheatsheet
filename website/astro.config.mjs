@@ -6,6 +6,7 @@ import { readSections } from "./scripts/docs-model.mjs";
 const sections = readSections().filter((section) => !section.isHome);
 
 export default defineConfig({
+  site: "https://csharp-cheatsheet.netlify.app",
   integrations: [
     starlight({
       title: "C# Cheat Sheet",
