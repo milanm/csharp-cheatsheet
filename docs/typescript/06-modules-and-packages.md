@@ -6,27 +6,32 @@ TypeScript files import from each other. C# files don't. Every `.cs` file in a p
 
 <div class="pair">
 
-```ts title="TypeScript"
-// math.ts
+```ts title="math.ts"
 export function add(a: number, b: number): number {
   return a + b;
 }
-
-// app.ts
-import { add } from "./math";
-console.log(add(1, 2));
 ```
 
-```csharp title="C#"
-// MathHelpers.cs
+```csharp title="MathHelpers.cs"
 namespace MyApp.Utils;
 
 public static class MathHelpers
 {
     public static int Add(int a, int b) => a + b;
 }
+```
 
-// Program.cs
+</div>
+
+<div class="pair">
+
+```ts title="app.ts"
+import { add } from "./math";
+
+console.log(add(1, 2));
+```
+
+```csharp title="Program.cs"
 using MyApp.Utils;
 
 Console.WriteLine(MathHelpers.Add(1, 2));
@@ -37,7 +42,7 @@ Console.WriteLine(MathHelpers.Add(1, 2));
 - C# has no free functions. A function lives in a class, often a `static` one.
 - `using static MyApp.Utils.MathHelpers;` lets you call `Add(1, 2)` directly, close to a named import.
 - `global using` in one file makes a namespace visible in every file of the project.
-- `internal` is the closest match to "not exported". An `internal` type is visible only inside its own project.
+- `internal` is the closest match to "not exported". An `internal` type is visible only inside its own assembly, which is usually one project.
 
 ## Packages
 
@@ -60,7 +65,7 @@ Console.WriteLine(MathHelpers.Add(1, 2));
 ```json title="tsconfig.json"
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2024",
     "strict": true,
     "noUncheckedIndexedAccess": true
   }
@@ -91,7 +96,8 @@ Console.WriteLine(MathHelpers.Add(1, 2));
 <div class="pair">
 
 ```ts title="TypeScript"
-// hello.ts, run with: npx tsx hello.ts
+// hello.ts. First: npm install chalk
+// Run with: npx tsx hello.ts
 import chalk from "chalk";
 
 console.log(chalk.green("Hello"));
@@ -108,4 +114,4 @@ AnsiConsole.MarkupLine("[green]Hello[/]");
 
 </div>
 
-Since .NET 10, `dotnet run` runs a single `.cs` file with no project file. The `#:package` line adds a NuGet package, like an import of an npm package. See [File-based apps](../14-code-organization.md#file-based-apps-net-10).
+Since .NET 10, `dotnet run` runs a single `.cs` file with no project file. The `#:package` line adds the NuGet package, the job `npm install` does in TypeScript. The `using` line only lets you write shorter type names. See [File-based apps](../14-code-organization.md#file-based-apps-net-10).

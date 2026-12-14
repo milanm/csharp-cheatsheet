@@ -19,7 +19,7 @@ async function getUser(id: string): Promise<User> {
 ```csharp title="C#"
 async Task<User> GetUserAsync(HttpClient http, string id)
 {
-    // Throws HttpRequestException when the status is not 2xx
+    // A relative URL needs http.BaseAddress. A status other than 2xx throws HttpRequestException.
     var user = await http.GetFromJsonAsync<User>($"/api/users/{id}");
     return user ?? throw new InvalidOperationException($"User {id} not found");
 }
@@ -31,6 +31,7 @@ async Task<User> GetUserAsync(HttpClient http, string id)
 - By convention, the names of async methods end with `Async`.
 - Don't write `async void`. An exception in it can crash the process, because nobody awaits it. The only exception is event handlers.
 - Create one `HttpClient` and reuse it. In ASP.NET Core, get it from `IHttpClientFactory`.
+- `as User` in TypeScript only tells the compiler what to expect. `GetFromJsonAsync<User>` builds a real `User` object. A field missing from the JSON gets its default value, unless you mark the property `required`.
 
 ## Running tasks in parallel
 
@@ -60,13 +61,43 @@ var first = await winner;
 
 A task starts when you call the method, the same as a promise. `Task.WhenAny` returns the task that finished first, so you `await` it once more to get its value.
 
+Failures work differently. `Promise.all` rejects as soon as one promise fails. `await Task.WhenAll` waits until every task has finished, then throws the first exception. Neither one cancels the work that is still running.
+
 | TypeScript | C# |
 |---|---|
 | `Promise.all` | `Task.WhenAll` |
 | `Promise.race` | `Task.WhenAny` |
-| `Promise.allSettled` | `Task.WhenAll`, then check each task's `IsCompletedSuccessfully` |
+| `Promise.allSettled` | Catch each task's exception yourself, then `Task.WhenAll` (see below) |
 | `Promise.resolve(value)` | `Task.FromResult(value)` |
 | `await new Promise(r => setTimeout(r, 1000))` | `await Task.Delay(1000)` |
+
+`Task.WhenAll` has no `allSettled` mode. Wrap each task so it returns a result instead of throwing:
+
+<div class="pair">
+
+```ts title="TypeScript"
+const results = await Promise.allSettled([
+  Promise.resolve(42),
+  Promise.reject(new Error("Boom")),
+]);
+// [{ status: "fulfilled", value: 42 },
+//  { status: "rejected", reason: Error("Boom") }]
+```
+
+```csharp title="C#"
+Task<int>[] tasks = [Task.FromResult(42), Task.FromException<int>(new Exception("Boom"))];
+string[] results = await Task.WhenAll(tasks.Select(SettleAsync));
+// ["ok: 42", "error: Boom"]
+
+static async Task<string> SettleAsync(Task<int> task)
+{
+    try { return $"ok: {await task}"; }
+    catch (OperationCanceledException) { return "canceled"; }
+    catch (Exception ex) { return $"error: {ex.Message}"; }
+}
+```
+
+</div>
 
 ## Cancellation and timeouts
 
@@ -87,8 +118,16 @@ using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
 var response = await http.GetAsync(url, cts.Token);
 
 using var manual = new CancellationTokenSource();
-cancelButton.Click += (_, _) => manual.Cancel();
-await DownloadAsync(url, manual.Token);
+EventHandler onCancel = (_, _) => manual.Cancel();
+cancelButton.Click += onCancel;
+try
+{
+    await DownloadAsync(url, manual.Token);
+}
+finally
+{
+    cancelButton.Click -= onCancel;   // A later click must not reach a disposed source
+}
 ```
 
 </div>
@@ -140,4 +179,4 @@ In the browser or Node.js, CPU-heavy code blocks everything until it finishes. I
 var report = await Task.Run(() => BuildReport(data));
 ```
 
-Because code after an `await` can run on another thread, two tasks can change the same object at the same time. Use `lock`, `System.Threading.Lock` (.NET 9+), or the types in `System.Collections.Concurrent` for shared state. See [Asynchronous programming](../13-asynchronous-programming.md).
+In console and server apps, code after an `await` usually continues on a thread pool thread. In a desktop app, it goes back to the UI thread. Because code after an `await` can run on another thread, two tasks can change the same object at the same time. Use `lock`, `System.Threading.Lock` (.NET 9+), or the types in `System.Collections.Concurrent` for shared state. See [Asynchronous programming](../13-asynchronous-programming.md).

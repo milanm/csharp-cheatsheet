@@ -20,7 +20,8 @@ describe(42);
 ```
 
 ```csharp title="C#"
-public union Id(string, int);   // C# 15
+Describe("ana");                // Converts to Id
+Describe(42);
 
 string Describe(Id id) => id switch
 {
@@ -28,8 +29,7 @@ string Describe(Id id) => id switch
     int n => $"number {n}",
 };
 
-Describe("ana");                // Converts to Id
-Describe(42);
+public union Id(string, int);   // C# 15
 ```
 
 </div>
@@ -56,16 +56,17 @@ function area(shape: Shape): number {
 ```
 
 ```csharp title="C#"
-public record Circle(double Radius);
-public record Square(double Side);
-
-public union Shape(Circle, Square);   // C# 15
+Console.WriteLine(Area(new Square(2)));   // 4
 
 double Area(Shape shape) => shape switch
 {
     Circle c => Math.PI * c.Radius * c.Radius,
     Square s => s.Side * s.Side,
 };
+
+public record Circle(double Radius);
+public record Square(double Side);
+public union Shape(Circle, Square);       // C# 15
 ```
 
 </div>
@@ -87,23 +88,28 @@ class Circle extends Shape {
   constructor(public radius: number) { super(); }
   area() { return Math.PI * this.radius ** 2; }
 }
+
+class Square extends Shape {
+  constructor(public side: number) { super(); }
+  area() { return this.side ** 2; }
+}
 ```
 
 ```csharp title="C#"
-public closed record Shape;            // C# 15
-public record Circle(double Radius) : Shape;
-public record Square(double Side) : Shape;
-
 double Area(Shape shape) => shape switch
 {
     Circle c => Math.PI * c.Radius * c.Radius,
     Square s => s.Side * s.Side,
 };
+
+public closed record Shape;            // C# 15
+public record Circle(double Radius) : Shape;
+public record Square(double Side) : Shape;
 ```
 
 </div>
 
-`closed` means that every direct subclass must live in the same assembly. That fixed list is what lets the compiler check the `switch`. TypeScript has no way to close a class hierarchy.
+`closed` means that every direct subclass must live in the same assembly. That fixed list is what lets the compiler check the `switch`. TypeScript has no way to close a class hierarchy, so adding a `Triangle` there breaks nothing at compile time. In C#, every `switch` expression over `Shape` without a `Triangle` arm gets a warning.
 
 Use a **union** when the case types already exist or have nothing in common, such as `string` and `int` or types from a library. Use a **closed hierarchy** when you own all the cases and want a shared base type. See [Closed hierarchies and union types](../11-pattern-matching.md#closed-hierarchies-and-union-types-c-15).
 
@@ -183,14 +189,14 @@ log("info", "Started");
 ```
 
 ```csharp title="C#"
-public enum LogLevel { Debug, Info, Error }
+Log(LogLevel.Info, "Started");
 
 void Log(LogLevel level, string message)
 {
     // ...
 }
 
-Log(LogLevel.Info, "Started");
+public enum LogLevel { Debug, Info, Error }
 ```
 
 </div>
@@ -215,16 +221,16 @@ if (result.ok) {
 ```
 
 ```csharp title="C#"
-public record Ok<T>(T Value);
-public record Failure(string Error);
-public union Result<T>(Ok<T>, Failure);   // C# 15
-
 Result<int> result = ParseAge(input);
 var message = result switch
 {
     Ok<int> ok => $"Age {ok.Value}",
     Failure f => f.Error,
 };
+
+public record Ok<T>(T Value);
+public record Failure(string Error);
+public union Result<T>(Ok<T>, Failure);   // C# 15
 ```
 
 </div>

@@ -242,8 +242,9 @@ Func<int, int> factorial = n =>
 Lambdas can now have default values for parameters:
 
 ```csharp
-Func<int, int, int> add = (x, y = 10) => x + y;
-int result = add(5); // 15
+var add = (int x, int y = 10) => x + y;   // A default value needs explicit parameter types
+int result = add(5);      // 15
+int other = add(5, 3);    // 8
 ```
 
 ### Parameter modifiers without types (C# 14)

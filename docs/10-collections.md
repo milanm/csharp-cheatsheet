@@ -96,7 +96,7 @@ bool exists = Array.Exists(numbers, n => n > 10); // Check if condition exists
 
 ## Indices and ranges (C# 8.0+)
 
-The `^` operator counts from the end and the `..` operator slices. They work on arrays, strings, `Span<T>`, and any type with an `int Length`/`Count` and a `Slice(int, int)` method. `List<T>` supports `^` but not ranges, since it has no `Slice` method.
+The `^` operator counts from the end and the `..` operator slices. They work on arrays, strings, `Span<T>`, and any type with an `int Length`/`Count` and a `Slice(int, int)` method. Since .NET 8, `List<T>` has a `Slice` method too, so a range on a list returns a new list.
 
 ```csharp
 int[] numbers = [10, 20, 30, 40, 50];
@@ -108,6 +108,9 @@ int[] firstTwo = numbers[..2];     // [10, 20]  (end is exclusive)
 int[] lastTwo = numbers[^2..];     // [40, 50]
 int[] middle = numbers[1..^1];     // [20, 30, 40]
 int[] all = numbers[..];           // Copy of the whole array
+
+List<int> list = [10, 20, 30];
+List<int> firstTwoItems = list[..2]; // [10, 20], a new list (.NET 8+)
 
 // Index and Range are real types you can store and pass around
 Index lastIndex = ^1;
@@ -183,8 +186,14 @@ Dictionary<string, int> ages = new Dictionary<string, int>();
 Dictionary<string, string> capitals = new Dictionary<string, string>
 {
     { "USA", "Washington D.C." },
-    { "UK", "London" },
-    ["France"] = "Paris"              // Alternative initialization syntax
+    { "UK", "London" }
+};
+
+// Index initializer, the other syntax (one initializer can't mix the two)
+var moreCapitals = new Dictionary<string, string>
+{
+    ["France"] = "Paris",
+    ["Japan"] = "Tokyo"
 };
 
 // Add entries
@@ -241,10 +250,18 @@ bool removed = fruits.Remove("Banana");
 HashSet<int> setA = new HashSet<int> { 1, 2, 3 };
 HashSet<int> setB = new HashSet<int> { 3, 4, 5 };
 
-setA.UnionWith(setB);                 // Union: { 1, 2, 3, 4, 5 }
-setA.IntersectWith(setB);             // Intersection: { 3 }
-setA.ExceptWith(setB);                // Difference: { 1, 2 }
-setA.SymmetricExceptWith(setB);       // Symmetric difference: { 1, 2, 4, 5 }
+// Each method changes the set it is called on, so start from a copy
+var unionSet = new HashSet<int>(setA);   // Not "union": that word starts a union type in C# 15
+unionSet.UnionWith(setB);             // Union: { 1, 2, 3, 4, 5 }
+
+var intersection = new HashSet<int>(setA);
+intersection.IntersectWith(setB);     // Intersection: { 3 }
+
+var difference = new HashSet<int>(setA);
+difference.ExceptWith(setB);          // Difference: { 1, 2 }
+
+var symmetric = new HashSet<int>(setA);
+symmetric.SymmetricExceptWith(setB);  // Symmetric difference: { 1, 2, 4, 5 }
 
 bool isSubset = setA.IsSubsetOf(setB);
 bool isSuperset = setA.IsSupersetOf(setB);

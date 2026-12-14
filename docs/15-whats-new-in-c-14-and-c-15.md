@@ -4,7 +4,7 @@
 
 A quick index of the newest language features, with links to where each one is covered in this sheet.
 
-**C# 14 (.NET 10, released November 2025)**
+## C# 14 (.NET 10, released November 2025)
 
 | Feature | One-liner | Covered in |
 |---|---|---|
@@ -18,7 +18,7 @@ A quick index of the newest language features, with links to where each one is c
 | User-defined compound assignment | Instance `operator +=` and `operator ++` that mutate in place | [Operator overloading](#operator-overloading) |
 | File-based app directives | `#:package`, `#:sdk`, `#:property`, `#:project` | [File-based apps](#file-based-apps-net-10) |
 
-**C# 15 (.NET 11, released November 2026)**
+## C# 15 (.NET 11, released November 2026)
 
 | Feature | One-liner | Covered in |
 |---|---|---|

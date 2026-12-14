@@ -6,3 +6,10 @@
 
 [build.environment]
   NODE_VERSION = "22.23.5"
+
+# Old links to the Netlify address go to the same page on the own domain.
+[[redirects]]
+  from = "https://csharp-cheatsheet.netlify.app/*"
+  to = "https://csharpcheatsheet.dev/:splat"
+  status = 301
+  force = true

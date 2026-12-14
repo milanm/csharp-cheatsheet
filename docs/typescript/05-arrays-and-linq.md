@@ -32,15 +32,15 @@ Without `ToList()` or `ToArray()`, `names` holds only the query. Each `foreach` 
 | `map` | `Select` | |
 | `filter` | `Where` | |
 | `reduce` | `Aggregate` | Use `Sum`, `Min`, `Max`, `Average` when they fit |
-| `find` | `FirstOrDefault` | Returns `null` or `default` when nothing matches |
+| `find` | `FirstOrDefault` | Returns `null`, or `0` for numbers, when nothing matches |
 | `findIndex` | `FindIndex` | A method on `List<T>`, not LINQ |
 | `some` | `Any` | |
 | `every` | `All` | |
 | `includes` | `Contains` | |
 | `flatMap` | `SelectMany` | |
 | `sort` / `toSorted` | `OrderBy`, `ThenBy` | `list.Sort()` sorts in place |
-| `slice(0, 3)` | `Take(3)` | Arrays and lists also take ranges: `items[..3]` |
-| `at(-1)` | `[^1]` | `Last()` works on any sequence |
+| `slice(0, 3)` | `Take(3)` | `Take` returns fewer items when the list is short. A range, `items[..3]`, throws |
+| `at(-1)` | `[^1]` | Throws on an empty array, where `at(-1)` returns `undefined` |
 | `concat` / `[...a, ...b]` | `Concat` / `[.. a, .. b]` | |
 | `join(", ")` | `string.Join(", ", items)` | |
 | `length` | `Length` / `Count` | `Length` on arrays, `Count` on lists |
@@ -53,11 +53,11 @@ Without `ToList()` or `ToArray()`, `names` holds only the query. Each `foreach` 
 <div class="pair">
 
 ```ts title="TypeScript"
-const byCountry = Object.groupBy(users, u => u.country);
+const byCountry = Object.groupBy(users, u => u.country);  // ES2024
 
-const counts: Record<string, number> = {};
+const counts = new Map<string, number>();
 for (const word of words) {
-  counts[word] = (counts[word] ?? 0) + 1;
+  counts.set(word, (counts.get(word) ?? 0) + 1);
 }
 ```
 

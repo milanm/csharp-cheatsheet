@@ -73,13 +73,13 @@ const options: Options = { retries: 3 };
 ```
 
 ```csharp title="C#"
+var options = new Options { Retries = 3 };
+
 public class Options
 {
     public int? Timeout { get; init; }
     public required int Retries { get; init; }
 }
-
-var options = new Options { Retries = 3 };
 ```
 
 </div>

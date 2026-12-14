@@ -20,12 +20,13 @@ Don't use it for **CPU-bound operations**. For computationally intensive work, u
 ## Async and await basics
 
 ```csharp
+// Create one HttpClient and reuse it. A new client per request can run out of sockets.
+// In ASP.NET Core, get clients from IHttpClientFactory instead.
+private static readonly HttpClient client = new HttpClient();
+
 // Async method declaration
 public async Task<string> DownloadDataAsync(string url)
 {
-    // Create HTTP client
-    using HttpClient client = new HttpClient();
-    
     // Asynchronously wait for the HTTP request
     string result = await client.GetStringAsync(url);
     
@@ -40,7 +41,7 @@ public async Task ProcessDataAsync()
     // Await the asynchronous operation
     string data = await DownloadDataAsync("https://example.com/api/data");
     
-    Console.WriteLine($"Downloaded {data.Length} bytes");
+    Console.WriteLine($"Downloaded {data.Length} characters");
 }
 
 // Void async methods (event handlers)
@@ -252,7 +253,6 @@ public async Task LongRunningOperationAsync(CancellationToken cancellationToken)
 public async Task<string> DownloadWithTimeoutAsync(string url, TimeSpan timeout)
 {
     using CancellationTokenSource cts = new CancellationTokenSource(timeout);
-    using HttpClient client = new HttpClient();
     
     try
     {

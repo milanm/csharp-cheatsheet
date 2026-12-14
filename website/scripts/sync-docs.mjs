@@ -10,9 +10,10 @@
 
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
+import GithubSlugger from "github-slugger";
 import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readSections, readTrack, tracks, anchorMap, pagePath, headings, repoRoot } from "./docs-model.mjs";
+import { readSections, readTrack, tracks, anchorMap, pagePath, headings, headingText, repoRoot } from "./docs-model.mjs";
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(siteDir, "src", "content", "docs");
@@ -69,6 +70,55 @@ function frontmatter(fields, extraYaml = "") {
   return `---\n${yaml}\n${extraYaml}---\n\n`;
 }
 
+
+// The home page leads with what a visitor came for: the topics, the TypeScript guide,
+// the one-page sheet and the mind map. The longer introduction and the version map
+// follow under "About this cheat sheet".
+const topicGroups = [
+  { label: "Basics", items: ["strings", "basic-types-and-literals", "statements", "methods-and-functions", "comments"] },
+  {
+    label: "Types and data",
+    items: ["data-types", ["Records", "data-types", "records-c-90"], "classes-and-inheritance", "generics", "collections", ["LINQ", "collections", "linq-language-integrated-query"]],
+  },
+  {
+    label: "Advanced",
+    items: ["pattern-matching", "exceptions", "asynchronous-programming", "delegates-and-events", "code-organization", "whats-new-in-c-14-and-c-15"],
+  },
+];
+
+function topicsBlock() {
+  const bySlug = new Map(sections.map((s) => [s.slug, s]));
+  const used = new Set(topicGroups.flatMap((g) => g.items.filter((i) => typeof i === "string")));
+  const missing = sections.filter((s) => !s.isHome && !used.has(s.slug)).map((s) => s.slug);
+  const groups = missing.length ? [...topicGroups, { label: "More", items: missing }] : topicGroups;
+  const item = (i) => {
+    if (typeof i !== "string") return `- [${i[0]}](${pagePath(i[1])}#${i[2]})`;
+    const section = bySlug.get(i);
+    if (!section) throw new Error(`Topic list names a missing page: ${i}`);
+    return `- [${section.title}](${pagePath(i)})`;
+  };
+  const columns = groups.map((g) => `<div>\n\n### ${g.label}\n\n${g.items.map(item).join("\n")}\n\n</div>`).join("\n");
+  return `## Topics\n\n<div class="topics">\n${columns}\n</div>\n\nKnow TypeScript? [Compare it with C#](/typescript/), side by side.\n`;
+}
+
+function homePage(body) {
+  const [introPart, mapPart = ""] = body.split(/^### C# and \.NET version map$/m);
+  const paragraphs = introPart.trim().split(/\n\n+/);
+  const lead = paragraphs.filter((p) => /^This C# cheat sheet|^This guide covers/.test(p));
+  const rest = paragraphs.filter((p) => !lead.includes(p));
+  return [
+    lead.join("\n\n"),
+    topicsBlock(),
+    homeImages.trim(),
+    "## About this cheat sheet",
+    rest.join("\n\n"),
+    mapPart ? `### C# and .NET version map\n${mapPart}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n")
+    .concat("\n");
+}
+
 const linkList = (pages) => pages.map((p) => `- [${p.title}](${pagePath(p.slug)})`).join("\n");
 
 rmSync(outDir, { recursive: true, force: true });
@@ -110,10 +160,7 @@ for (const page of allPages) {
   let body = pageBody(page);
 
   if (page.isHome) {
-    body = `${body.trimEnd()}\n${homeImages}\n## Sections\n\n${linkList(sections.filter((s) => !s.isHome))}\n`;
-    for (const track of tracks) {
-      body += `\n## ${track.label}\n\n${linkList(trackPages.filter((p) => p.track === track.folder))}\n`;
-    }
+    body = homePage(body);
     writeFileSync(
       join(outDir, "index.md"),
       frontmatter(
@@ -133,6 +180,18 @@ for (const page of allPages) {
 
   const isTrackIndex = page.track && page.slug === page.track;
   const outFile = join(outDir, isTrackIndex ? `${page.slug}/index.md` : `${page.slug}.md`);
+  // Track pages hide the right-hand contents to make room for code side by side,
+  // so they get a short list of their sections under the first paragraph.
+  if (page.track && !isTrackIndex) {
+    const slugger = new GithubSlugger();
+    const sectionsOnPage = headings(page.source)
+      .slice(1)
+      .filter((h) => h.depth === 2)
+      .map((h) => `[${headingText(h.text)}](#${slugger.slug(headingText(h.text))})`);
+    if (sectionsOnPage.length > 2) {
+      body = body.replace(/\n\n/, `\n\nOn this page: ${sectionsOnPage.join(" · ")}\n\n`);
+    }
+  }
   mkdirSync(dirname(outFile), { recursive: true });
   const subheadings = headings(page.source).slice(1, 4).map((h) => h.text.replace(/`/g, "")).join(", ");
   const description = page.track

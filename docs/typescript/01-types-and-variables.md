@@ -43,7 +43,7 @@ var big = BigInteger.Pow(2, 64);
 
 </div>
 
-Use `int` or `long` for whole numbers, `double` for measurements, and `decimal` for money. An `int` overflows silently unless you use a `checked` block. See [Basic types and literals](../03-basic-types-and-literals.md).
+Use `int` or `long` for whole numbers, `double` for measurements, and `decimal` for money. At run time, `int` math overflows silently unless you use a `checked` block. The compiler already rejects a constant expression that overflows. See [Basic types and literals](../03-basic-types-and-literals.md).
 
 ## Strings
 
@@ -57,10 +57,10 @@ const json = `{
 ```
 
 ```csharp title="C#"
-var greeting = $"Hello, {name}! You have {count} messages.";
+var greeting = $"Hello, {Name}! You have {count} messages.";
 var json = $$"""
     {
-      "name": "{{name}}"
+      "name": "{{Name}}"
     }
     """;
 ```
@@ -84,15 +84,15 @@ const moved = { ...p, x: 5 };      // Copy with one change
 ```
 
 ```csharp title="C#"
-public record Point(int X, int Y);
-
 var p = new Point(1, 2);           // Only a Point is a Point
 var moved = p with { X = 5 };      // Copy with one change
+
+public record Point(int X, int Y);
 ```
 
 </div>
 
-A record gives you a constructor, read-only properties, value equality, and a readable `ToString()` in one line. For data you pass around, a record is the closest match to a TypeScript interface. Use a C# `interface` when you want a contract that several classes implement. See [Records](../07-data-types.md#records-c-90).
+A record gives you a constructor, read-only properties, value equality, and a readable `ToString()` in one line. For data you pass around, a record is the closest match to a TypeScript interface. `with` copies only the top level, so nested objects, such as a list, are shared by both copies. Use a C# `interface` when you want a contract that several classes implement. See [Records](../07-data-types.md#records-c-90).
 
 <div class="pair">
 
@@ -110,6 +110,8 @@ const shape: Shape = new Circle(2);  // OK: same shape
 ```
 
 ```csharp title="C#"
+IShape shape = new Circle(2);
+
 public interface IShape
 {
     double Area();
@@ -119,8 +121,6 @@ public class Circle(double radius) : IShape   // Must say it
 {
     public double Area() => Math.PI * radius * radius;
 }
-
-IShape shape = new Circle(2);
 ```
 
 </div>
@@ -141,7 +141,7 @@ var user = new { Name = "Ana", Age = 30 };   // Anonymous type
 
 </div>
 
-Anonymous types are read-only and work only inside one method. Tuples can go in and out of methods, so use them for small return values. For anything with a name in your domain, create a record.
+Anonymous types are read-only. You can't write their type name, so they don't fit in a method signature. Tuples can go in and out of methods, so use them for small return values. For anything with a name in your domain, create a record.
 
 ## Type aliases
 
@@ -194,8 +194,9 @@ const status: Status = "active";
 ```
 
 ```csharp title="C#"
-public enum Status { Active, Blocked }
 var status = Status.Active;
+
+public enum Status { Active, Blocked }
 ```
 
 </div>

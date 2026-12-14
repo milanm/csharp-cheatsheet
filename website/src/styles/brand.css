@@ -32,17 +32,11 @@
   --sl-color-black: #ffffff;
 }
 
-/* Tables: rows divided by lines, no zebra fill. */
-.sl-markdown-content table {
-  display: table;
-  width: 100%;
-}
+/* Tables: rows divided by lines, no zebra fill. Starlight keeps wide tables
+   scrollable inside their own box, so the page never gets wider than the screen. */
 .sl-markdown-content :is(th, td) {
   border-inline: 0;
   vertical-align: top;
-}
-.sl-markdown-content td:nth-child(-n + 3):not(:last-child) {
-  white-space: nowrap;
 }
 .sl-markdown-content tr:nth-child(2n) {
   background-color: transparent;
@@ -85,4 +79,22 @@ main:has(.pair) {
 .sl-markdown-content a > img {
   border: 1px solid var(--sl-color-hairline-light);
   border-radius: 6px;
+}
+
+/* Home page: topic links in three columns on wide screens, one on phones. */
+.sl-markdown-content .topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+}
+.sl-markdown-content .topics > * {
+  margin-top: 0;
+}
+.sl-markdown-content .topics h3 {
+  font-size: var(--sl-text-lg);
+}
+@media (min-width: 50rem) {
+  .sl-markdown-content .topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
