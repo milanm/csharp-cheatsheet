@@ -134,7 +134,7 @@ var (x, y) = point;
 
 </div>
 
-This works on tuples, positional records, and any type with a `Deconstruct` method. See [Collection expressions](../10-collections.md#collection-expressions-c-12) and [List patterns](../11-pattern-matching.md#list-patterns-c-110).
+This works on tuples, positional records, and any type with a `Deconstruct` method. See [Collection expressions](../11-collections.md#collection-expressions-c-12) and [List patterns](../13-pattern-matching.md#list-patterns-c-110).
 
 ## Arrays and lists
 
@@ -156,4 +156,4 @@ items.RemoveAt(0);
 
 </div>
 
-The [LINQ](../10-collections.md#linq-language-integrated-query) section has more methods, such as `LeftJoin` and `FullJoin`.
+The [LINQ](../12-linq.md) page has more methods, such as `LeftJoin` and `FullJoin`.

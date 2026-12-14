@@ -77,10 +77,10 @@ function frontmatter(fields, extraYaml = "") {
 // the one-page sheet and the mind map. The longer introduction and the version map
 // follow under "About this cheat sheet".
 const topicGroups = [
-  { label: "Basics", items: ["strings", "basic-types-and-literals", "statements", "methods-and-functions", "comments"] },
+  { label: "Basics", items: ["strings", "basic-types-and-literals", "operators", "statements", "methods-and-functions", "comments"] },
   {
     label: "Types and data",
-    items: ["data-types", ["Records", "data-types", "records-c-90"], "classes-and-inheritance", "generics", "collections", ["LINQ", "collections", "linq-language-integrated-query"]],
+    items: ["data-types", ["Records", "data-types", "records-c-90"], "classes-and-inheritance", "generics", "collections", "linq"],
   },
   {
     label: "Advanced",

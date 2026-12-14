@@ -70,7 +70,31 @@ If you like or are using this project to learn or start your solution, please gi
 
 - [Comments](#comments)
 - [Strings](#strings)
+  - [String interpolation](#string-interpolation)
+  - [Verbatim and raw string literals](#verbatim-and-raw-string-literals)
+  - [UTF-8 literals and escape sequences](#utf-8-literals-and-escape-sequences)
+  - [Common string methods](#common-string-methods)
+  - [String comparison](#string-comparison)
+  - [StringBuilder](#stringbuilder)
 - [Basic types and literals](#basic-types-and-literals)
+  - [Numeric types](#numeric-types)
+  - [Booleans, characters, dates and times](#booleans-characters-dates-and-times)
+  - [Nullable types and default values](#nullable-types-and-default-values)
+  - [Type aliases and nameof](#type-aliases-and-nameof)
+  - [Type inference with var](#type-inference-with-var)
+  - [Constants, readonly, init and required](#constants-readonly-init-and-required)
+- [Operators](#operators)
+  - [Null-conditional operator (?. and ?[])](#null-conditional-operator--and-)
+  - [Null-coalescing operators (?? and ??=)](#null-coalescing-operators--and-)
+  - [Null-forgiving operator (!)](#null-forgiving-operator-)
+  - [Conditional operator (?:)](#conditional-operator-)
+  - [Lambda operator (=>)](#lambda-operator-)
+  - [Index and range operators (^ and ..)](#index-and-range-operators--and-)
+  - [Type-testing operators (is, as, typeof)](#type-testing-operators-is-as-typeof)
+  - [The with expression](#the-with-expression)
+  - [nameof, sizeof and default](#nameof-sizeof-and-default)
+  - [checked and unchecked](#checked-and-unchecked)
+  - [Bitwise and shift operators](#bitwise-and-shift-operators)
 - [Statements](#statements)
   - [Control flow](#control-flow)
   - [Loops](#loops)
@@ -88,6 +112,9 @@ If you like or are using this project to learn or start your solution, please gi
   - [Lambda expressions](#lambda-expressions)
   - [Method overloading](#method-overloading)
 - [Delegates and events](#delegates-and-events)
+  - [Custom delegate types](#custom-delegate-types)
+  - [Func, Action and Predicate](#func-action-and-predicate)
+  - [Events](#events)
 - [Data types](#data-types)
   - [Classes](#classes)
   - [Structs](#structs)
@@ -118,7 +145,8 @@ If you like or are using this project to learn or start your solution, please gi
   - [Dictionary](#dictionary)
   - [HashSet](#hashset)
   - [Queue and stack](#queue-and-stack)
-  - [LINQ](#linq-language-integrated-query)
+- [LINQ](#linq)
+  - [Newer LINQ operators](#newer-linq-operators-net-6-to-net-11)
 - [Pattern matching](#pattern-matching)
   - [Type patterns](#type-patterns)
   - [Property patterns](#property-patterns)
@@ -200,6 +228,10 @@ public int Add(int a, int b) => a + b;
 
 Strings in C# are immutable sequences of Unicode characters represented by the `string` type (an alias for `System.String`). C# offers a rich set of string manipulation features, from basic concatenation to advanced interpolation and raw string literals. The language has evolved significantly to make string handling more intuitive and efficient.
 
+## String interpolation
+
+An interpolated string starts with `$` and puts values inside `{ }` holes. A format string after a colon in the hole controls how the value looks.
+
 ```csharp
 // Basic string creation
 string greeting = "Hello";
@@ -208,7 +240,14 @@ string message = greeting + " " + name; // "Hello World"
 
 // String interpolation (C# 6.0+)
 string interpolated = $"{greeting} {name}!"; // "Hello World!"
+string padded = $"Order {7:D3}";              // "Order 007"
+```
 
+## Verbatim and raw string literals
+
+A verbatim string (`@"..."`) ignores escape sequences, so it suits file paths. A raw string literal (`"""..."""`, C# 11+) keeps quotes and line breaks as they are, so it suits JSON and other text with many quotes.
+
+```csharp
 // Verbatim strings (preserves formatting and ignores escape sequences except "")
 string path = @"C:\Users\UserName\Documents";
 string multiline = @"This is a
@@ -238,14 +277,25 @@ string rawInterpolated = $$"""
     "created": "{{DateTime.Now}}"
 }
 """;
+```
 
+## UTF-8 literals and escape sequences
+
+The `u8` suffix turns a string into its UTF-8 bytes at compile time. The `\e` escape sequence is the ESC character that terminals use for colors.
+
+```csharp
 // UTF-8 string literals (C# 11+) - ReadOnlySpan<byte>, no runtime encoding cost
 ReadOnlySpan<byte> utf8 = "Hello"u8;
 
 // Escape sequence for the ESC character (C# 13+), handy for terminal colors
 string red = "\e[31mError\e[0m";
+```
 
-// Common string methods
+## Common string methods
+
+A string never changes after you create it. Methods such as `Replace` and `Trim` return a new string and leave the original as it was.
+
+```csharp
 string text = "Hello, World!";
 bool contains = text.Contains("World"); // true
 string upper = text.ToUpper(); // "HELLO, WORLD!"
@@ -254,11 +304,18 @@ string replaced = text.Replace("Hello", "Hi"); // "Hi, World!"
 string trimmed = "  text  ".Trim(); // "text"
 string[] split = text.Split(','); // ["Hello", " World!"]
 int length = text.Length; // 13
+```
 
-// String comparison
+## String comparison
+
+Pass a `StringComparison` value when you compare strings, so the rule is clear to the reader. `Ordinal` compares the characters as they are, and `OrdinalIgnoreCase` ignores upper and lower case.
+
+```csharp
 bool equals = string.Equals("abc", "ABC", StringComparison.OrdinalIgnoreCase); // true
 int comparison = string.Compare("abc", "ABC", StringComparison.Ordinal); // not equal
 ```
+
+## StringBuilder
 
 For better performance with repeated string concatenation (strings are immutable), use `StringBuilder`:
 
@@ -290,12 +347,11 @@ C# is a strongly-typed language with a comprehensive type system that forms the 
 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
-```csharp
-// Alias any type, including tuples and nullable types (C# 12+, at file top)
-using intptr = nint;               // Native-sized integer
-using uintptr = nuint;             // Unsigned native-sized integer
-using Point = (int X, int Y);      // Tuple alias
+## Numeric types
 
+Use `int` for whole numbers, `double` for measurements and `decimal` for money, where small rounding errors are not acceptable. A suffix on the literal sets its type: `L` for `long`, `f` for `float` and `m` for `decimal`.
+
+```csharp
 // Integer types
 byte byteValue = 255;                // 8-bit unsigned integer (0 to 255)
 sbyte sbyteValue = -128;             // 8-bit signed integer (-128 to 127)
@@ -316,7 +372,13 @@ int withSeparator = 1_000_000;       // Digit separator for readability
 float floatValue = 3.14f;            // 32-bit floating-point (7 significant digits precision)
 double doubleValue = 3.14159265359;  // 64-bit floating-point (15-16 significant digits precision)
 decimal decimalValue = 3.14159265359m; // 128-bit high-precision decimal (28-29 significant digits)
+```
 
+## Booleans, characters, dates and times
+
+`DateTime` holds a date and a time. Since .NET 6, `DateOnly` and `TimeOnly` hold just one of the two, and `TimeSpan` is a length of time.
+
+```csharp
 // Boolean type
 bool trueValue = true;
 bool falseValue = false;
@@ -334,7 +396,13 @@ TimeOnly noon = new TimeOnly(12, 0, 0);                 // Time without date (.N
 DateTime specific = new DateTime(2023, 1, 1);
 TimeSpan oneHour = TimeSpan.FromHours(1);
 TimeSpan duration = TimeSpan.FromMinutes(90);
+```
 
+## Nullable types and default values
+
+A `?` after a value type lets it hold `null`. The `default` keyword gives the default value of a type, which is 0, `false` or `null`.
+
+```csharp
 // Nullable types (can be null)
 int? nullableInt = null;
 bool? nullableBool = null;
@@ -344,13 +412,26 @@ int defaultInt = default;            // 0
 bool defaultBool = default;          // false
 string defaultString = default;      // null
 DateTime defaultDateTime = default;  // 0001-01-01 00:00:00
+```
+
+## Type aliases and nameof
+
+A `using` alias gives a short name to any type, including tuples. It goes at the top of the file, with the other `using` directives.
+
+```csharp
+// Alias any type, including tuples and nullable types (C# 12+, at file top)
+using intptr = nint;               // Native-sized integer
+using uintptr = nuint;             // Unsigned native-sized integer
+using Point = (int X, int Y);      // Tuple alias
 
 // nameof with unbound generic types (C# 14+)
 string listName = nameof(List<>);            // "List"
 string dictName = nameof(Dictionary<,>);     // "Dictionary"
 ```
 
-Type inference with `var` (compile-time determined):
+## Type inference with var
+
+With `var`, the compiler works out the type from the value on the right. The type is still fixed at compile time.
 
 ```csharp
 var inferredInt = 42;                // Compiler infers int
@@ -358,7 +439,9 @@ var inferredString = "Hello";        // Compiler infers string
 var inferredList = new List<int>();  // Compiler infers List<int>
 ```
 
-Constants and readonly:
+## Constants, readonly, init and required
+
+A `const` value is fixed at compile time. A `readonly` field gets its value once, at run time, in its declaration or in a constructor.
 
 ```csharp
 // Compile-time constants (must be primitive types or string)
@@ -386,6 +469,193 @@ public required string Name { get; init; }
 - [Constants (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/const)
 - [DateOnly and timeOnly types (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-6#dateonly-and-timeonly)
 
+<div id="operators"></div>
+
+# Operators
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/operators/)
+
+C# has the arithmetic, comparison and logical operators you know from other C-style languages. This page covers the operators that are specific to C# or that came with newer versions. Each heading names the operator in words, so you can find it by name or by symbol.
+
+## Null-conditional operator (?. and ?[])
+
+`?.` and `?[]` access a member or an element only when the value on the left is not null. If it is null, the whole expression is null and nothing else runs.
+
+```csharp
+Customer? customer = FindCustomer(42);
+
+string? city = customer?.Address?.City;     // null if customer or Address is null
+int? count = customer?.Orders?.Count;       // int? because the result can be null
+Order? firstOrder = customer?.Orders?[0];   // ?[] for indexers
+
+customer?.Orders?.Clear();                  // The call runs only if both are not null
+onSaved?.Invoke(customer);                  // Call a delegate only when it is set
+
+// Null-conditional assignment (C# 14+): the right side runs only if customer is not null
+customer?.Name = "Alice";
+customer?.Points += 10;
+```
+
+## Null-coalescing operators (?? and ??=)
+
+`??` returns the left value if it is not null, and the right value otherwise. `??=` assigns the right value only when the variable is null.
+
+```csharp
+string name = input ?? "Anonymous";                  // Fallback value
+int length = customer?.Name?.Length ?? 0;            // Common pair with ?.
+string id = settings.Id ?? throw new InvalidOperationException("No id");
+
+List<string>? cache = null;
+cache ??= [];                                        // Creates the list only once
+cache.Add("item");
+```
+
+## Null-forgiving operator (!)
+
+A `!` after an expression tells the compiler that the value is not null, so it stops the nullable warning. It changes nothing at run time. If you are wrong, you still get a `NullReferenceException`.
+
+```csharp
+string? fromConfig = Environment.GetEnvironmentVariable("HOME");
+int length = fromConfig!.Length;   // No warning, but throws if the variable is not set
+```
+
+## Conditional operator (?:)
+
+The conditional operator picks one of two values. Use it for short choices and an `if` statement for anything longer.
+
+```csharp
+int age = 20;
+string group = age >= 18 ? "Adult" : "Minor";
+
+int a = 1, b = 2;
+ref int bigger = ref (a > b ? ref a : ref b);  // Conditional ref picks a variable (C# 7.2+)
+bigger = 10;                                   // b is now 10
+```
+
+## Lambda operator (=>)
+
+`=>` separates the parameters of a lambda from its body. The same symbol also gives a method, property or constructor an expression body.
+
+```csharp
+Func<int, int> square = x => x * x;
+Func<int, int, int> add = (x, y) => x + y;
+
+public class Order(int id, decimal total)
+{
+    public decimal TotalWithTax => total * 1.2m;         // Expression-bodied property
+    public override string ToString() => $"Order {id}";  // Expression-bodied method
+}
+```
+
+## Index and range operators (^ and ..)
+
+`^n` counts from the end, so `^1` is the last element. `a..b` takes the elements from index `a` up to, but not including, `b`. Both work on arrays, strings, spans and `List<T>`.
+
+```csharp
+int[] numbers = [10, 20, 30, 40, 50];
+
+int last = numbers[^1];           // 50
+int[] middle = numbers[1..4];     // [20, 30, 40]
+int[] firstTwo = numbers[..2];    // [10, 20]
+int[] lastTwo = numbers[^2..];    // [40, 50]
+string word = "Hello"[1..^1];     // "ell"
+
+Range r = 1..^1;                  // Index and Range are types too
+Index i = ^2;
+```
+
+## Type-testing operators (is, as, typeof)
+
+`is` checks a type and can declare a variable in one step. `as` converts to a reference or nullable type and returns null when the conversion fails. `typeof` gives the `Type` object of a type.
+
+```csharp
+object value = "text";
+
+if (value is string s)                 // Type test and a new variable
+    Console.WriteLine(s.Length);
+
+string? text = value as string;        // null instead of an exception
+Type type = typeof(List<int>);         // System.Collections.Generic.List`1[System.Int32]
+bool isString = value.GetType() == typeof(string);
+```
+
+The [Pattern matching](#pattern-matching) section shows what `is` can do with patterns.
+
+## The with expression
+
+`with` makes a copy of a record, a struct or an anonymous type and changes the properties you list. The original stays as it was. The copy is shallow, so a list inside it is shared.
+
+```csharp
+public record Person(string Name, int Age);
+
+var alice = new Person("Alice", 30);
+var older = alice with { Age = 31 };   // New Person("Alice", 31); alice is unchanged
+```
+
+## nameof, sizeof and default
+
+`nameof` gives the name of a variable, type or member as a string, checked by the compiler. `sizeof` gives the size of an unmanaged type in bytes. `default` gives the default value of a type: 0, false or null.
+
+```csharp
+void Rename(string newName)
+{
+    ArgumentException.ThrowIfNullOrEmpty(newName, nameof(newName));   // "newName"
+}
+
+int bytes = sizeof(long);             // 8
+int zero = default;                   // 0
+string? nothing = default;            // null
+string listName = nameof(List<>);     // "List" (unbound generic, C# 14+)
+```
+
+## checked and unchecked
+
+Integer arithmetic does not check for overflow by default, so a value that grows too big wraps around. Inside `checked`, an overflow throws an `OverflowException`.
+
+```csharp
+int max = int.MaxValue;
+int wrapped = max + 1;                // -2147483648, wraps around by default
+
+try
+{
+    int boom = checked(max + 1);      // Throws OverflowException
+}
+catch (OverflowException)
+{
+    Console.WriteLine("Too big for an int");
+}
+
+int constant = unchecked(int.MaxValue + 1);   // A constant overflow does not compile without unchecked
+```
+
+## Bitwise and shift operators
+
+`&`, `|`, `^` and `~` work on the bits of integers and on `[Flags]` enums. `>>>` (C# 11+) shifts right without keeping the sign bit.
+
+```csharp
+[Flags]
+public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
+
+Access rights = Access.Read | Access.Write;     // Combine flags
+bool canWrite = (rights & Access.Write) != 0;   // Test a flag
+bool canRead = rights.HasFlag(Access.Read);
+rights &= ~Access.Write;                        // Remove a flag
+
+int negative = -16;
+int signed = negative >> 2;      // -4, keeps the sign
+int unsigned = negative >>> 2;   // 1073741820, fills with zeros (C# 11+)
+```
+
+## Operator overloading
+
+Your own types can define operators such as `+`, `==` or `<`. [Operator overloading](#operator-overloading) shows how. C# 14 also adds compound assignment operators such as `+=` that change the object in place.
+
+**Additional resources:**
+
+- [C# operators and expressions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/)
+- [Member access operators, including ?. and ^ (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators)
+- [?? and ??= operators (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator)
+- [Type-testing operators (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/type-testing-and-cast)
 <div id="statements"></div>
 
 # Statements
@@ -1147,6 +1417,8 @@ public void Display(int value, string format)
 
 **Delegates** are type-safe pointers to methods, enabling flexible method invocation. They are often used for callbacks, event handling, and implementing the observer pattern. Delegates can point to static or instance methods and can be multicast (pointing to multiple methods).
 
+## Custom delegate types
+
 ```csharp
 public delegate int Operation(int x, int y);
 
@@ -1160,6 +1432,24 @@ op += Multiply;        // Multicast delegate: both methods run
 int last = op(3, 4);   // 12 - a multicast delegate returns the result of the last method
 op -= Add;             // Unsubscribe
 ```
+
+## Func, Action and Predicate
+
+You rarely need your own delegate type. `Func<...>` fits methods that return a value, `Action<...>` fits methods that return `void`, and `Predicate<T>` fits methods that return a `bool`.
+
+```csharp
+Func<int, int, int> add = (a, b) => a + b;     // The last type argument is the return type
+Action<string> log = message => Console.WriteLine(message);
+Predicate<int> isEven = n => n % 2 == 0;       // Same shape as Func<int, bool>
+
+int sum = add(2, 3);    // 5
+log($"Sum: {sum}");     // Prints "Sum: 5"
+bool even = isEven(4);  // true
+```
+
+[Lambda expressions](#lambda-expressions) has more on lambdas.
+
+## Events
 
 **Events** are built on delegates and provide a way for classes to notify subscribers when something happens. Events are typically used in GUI applications and other scenarios where you want to decouple the event source from the event handler.
 
@@ -2267,7 +2557,19 @@ int stackCount = stack.Count;         // Number of items
 bool stackContains = stack.Contains(2);
 ```
 
-## LINQ (Language Integrated Query)
+**Additional resources:**
+
+- [Collections overview (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/collections/)
+- [Collection expressions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
+- [Indices and ranges (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators#indices-and-ranges)
+- [Choosing a collection type (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/collections/selecting-a-collection-class)
+- [System.Collections.Generic Namespace (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic)
+
+<div id="linq"></div>
+
+# LINQ (Language Integrated Query)
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/linq/)
 
 LINQ provides powerful query capabilities for collections, making it easier to filter, transform, and aggregate data. It brings database-like query operations to in-memory collections.
 
@@ -2327,7 +2629,7 @@ var queryResult = from n in numbers
                   select n * 2;
 ```
 
-### Newer LINQ operators (.NET 6 to .NET 11)
+## Newer LINQ operators (.NET 6 to .NET 11)
 
 These ship with the runtime, so what you can use depends on the target framework, not the C# version.
 
@@ -2374,14 +2676,9 @@ var uniquePeople = people.Distinct(byName);
 
 **Additional resources:**
 
-- [Collections overview (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/collections/)
-- [Collection expressions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
-- [Indices and ranges (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators#indices-and-ranges)
 - [LINQ (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/)
 - [System.Linq.Enumerable API, including LeftJoin, FullJoin, Shuffle, CountBy (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable)
 - [IEnumerable and IQueryable](https://dotnettutorials.net/lesson/differences-between-ienumerable-and-iqueryable/)
-- [Choosing a collection type (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/collections/selecting-a-collection-class)
-- [System.Collections.Generic Namespace (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic)
 
 <div id="pattern-matching"></div>
 

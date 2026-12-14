@@ -4,6 +4,10 @@
 
 Strings in C# are immutable sequences of Unicode characters represented by the `string` type (an alias for `System.String`). C# offers a rich set of string manipulation features, from basic concatenation to advanced interpolation and raw string literals. The language has evolved significantly to make string handling more intuitive and efficient.
 
+## String interpolation
+
+An interpolated string starts with `$` and puts values inside `{ }` holes. A format string after a colon in the hole controls how the value looks.
+
 ```csharp
 // Basic string creation
 string greeting = "Hello";
@@ -12,7 +16,14 @@ string message = greeting + " " + name; // "Hello World"
 
 // String interpolation (C# 6.0+)
 string interpolated = $"{greeting} {name}!"; // "Hello World!"
+string padded = $"Order {7:D3}";              // "Order 007"
+```
 
+## Verbatim and raw string literals
+
+A verbatim string (`@"..."`) ignores escape sequences, so it suits file paths. A raw string literal (`"""..."""`, C# 11+) keeps quotes and line breaks as they are, so it suits JSON and other text with many quotes.
+
+```csharp
 // Verbatim strings (preserves formatting and ignores escape sequences except "")
 string path = @"C:\Users\UserName\Documents";
 string multiline = @"This is a
@@ -42,14 +53,25 @@ string rawInterpolated = $$"""
     "created": "{{DateTime.Now}}"
 }
 """;
+```
 
+## UTF-8 literals and escape sequences
+
+The `u8` suffix turns a string into its UTF-8 bytes at compile time. The `\e` escape sequence is the ESC character that terminals use for colors.
+
+```csharp
 // UTF-8 string literals (C# 11+) - ReadOnlySpan<byte>, no runtime encoding cost
 ReadOnlySpan<byte> utf8 = "Hello"u8;
 
 // Escape sequence for the ESC character (C# 13+), handy for terminal colors
 string red = "\e[31mError\e[0m";
+```
 
-// Common string methods
+## Common string methods
+
+A string never changes after you create it. Methods such as `Replace` and `Trim` return a new string and leave the original as it was.
+
+```csharp
 string text = "Hello, World!";
 bool contains = text.Contains("World"); // true
 string upper = text.ToUpper(); // "HELLO, WORLD!"
@@ -58,11 +80,18 @@ string replaced = text.Replace("Hello", "Hi"); // "Hi, World!"
 string trimmed = "  text  ".Trim(); // "text"
 string[] split = text.Split(','); // ["Hello", " World!"]
 int length = text.Length; // 13
+```
 
-// String comparison
+## String comparison
+
+Pass a `StringComparison` value when you compare strings, so the rule is clear to the reader. `Ordinal` compares the characters as they are, and `OrdinalIgnoreCase` ignores upper and lower case.
+
+```csharp
 bool equals = string.Equals("abc", "ABC", StringComparison.OrdinalIgnoreCase); // true
 int comparison = string.Compare("abc", "ABC", StringComparison.Ordinal); // not equal
 ```
+
+## StringBuilder
 
 For better performance with repeated string concatenation (strings are immutable), use `StringBuilder`:
 

@@ -43,6 +43,11 @@ export const seo = {
     description:
       "C# built-in types and literals: int, long, double, decimal, bool, char, DateTime, nullable types, default values, const vs readonly, init and required.",
   },
+  operators: {
+    title: "C# Operators Cheat Sheet: ?., ??, ??=, =>, ^ and ..",
+    description:
+      "C# operators with examples: null-conditional ?., null-coalescing ?? and ??=, null-forgiving !, lambda =>, index ^ and range .., is, as, with, checked and >>>.",
+  },
   statements: {
     title: "C# Statements Cheat Sheet: if, switch, Loops, using, yield",
     description:
@@ -74,9 +79,14 @@ export const seo = {
       "C# classes and inheritance: constructors, primary constructors (C# 12), abstract and sealed classes, virtual and override, polymorphism, operator overloading.",
   },
   collections: {
-    title: "C# Collections and LINQ Cheat Sheet: List, Dictionary",
+    title: "C# Collections Cheat Sheet: List, Dictionary, HashSet",
     description:
-      "C# collections and LINQ: collection expressions, arrays, spans, ranges, List, Dictionary, HashSet, Queue, Stack and LINQ, with new operators up to .NET 11.",
+      "C# collections at a glance: collection expressions (C# 12), arrays, spans, indices and ranges, List, Dictionary, HashSet, Queue and Stack, with short examples.",
+  },
+  linq: {
+    title: "C# LINQ Cheat Sheet: Where, Select, GroupBy, Join",
+    description:
+      "C# LINQ examples: Where, Select, OrderBy, GroupBy, Join and aggregation, plus the newer operators from .NET 6 to .NET 11 such as CountBy, LeftJoin and Shuffle.",
   },
   "pattern-matching": {
     title: "C# Pattern Matching Cheat Sheet: switch, List Patterns",
@@ -145,6 +155,7 @@ export const typescriptPairs = {
   "pattern-matching": "typescript/unions-and-narrowing",
   "asynchronous-programming": "typescript/async-and-await",
   collections: "typescript/arrays-and-linq",
+  linq: "typescript/arrays-and-linq",
   "data-types": "typescript/types-and-variables",
   "basic-types-and-literals": "typescript/types-and-variables",
   "code-organization": "typescript/modules-and-packages",

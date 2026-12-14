@@ -165,4 +165,4 @@ if (age.HasValue)
 int years = age ?? 0;
 ```
 
-See [Nullable types](../07-data-types.md#nullable-types) in the main cheat sheet.
+See [Nullable types](../08-data-types.md#nullable-types) in the main cheat sheet.

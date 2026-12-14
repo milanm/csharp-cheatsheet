@@ -21,7 +21,8 @@ public static partial class __Stubs
 }
 
 public class Person { public int Id { get; set; } public string Name { get; set; } = ""; public int Age { get; set; } public string City { get; set; } = ""; }
-public class Customer { public int Id { get; set; } public string Name { get; set; } = ""; }
+public class Customer { public int Id { get; set; } public string Name { get; set; } = ""; public Address? Address { get; set; } public List<Order>? Orders { get; set; } public int Points { get; set; } }
+public class Address { public string City { get; set; } = ""; }
 public class Order { public int Id { get; set; } public int CustomerId { get; set; } public Customer? Customer { get; set; } public decimal Total { get; set; } public DateTime Date { get; set; } }
 public record User(string Id, string Name, bool Active = true, string Country = "");
 public record Page(List<string> Items);

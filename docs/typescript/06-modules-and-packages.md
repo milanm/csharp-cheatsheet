@@ -114,4 +114,4 @@ AnsiConsole.MarkupLine("[green]Hello[/]");
 
 </div>
 
-Since .NET 10, `dotnet run` runs a single `.cs` file with no project file. The `#:package` line adds the NuGet package, the job `npm install` does in TypeScript. The `using` line only lets you write shorter type names. See [File-based apps](../14-code-organization.md#file-based-apps-net-10).
+Since .NET 10, `dotnet run` runs a single `.cs` file with no project file. The `#:package` line adds the NuGet package, the job `npm install` does in TypeScript. The `using` line only lets you write shorter type names. See [File-based apps](../16-code-organization.md#file-based-apps-net-10).

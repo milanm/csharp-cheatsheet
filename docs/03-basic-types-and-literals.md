@@ -6,12 +6,11 @@ C# is a strongly-typed language with a comprehensive type system that forms the 
 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
-```csharp
-// Alias any type, including tuples and nullable types (C# 12+, at file top)
-using intptr = nint;               // Native-sized integer
-using uintptr = nuint;             // Unsigned native-sized integer
-using Point = (int X, int Y);      // Tuple alias
+## Numeric types
 
+Use `int` for whole numbers, `double` for measurements and `decimal` for money, where small rounding errors are not acceptable. A suffix on the literal sets its type: `L` for `long`, `f` for `float` and `m` for `decimal`.
+
+```csharp
 // Integer types
 byte byteValue = 255;                // 8-bit unsigned integer (0 to 255)
 sbyte sbyteValue = -128;             // 8-bit signed integer (-128 to 127)
@@ -32,7 +31,13 @@ int withSeparator = 1_000_000;       // Digit separator for readability
 float floatValue = 3.14f;            // 32-bit floating-point (7 significant digits precision)
 double doubleValue = 3.14159265359;  // 64-bit floating-point (15-16 significant digits precision)
 decimal decimalValue = 3.14159265359m; // 128-bit high-precision decimal (28-29 significant digits)
+```
 
+## Booleans, characters, dates and times
+
+`DateTime` holds a date and a time. Since .NET 6, `DateOnly` and `TimeOnly` hold just one of the two, and `TimeSpan` is a length of time.
+
+```csharp
 // Boolean type
 bool trueValue = true;
 bool falseValue = false;
@@ -50,7 +55,13 @@ TimeOnly noon = new TimeOnly(12, 0, 0);                 // Time without date (.N
 DateTime specific = new DateTime(2023, 1, 1);
 TimeSpan oneHour = TimeSpan.FromHours(1);
 TimeSpan duration = TimeSpan.FromMinutes(90);
+```
 
+## Nullable types and default values
+
+A `?` after a value type lets it hold `null`. The `default` keyword gives the default value of a type, which is 0, `false` or `null`.
+
+```csharp
 // Nullable types (can be null)
 int? nullableInt = null;
 bool? nullableBool = null;
@@ -60,13 +71,26 @@ int defaultInt = default;            // 0
 bool defaultBool = default;          // false
 string defaultString = default;      // null
 DateTime defaultDateTime = default;  // 0001-01-01 00:00:00
+```
+
+## Type aliases and nameof
+
+A `using` alias gives a short name to any type, including tuples. It goes at the top of the file, with the other `using` directives.
+
+```csharp
+// Alias any type, including tuples and nullable types (C# 12+, at file top)
+using intptr = nint;               // Native-sized integer
+using uintptr = nuint;             // Unsigned native-sized integer
+using Point = (int X, int Y);      // Tuple alias
 
 // nameof with unbound generic types (C# 14+)
 string listName = nameof(List<>);            // "List"
 string dictName = nameof(Dictionary<,>);     // "Dictionary"
 ```
 
-Type inference with `var` (compile-time determined):
+## Type inference with var
+
+With `var`, the compiler works out the type from the value on the right. The type is still fixed at compile time.
 
 ```csharp
 var inferredInt = 42;                // Compiler infers int
@@ -74,7 +98,9 @@ var inferredString = "Hello";        // Compiler infers string
 var inferredList = new List<int>();  // Compiler infers List<int>
 ```
 
-Constants and readonly:
+## Constants, readonly, init and required
+
+A `const` value is fixed at compile time. A `readonly` field gets its value once, at run time, in its declaration or in a constructor.
 
 ```csharp
 // Compile-time constants (must be primitive types or string)
