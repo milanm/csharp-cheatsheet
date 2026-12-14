@@ -1,6 +1,6 @@
 # Async and await
 
-C# had `async` and `await` first, and the model is the same: an `async` function returns something you can `await`. A `Promise<T>` becomes a `Task<T>`. The big difference is threads. JavaScript runs your code on one thread, while .NET can continue after an `await` on any thread from the thread pool.
+C# had `async` and `await` first, and the model is the same. An `async` function returns something you can `await`. A `Promise<T>` becomes a `Task<T>`. The big difference is threads. JavaScript runs your code on one thread, while .NET can continue after an `await` on any thread from the thread pool.
 
 ## Async functions
 
@@ -140,4 +140,4 @@ In the browser or Node.js, CPU-heavy code blocks everything until it finishes. I
 var report = await Task.Run(() => BuildReport(data));
 ```
 
-Because code after an `await` may run on another thread, two tasks can change the same object at the same time. Use `lock`, `System.Threading.Lock` (.NET 9+), or the types in `System.Collections.Concurrent` for shared state. See [Asynchronous programming](../13-asynchronous-programming.md).
+Because code after an `await` can run on another thread, two tasks can change the same object at the same time. Use `lock`, `System.Threading.Lock` (.NET 9+), or the types in `System.Collections.Concurrent` for shared state. See [Asynchronous programming](../13-asynchronous-programming.md).

@@ -304,7 +304,7 @@ chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
 dotnet project convert app.cs
 ```
 
-**.NET 11 additions:** `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
+In .NET 11, `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
 
 ```csharp
 #:include helpers.cs                      // Another source file (.NET 11)

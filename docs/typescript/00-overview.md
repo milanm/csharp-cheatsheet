@@ -1,13 +1,13 @@
 # C# for TypeScript developers
 
-If you write TypeScript, you can already read most C#. Anders Hejlsberg designed both languages, and they share classes, interfaces, generics, arrow functions, and `async`/`await`. Since C# 15, C# also has union types.
+If you write TypeScript, you can already read most C#. Anders Hejlsberg designed both languages. They share classes, interfaces, generics, arrow functions, and `async`/`await`. Since C# 15, C# also has union types.
 
 These pages put the same code in both languages, side by side. Each page covers one topic and links to the full C# section when you want more detail.
 
 ## The main differences
 
 - **Types exist at run time.** TypeScript removes types when it compiles to JavaScript. In C#, `obj.GetType()`, `is` checks, and generics all work with real types while the program runs.
-- **Types are nominal, not structural.** In TypeScript, any object with the right shape fits an interface. In C#, a class must declare the interface it implements, and two records with the same properties are still different types.
+- **Types match by name.** In TypeScript, any object with the right shape fits an interface. In C#, a class must name the interface it implements, and two records with the same properties are still different types.
 - **There are many number types.** TypeScript has `number` and `bigint`. C# has `int`, `long`, `double`, `decimal`, and more, and `7 / 2` is `3` when both sides are integers.
 - **There is one null.** C# has `null` but no `undefined`. Fields and variables start at a default value: `0`, `false`, or `null`.
 - **The code runs on many threads.** JavaScript runs your code on one thread. .NET runs `async` continuations on a thread pool, so shared state needs care.

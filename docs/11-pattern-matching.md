@@ -173,7 +173,7 @@ string name = pet switch
 
 Closedness is not transitive. A non-closed descendant of a closed class can still be subclassed elsewhere, so mark intermediate classes `closed` too if you want exhaustiveness all the way down.
 
-A few more union rules:
+A union has a few more rules:
 
 ```csharp
 // Case types can be any type: classes, structs, records, interfaces, primitives

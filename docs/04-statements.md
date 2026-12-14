@@ -380,7 +380,7 @@ unsafe
 }
 ```
 
-**C# 15 (preview):** memory safety is the one part of C# 15 that ships as a preview in .NET 11. It starts moving the `unsafe` requirement from *having* a pointer to *dereferencing* it. With `<LangVersion>preview</LangVersion>`, declaring a pointer, taking an address with `&`, `fixed`, converting `stackalloc` to a pointer, and `sizeof` on any unmanaged type no longer need an `unsafe` block. Reading or writing through the pointer still does. A new `unsafe(expression)` form gives a single expression an unsafe context where a block can't appear, such as a field initializer. It also needs the `AllowUnsafeBlocks` option.
+Memory safety is the one part of C# 15 that ships as a preview in .NET 11. It starts moving the `unsafe` requirement from *having* a pointer to *dereferencing* it. With `<LangVersion>preview</LangVersion>`, declaring a pointer, taking an address with `&`, `fixed`, converting `stackalloc` to a pointer, and `sizeof` on any unmanaged type no longer need an `unsafe` block. Reading or writing through the pointer still does. A new `unsafe(expression)` form gives a single expression an unsafe context where a block can't appear, such as a field initializer. It also needs the `AllowUnsafeBlocks` option.
 
 ## Yield statement
 

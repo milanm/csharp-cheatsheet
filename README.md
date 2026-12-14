@@ -38,7 +38,7 @@ This guide covers the language **through C# 15 (shipped with .NET 11 in November
 | C# 14 | .NET 10 (Nov 2025) | LTS, until Nov 2028 | Extension members, `field` keyword, null-conditional assignment, `nameof(List<>)`, first-class spans, lambda parameter modifiers, partial constructors and events, user-defined compound assignment |
 | C# 15 | .NET 11 (Nov 2026) | STS, until Nov 2028 | Union types, `closed` hierarchies, extension indexers, labeled `break`/`continue`, collection expression arguments, memory-safety changes (preview) |
 
-The language version follows the target framework by default, so a project that targets `net11.0` uses C# 15. One part of C# 15 is still a preview: the memory-safety changes. To try them, set `<LangVersion>preview</LangVersion>` in your project file. Anything in this sheet marked *preview* can change in a later release.
+The language version follows the target framework by default, so a project that targets `net11.0` uses C# 15. The memory-safety changes are the one part of C# 15 that is still a preview. To try them, set `<LangVersion>preview</LangVersion>` in your project file. Anything in this sheet marked *preview* can change in a later release.
 
 🔖 Feel free to **bookmark this page** and refer to it whenever you need to refresh your knowledge of C# language features or modern development techniques.
 
@@ -760,7 +760,7 @@ unsafe
 }
 ```
 
-**C# 15 (preview):** memory safety is the one part of C# 15 that ships as a preview in .NET 11. It starts moving the `unsafe` requirement from *having* a pointer to *dereferencing* it. With `<LangVersion>preview</LangVersion>`, declaring a pointer, taking an address with `&`, `fixed`, converting `stackalloc` to a pointer, and `sizeof` on any unmanaged type no longer need an `unsafe` block. Reading or writing through the pointer still does. A new `unsafe(expression)` form gives a single expression an unsafe context where a block can't appear, such as a field initializer. It also needs the `AllowUnsafeBlocks` option.
+Memory safety is the one part of C# 15 that ships as a preview in .NET 11. It starts moving the `unsafe` requirement from *having* a pointer to *dereferencing* it. With `<LangVersion>preview</LangVersion>`, declaring a pointer, taking an address with `&`, `fixed`, converting `stackalloc` to a pointer, and `sizeof` on any unmanaged type no longer need an `unsafe` block. Reading or writing through the pointer still does. A new `unsafe(expression)` form gives a single expression an unsafe context where a block can't appear, such as a field initializer. It also needs the `AllowUnsafeBlocks` option.
 
 ## Yield statement
 
@@ -2513,7 +2513,7 @@ string name = pet switch
 
 Closedness is not transitive. A non-closed descendant of a closed class can still be subclassed elsewhere, so mark intermediate classes `closed` too if you want exhaustiveness all the way down.
 
-A few more union rules:
+A union has a few more rules:
 
 ```csharp
 // Case types can be any type: classes, structs, records, interfaces, primitives
@@ -3372,7 +3372,7 @@ chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
 dotnet project convert app.cs
 ```
 
-**.NET 11 additions:** `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
+In .NET 11, `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
 
 ```csharp
 #:include helpers.cs                      // Another source file (.NET 11)

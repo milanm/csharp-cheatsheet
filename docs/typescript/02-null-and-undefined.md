@@ -1,6 +1,6 @@
 # Null and undefined
 
-C# has one empty value, `null`, and no `undefined`. With nullable reference types turned on, the compiler tracks which values can be `null`, much like `strictNullChecks` in TypeScript. The operators you use every day are the same: `?.`, `??`, `??=`, and `!`.
+C# has one empty value, `null`, and no `undefined`. When you turn on nullable reference types, the compiler tracks which values can be `null`. This works like `strictNullChecks` in TypeScript. The operators you use every day are the same: `?.`, `??`, `??=`, and `!`.
 
 ## Nullable types
 
@@ -27,7 +27,7 @@ Console.WriteLine(user?.Name ?? "unknown");
 
 </div>
 
-`User?` means "a `User` or `null`". Without the `?`, the compiler warns when you might assign `null`. New .NET projects turn this on with `<Nullable>enable</Nullable>` in the project file. The checks are warnings, so add `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` if you want them to stop the build like `tsc` does.
+`User?` means "a `User` or `null`". Without the `?`, the compiler warns when a `null` can end up in the variable. New .NET projects turn this on with `<Nullable>enable</Nullable>` in the project file. The checks are warnings. To make them stop the build, as `tsc` does, add `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`.
 
 ## No truthiness
 

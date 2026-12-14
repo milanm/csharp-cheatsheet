@@ -159,7 +159,7 @@ using Point3D = (double X, double Y, double Z);
 
 </div>
 
-Both aliases are only other names: a `UserId` is still a `string`. To make the compiler reject a plain string where a user ID is expected, wrap it in its own type: `readonly record struct UserId(string Value);`.
+Both aliases are only other names, so a `UserId` is still a `string`. To make the compiler reject a plain string where a user ID is expected, wrap it in its own type, such as `readonly record struct UserId(string Value);`.
 
 ## any and unknown
 
@@ -182,7 +182,7 @@ if (value is string text)
 
 </div>
 
-`object` is the closest match to `unknown`: you must check the type before you use it. C# also has `dynamic`, which turns off checks like `any`. Avoid it outside of interop code.
+`object` is the closest match to `unknown`, because you must check the type before you use it. C# also has `dynamic`, which turns off checks like `any`. Avoid it outside of interop code.
 
 ## Enums
 

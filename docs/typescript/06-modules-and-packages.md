@@ -1,6 +1,6 @@
 # Modules and packages
 
-TypeScript files import from each other. C# files don't: every `.cs` file in a project compiles together, and namespaces group the names. npm becomes NuGet, `package.json` becomes the project file, and `tsconfig.json` settings move into that same file.
+TypeScript files import from each other. C# files don't. Every `.cs` file in a project compiles together, and namespaces group the names. npm becomes NuGet, `package.json` becomes the project file, and `tsconfig.json` settings move into that same file.
 
 ## Imports and namespaces
 
@@ -37,7 +37,7 @@ Console.WriteLine(MathHelpers.Add(1, 2));
 - C# has no free functions. A function lives in a class, often a `static` one.
 - `using static MyApp.Utils.MathHelpers;` lets you call `Add(1, 2)` directly, close to a named import.
 - `global using` in one file makes a namespace visible in every file of the project.
-- `internal` is the closest match to "not exported": the type is visible only inside its own project.
+- `internal` is the closest match to "not exported". An `internal` type is visible only inside its own project.
 
 ## Packages
 
@@ -84,7 +84,7 @@ Console.WriteLine(MathHelpers.Add(1, 2));
 
 </div>
 
-`TargetFramework` picks the .NET version, and with it the C# version: `net11.0` means C# 15. `ImplicitUsings` adds the common `using` lines, such as `System` and `System.Linq`, to every file.
+`TargetFramework` picks the .NET version, and with it the C# version, so `net11.0` means C# 15. `ImplicitUsings` adds the common `using` lines, such as `System` and `System.Linq`, to every file.
 
 ## One-file scripts
 

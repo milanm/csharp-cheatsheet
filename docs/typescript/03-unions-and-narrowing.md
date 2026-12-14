@@ -136,7 +136,7 @@ double Area(Shape shape) => shape switch
 
 </div>
 
-You don't need the `never` trick in C#. The compiler checks every `switch` expression and warns when a case is missing. Turn on `<TreatWarningsAsErrors>` to make that a build error. Don't add a `_ =>` catch-all arm: it hides the warning you want when someone adds a new case.
+You don't need the `never` trick in C#. The compiler checks every `switch` expression and warns when a case is missing. Turn on `<TreatWarningsAsErrors>` to make that a build error. Don't add a `_ =>` catch-all arm, because it hides the warning you want when someone adds a new case.
 
 ## Narrowing with patterns
 

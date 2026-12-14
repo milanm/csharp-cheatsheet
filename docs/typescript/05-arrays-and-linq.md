@@ -23,7 +23,7 @@ var names = users
 
 </div>
 
-Without `ToList()` or `ToArray()`, `names` would hold the query, not the results. Each `foreach` over it would run the whole chain again. `OrderBy` returns a new sequence, while JavaScript's `sort` changes the array in place.
+Without `ToList()` or `ToArray()`, `names` holds only the query. Each `foreach` over it runs the whole chain again. `OrderBy` gives you a new sequence. JavaScript's `sort` changes the array itself.
 
 ## Method names
 
@@ -100,7 +100,7 @@ tags.Add("rust");
 
 </div>
 
-Reading a missing key with `ages["Bob"]` throws a `KeyNotFoundException` in C#. Use `TryGetValue` or `GetValueOrDefault` when the key may be missing:
+In C#, `ages["Bob"]` throws an exception when the key is missing. Use `TryGetValue` or `GetValueOrDefault` when a key can be missing:
 
 ```csharp
 if (ages.TryGetValue("Bob", out var bobAge))
@@ -134,11 +134,11 @@ var (x, y) = point;
 
 </div>
 
-Deconstruction works on tuples, positional records, and any type with a `Deconstruct` method. See [Collection expressions](../10-collections.md#collection-expressions-c-12) and [List patterns](../11-pattern-matching.md#list-patterns-c-110).
+This works on tuples, positional records, and any type with a `Deconstruct` method. See [Collection expressions](../10-collections.md#collection-expressions-c-12) and [List patterns](../11-pattern-matching.md#list-patterns-c-110).
 
 ## Arrays and lists
 
-A TypeScript array grows and shrinks. A C# array has a fixed length. Use `List<T>` when you need `push`, which is `Add` in C#, or `splice`, which is `Insert` and `RemoveAt`.
+A TypeScript array grows and shrinks. A C# array has a fixed length. Use `List<T>` when you need `push` or `splice`. In C#, these are `Add`, `Insert`, and `RemoveAt`.
 
 <div class="pair">
 
@@ -156,4 +156,4 @@ items.RemoveAt(0);
 
 </div>
 
-See [LINQ](../10-collections.md#linq-language-integrated-query) for more operators, including `LeftJoin` and `FullJoin`.
+The [LINQ](../10-collections.md#linq-language-integrated-query) section has more methods, such as `LeftJoin` and `FullJoin`.
