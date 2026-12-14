@@ -20,6 +20,13 @@ jobs:
       - name: README matches docs/
         run: node scripts/gen-readme.mjs --check
 
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: C# examples compile
+        run: dotnet run scripts/check-examples.cs
+
       - name: Build the website
         working-directory: website
         run: |

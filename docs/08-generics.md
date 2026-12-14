@@ -35,28 +35,32 @@ int number = Echo(123);
 
 Constraints limit which types can be used as type arguments, and in return let you call members of the constraint inside the generic code.
 
+| Constraint | Meaning |
+|---|---|
+| `where T : struct` | Non-nullable value type |
+| `where T : class` | Reference type (`class?` allows nullable) |
+| `where T : notnull` | Non-nullable type, value or reference (C# 8+) |
+| `where T : unmanaged` | Unmanaged value type, usable with pointers (C# 7.3+) |
+| `where T : new()` | Has a public parameterless constructor (must be last) |
+| `where T : BaseClass` | Derives from `BaseClass` |
+| `where T : IInterface` | Implements `IInterface` |
+| `where T : U` | `T` derives from another type parameter `U` |
+| `where T : allows ref struct` | `T` may be a ref struct such as `Span<T>` (C# 13+) |
+
 ```csharp
 public class EmployeeRepository<T> where T : Employee, new()
 {
     public T Create() => new T();
 }
 
-// Available constraints
-where T : struct            // Non-nullable value type
-where T : class             // Reference type (class? allows nullable)
-where T : notnull           // Non-nullable type, value or reference (C# 8+)
-where T : unmanaged         // Unmanaged value type, usable with pointers (C# 7.3+)
-where T : new()             // Has a public parameterless constructor (must be last)
-where T : BaseClass         // Derives from BaseClass
-where T : IInterface        // Implements IInterface
-where T : U                 // T derives from another type parameter U
-where T : allows ref struct // T may be a ref struct such as Span<T> (C# 13+)
-
 // Multiple constraints on multiple type parameters
 public TResult Convert<TSource, TResult>(TSource value)
     where TSource : notnull
     where TResult : class, new()
-{ /* ... */ }
+{
+    var result = new TResult();   // new() lets you create a TResult
+    return result;
+}
 ```
 
 ## Static abstract members and generic math (C# 11+)

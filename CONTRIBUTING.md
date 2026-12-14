@@ -11,6 +11,7 @@ The text is in `docs/`, one file per section. The same files build the README an
 | `docs/` | The cheat sheet sections, in order (`01-comments.md`, `02-strings.md`, ...) |
 | `readme/` | Parts that appear only on GitHub: header, one-page sheet, table of contents, footer |
 | `scripts/gen-readme.mjs` | Joins `docs/` and `readme/` into `README.md` |
+| `scripts/check-examples.cs` | Compiles every C# example in `docs/` |
 | `website/` | The website (Astro Starlight), built from `docs/` |
 
 ## Making a change
@@ -25,6 +26,22 @@ The text is in `docs/`, one file per section. The same files build the README an
 - Label anything that needs a specific version, for example `// C# 15` or `// .NET 11`.
 - Mark preview features as *preview*.
 - Keep examples short and runnable on the latest .NET release.
+
+## Checking the examples
+
+CI compiles every ```` ```csharp ```` block in `docs/` with the latest C# compiler. Run the same check before you push (it needs the .NET 11 SDK):
+
+```bash
+dotnet run scripts/check-examples.cs
+```
+
+Errors point to the Markdown file and line. Most examples are fragments, so the check adds what a fragment leaves out:
+
+- Types declared in an earlier block on the same page are available in later blocks.
+- Common names such as `Person`, `Order` or `names` come from `scripts/examples/Prelude.cs`. Add a name there when several examples use it.
+- Any other unknown name is treated as a variable of type `dynamic`, so a misspelled name is not caught.
+- To show code that does not compile on purpose, put `Error:` in a comment on that line.
+- To skip a whole block, write ```` ```csharp nocheck ````.
 
 ## Running the website locally
 

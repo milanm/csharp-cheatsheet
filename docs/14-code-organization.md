@@ -42,10 +42,16 @@ public class Customer
 Using directives specify which namespaces are referenced in your code, allowing you to use types from those namespaces without fully qualifying them. They improve code readability by reducing repetition.
 
 ```csharp
+// Global using (C# 10.0+), applies to every file in the project.
+// Many projects keep them together in one file, such as GlobalUsings.cs.
+// Global using directives come before all other using directives.
+global using System;
+global using System.Collections.Generic;
+global using System.Threading.Tasks;
+
 // Import namespace
-using System;
-using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 
 // Alias namespace
 using IO = System.IO;
@@ -54,20 +60,11 @@ using IO = System.IO;
 using static System.Math;
 using static System.Console;
 
-// Combined with global using (C# 10.0+)
-global using System;
-global using System.Collections.Generic;
-
 // Using aliases for types (C# 12+)
 using Point = (int X, int Y);
 using CustomerName = string;
 using RGB = (byte Red, byte Green, byte Blue);
 
-// Multiple global using directives in a single file (GlobalUsings.cs)
-global using System.Collections.Generic;
-global using System.Linq;
-global using System.Threading;
-global using System.Threading.Tasks;
 ```
 
 ### Using directives best practices:
@@ -92,14 +89,14 @@ file class UserValidator
     public bool Validate(User user) => !string.IsNullOrEmpty(user.Name);
 }
 
-// Public class that can use the file-scoped type
+// A public class can use the file-scoped type inside its method bodies.
+// It can't use it as the type of a field, property, parameter or return value.
 public class UserService
 {
-    private readonly UserValidator _validator = new();
-    
     public bool RegisterUser(User user)
     {
-        if (!_validator.Validate(user))
+        var validator = new UserValidator();
+        if (!validator.Validate(user))
             return false;
             
         // Register user logic

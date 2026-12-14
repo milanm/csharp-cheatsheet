@@ -1561,28 +1561,32 @@ int number = Echo(123);
 
 Constraints limit which types can be used as type arguments, and in return let you call members of the constraint inside the generic code.
 
+| Constraint | Meaning |
+|---|---|
+| `where T : struct` | Non-nullable value type |
+| `where T : class` | Reference type (`class?` allows nullable) |
+| `where T : notnull` | Non-nullable type, value or reference (C# 8+) |
+| `where T : unmanaged` | Unmanaged value type, usable with pointers (C# 7.3+) |
+| `where T : new()` | Has a public parameterless constructor (must be last) |
+| `where T : BaseClass` | Derives from `BaseClass` |
+| `where T : IInterface` | Implements `IInterface` |
+| `where T : U` | `T` derives from another type parameter `U` |
+| `where T : allows ref struct` | `T` may be a ref struct such as `Span<T>` (C# 13+) |
+
 ```csharp
 public class EmployeeRepository<T> where T : Employee, new()
 {
     public T Create() => new T();
 }
 
-// Available constraints
-where T : struct            // Non-nullable value type
-where T : class             // Reference type (class? allows nullable)
-where T : notnull           // Non-nullable type, value or reference (C# 8+)
-where T : unmanaged         // Unmanaged value type, usable with pointers (C# 7.3+)
-where T : new()             // Has a public parameterless constructor (must be last)
-where T : BaseClass         // Derives from BaseClass
-where T : IInterface        // Implements IInterface
-where T : U                 // T derives from another type parameter U
-where T : allows ref struct // T may be a ref struct such as Span<T> (C# 13+)
-
 // Multiple constraints on multiple type parameters
 public TResult Convert<TSource, TResult>(TSource value)
     where TSource : notnull
     where TResult : class, new()
-{ /* ... */ }
+{
+    var result = new TResult();   // new() lets you create a TResult
+    return result;
+}
 ```
 
 ## Static abstract members and generic math (C# 11+)
@@ -2581,7 +2585,8 @@ The try-catch-finally pattern forms the backbone of exception handling in C#. Co
 try
 {
     // Code that might throw an exception
-    int result = 10 / 0; // Will throw DivideByZeroException
+    int divisor = 0;
+    int result = 10 / divisor; // Will throw DivideByZeroException
     File.ReadAllText("nonexistent.txt"); // Will throw FileNotFoundException
 }
 catch (DivideByZeroException ex)
@@ -3128,10 +3133,16 @@ public class Customer
 Using directives specify which namespaces are referenced in your code, allowing you to use types from those namespaces without fully qualifying them. They improve code readability by reducing repetition.
 
 ```csharp
+// Global using (C# 10.0+), applies to every file in the project.
+// Many projects keep them together in one file, such as GlobalUsings.cs.
+// Global using directives come before all other using directives.
+global using System;
+global using System.Collections.Generic;
+global using System.Threading.Tasks;
+
 // Import namespace
-using System;
-using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 
 // Alias namespace
 using IO = System.IO;
@@ -3140,20 +3151,11 @@ using IO = System.IO;
 using static System.Math;
 using static System.Console;
 
-// Combined with global using (C# 10.0+)
-global using System;
-global using System.Collections.Generic;
-
 // Using aliases for types (C# 12+)
 using Point = (int X, int Y);
 using CustomerName = string;
 using RGB = (byte Red, byte Green, byte Blue);
 
-// Multiple global using directives in a single file (GlobalUsings.cs)
-global using System.Collections.Generic;
-global using System.Linq;
-global using System.Threading;
-global using System.Threading.Tasks;
 ```
 
 ### Using directives best practices:
@@ -3178,14 +3180,14 @@ file class UserValidator
     public bool Validate(User user) => !string.IsNullOrEmpty(user.Name);
 }
 
-// Public class that can use the file-scoped type
+// A public class can use the file-scoped type inside its method bodies.
+// It can't use it as the type of a field, property, parameter or return value.
 public class UserService
 {
-    private readonly UserValidator _validator = new();
-    
     public bool RegisterUser(User user)
     {
-        if (!_validator.Validate(user))
+        var validator = new UserValidator();
+        if (!validator.Validate(user))
             return false;
             
         // Register user logic

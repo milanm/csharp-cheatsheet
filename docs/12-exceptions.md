@@ -12,7 +12,8 @@ The try-catch-finally pattern forms the backbone of exception handling in C#. Co
 try
 {
     // Code that might throw an exception
-    int result = 10 / 0; // Will throw DivideByZeroException
+    int divisor = 0;
+    int result = 10 / divisor; // Will throw DivideByZeroException
     File.ReadAllText("nonexistent.txt"); // Will throw FileNotFoundException
 }
 catch (DivideByZeroException ex)
