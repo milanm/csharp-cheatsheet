@@ -24,18 +24,18 @@ The cheat sheet organizes **fundamental concepts into more advanced topics**, ma
 
 C# has evolved significantly since its inception, with regular updates introducing powerful new features while maintaining backward compatibility.
 
-This guide covers the language **through C# 14 (shipped with .NET 10 in November 2025)** and previews what **C# 15** brings with .NET 11. Every example that depends on a specific language or runtime version is labeled, so you can tell what works on the version you target.
+This guide covers the language **through C# 15 (shipped with .NET 11 in November 2026)**. Every example that depends on a specific language or runtime version is labeled, so you can tell what works on the version you target.
 
 ### C# and .NET version map
 
 | C# version | Ships with | Support | Headline features |
 |---|---|---|---|
-| C# 12 | .NET 8 (Nov 2023) | LTS, ends Nov 2026 | Primary constructors, collection expressions, alias any type, default lambda parameters |
-| C# 13 | .NET 9 (Nov 2024) | STS, ended May 2026 | `params` collections, `System.Threading.Lock`, partial properties, `allows ref struct`, `\e` escape |
+| C# 12 | .NET 8 (Nov 2023) | LTS, ended Nov 2026 | Primary constructors, collection expressions, alias any type, default lambda parameters |
+| C# 13 | .NET 9 (Nov 2024) | STS, ended Nov 2026 | `params` collections, `System.Threading.Lock`, partial properties, `allows ref struct`, `\e` escape |
 | C# 14 | .NET 10 (Nov 2025) | LTS, until Nov 2028 | Extension members, `field` keyword, null-conditional assignment, `nameof(List<>)`, first-class spans, lambda parameter modifiers, partial constructors and events, user-defined compound assignment |
-| C# 15 (preview) | .NET 11 (Nov 2026) | STS | Union types, `closed` hierarchies, extension indexers, labeled `break`/`continue`, collection expression arguments, memory-safety changes |
+| C# 15 | .NET 11 (Nov 2026) | STS, until Nov 2028 | Union types, `closed` hierarchies, extension indexers, labeled `break`/`continue`, collection expression arguments, memory-safety changes (preview) |
 
-The language version follows the target framework by default. To try preview features on .NET 11 previews, set `<LangVersion>preview</LangVersion>` in your project file. Everything in this sheet marked *C# 15 (preview)* can change before release.
+The language version follows the target framework by default, so a project that targets `net11.0` uses C# 15. One part of C# 15 is still a preview: the memory-safety changes. To try them, set `<LangVersion>preview</LangVersion>` in your project file. Anything in this sheet marked *preview* can change in a later release.
 
 🔖 Feel free to **bookmark this page** and refer to it whenever you need to refresh your knowledge of C# language features or modern development techniques.
 
@@ -45,7 +45,7 @@ The whole language on a single page, for printing or keeping open on a second sc
 
 [![C# one-page cheat sheet](one-page/csharp-cheatsheet.png)](one-page/csharp-cheatsheet.png)
 
-The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-cheatsheet.html) with [one-page/render.py](one-page/render.py). It covers what fits on one page; the sections below cover everything, including C# 15 preview features.
+The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-cheatsheet.html) with [one-page/render.py](one-page/render.py). It covers C# 14 and .NET 10, the current LTS release. The sections below cover everything, including C# 15.
 
 The image below show an **overview of the C# language features and concepts** covered in this cheat sheet:
 
@@ -121,7 +121,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Logical patterns](#logical-patterns)
   - [List patterns](#list-patterns-c-110)
   - [Discard patterns](#discard-pattern)
-  - [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15-preview)
+  - [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15)
 - [Exceptions](#exceptions)
   - [Try-Catch-Finally](#try-catch-finally)
   - [Throwing exceptions](#throwing-exceptions)
@@ -530,7 +530,7 @@ for (int i = 0; i < 10; i++)
     Console.WriteLine($"Odd number: {i}");
 }
 
-// Labeled break and continue (C# 15 preview)
+// Labeled break and continue (C# 15)
 // Jump out of, or to the next iteration of, an outer loop without a flag or goto
 outer: for (int row = 0; row < grid.Height; row++)
 {
@@ -750,7 +750,7 @@ unsafe
 }
 ```
 
-**C# 15 preview:** the memory-safety work starts moving the `unsafe` requirement from *having* a pointer to *dereferencing* it. With `<LangVersion>preview</LangVersion>`, declaring a pointer, taking an address with `&`, `fixed`, and `sizeof` on any unmanaged type no longer need an `unsafe` block. Reading or writing through the pointer still does. A new `unsafe(expression)` form gives a single expression an unsafe context where a block can't appear, such as a field initializer.
+**C# 15 (preview):** memory safety is the one part of C# 15 that ships as a preview in .NET 11. It starts moving the `unsafe` requirement from *having* a pointer to *dereferencing* it. With `<LangVersion>preview</LangVersion>`, declaring a pointer, taking an address with `&`, `fixed`, converting `stackalloc` to a pointer, and `sizeof` on any unmanaged type no longer need an `unsafe` block. Reading or writing through the pointer still does. A new `unsafe(expression)` form gives a single expression an unsafe context where a block can't appear, such as a field initializer. It also needs the `AllowUnsafeBlocks` option.
 
 ## Yield statement
 
@@ -1020,7 +1020,7 @@ var none = IEnumerable<int>.Identity;              // Static extension property
 IEnumerable<int> more = [4, 5];
 var both = numbers + more;                         // Extension operator
 
-// Extension indexers (C# 15 preview) - the block must name the receiver
+// Extension indexers (C# 15) - the block must name the receiver
 public static class SequenceIndexer
 {
     extension(IEnumerable<int> sequence)
@@ -1374,7 +1374,8 @@ public interface ILogger
     void LogError(string message) => Log($"ERROR: {message}");
     void LogWarning(string message) => Log($"WARNING: {message}");
     
-    // Static method in interface
+    // Static method in interface (C# 8+). From C# 15, non-virtual static members also
+    // compile for runtimes without default interface methods, such as .NET Framework
     static string FormatMessage(string level, string message) => $"[{level}] {message}";
 }
 
@@ -1958,7 +1959,7 @@ int[] moreNumbers = [0, .. numbers, 6];     // [0, 1, 2, 3, 4, 5, 6]
 string[] firstTwo = [.. names.Take(2)];     // ["Alice", "Bob"]
 int[] copy = [.. numbers];                  // Shallow copy
 
-// Collection expression arguments (C# 15 preview)
+// Collection expression arguments (C# 15)
 // 'with(...)' must be the first element and passes constructor arguments.
 // Not available for arrays or spans.
 List<string> sized = [with(capacity: 100), .. names];
@@ -2271,7 +2272,7 @@ var queryResult = from n in numbers
                   select n * 2;
 ```
 
-### Newer LINQ operators (.NET 6 to .NET 10)
+### Newer LINQ operators (.NET 6 to .NET 11)
 
 These ship with the runtime, so what you can use depends on the target framework, not the C# version.
 
@@ -2304,6 +2305,16 @@ var withOrders = people.LeftJoin(orders,                       // Every person, 
 var randomOrder = numbers.Shuffle();                           // Uniformly shuffled sequence
 var evens = Enumerable.Sequence(0, 100, step: 2);              // 0, 2, 4, ... 100 (inclusive)
 var ids = Enumerable.InfiniteSequence(1, 1).Take(5);           // 1, 2, 3, 4, 5 (start, step)
+
+// .NET 11: FullJoin, and Join / GroupJoin / FullJoin overloads without a result selector (they return tuples)
+foreach (var (person, order) in people.FullJoin(orders,       // Keeps unmatched rows from both sides
+    p => p.Id,
+    o => o.CustomerId))
+    Console.WriteLine($"{person?.Name ?? "(no customer)"}: {order?.Total ?? 0m}");
+
+// .NET 11: build an equality comparer from a key
+var byName = EqualityComparer<Person>.Create(p => p.Name);
+var uniquePeople = people.Distinct(byName);
 ```
 
 **Additional resources:**
@@ -2312,7 +2323,7 @@ var ids = Enumerable.InfiniteSequence(1, 1).Take(5);           // 1, 2, 3, 4, 5 
 - [Collection expressions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
 - [Indices and ranges (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators#indices-and-ranges)
 - [LINQ (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/)
-- [System.Linq.Enumerable API, including LeftJoin, Shuffle, CountBy (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable)
+- [System.Linq.Enumerable API, including LeftJoin, FullJoin, Shuffle, CountBy (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable)
 - [IEnumerable and IQueryable](https://dotnettutorials.net/lesson/differences-between-ienumerable-and-iqueryable/)
 - [Choosing a collection type (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/collections/selecting-a-collection-class)
 - [System.Collections.Generic Namespace (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic)
@@ -2456,7 +2467,7 @@ string GetSign(int number) => number switch
 var (name, _) = person; // Discard the age
 ```
 
-## Closed hierarchies and union types (C# 15 preview)
+## Closed hierarchies and union types (C# 15)
 
 Two C# 15 features make `switch` exhaustive without a `_` fallback arm. A **closed** class fixes the set of direct descendants at compile time (they must live in the same assembly), so the compiler knows when every case is covered. A **union** declares a type whose value is exactly one of several case types.
 
@@ -2490,7 +2501,43 @@ string name = pet switch
 };
 ```
 
-Closedness is not transitive. A non-closed descendant of a closed class can still be subclassed elsewhere, so mark intermediate classes `closed` too if you want exhaustiveness all the way down. The runtime support types for unions (`UnionAttribute`, `IUnion`) arrive with .NET 11, and parts of the union proposal are still being implemented.
+Closedness is not transitive. A non-closed descendant of a closed class can still be subclassed elsewhere, so mark intermediate classes `closed` too if you want exhaustiveness all the way down.
+
+A few more union rules:
+
+```csharp
+// Case types can be any type: classes, structs, records, interfaces, primitives
+public union IntOrString(int, string);         // Value-type cases are boxed
+
+// The compiler generates a struct with a Value property of type object?
+Pet nobody = default;                          // A default union holds null
+string label = nobody switch
+{
+    Dog d => d.Name,
+    Cat c => c.Name,
+    Bird b => b.Name,
+    null => "no pet",                          // Without this arm, null throws SwitchExpressionException
+};
+
+// Type patterns test the contents, not the union itself
+bool isRex = pet is Dog { Name: "Rex" };
+
+// A union can have a body, but no instance fields or auto-properties
+public record class Meters(double Value);
+public record class Feet(double Value);
+
+public union Length(Meters, Feet)
+{
+    public double TotalMeters => this switch
+    {
+        Meters m => m.Value,
+        Feet f => f.Value * 0.3048,
+        null => throw new InvalidOperationException("Length has no value"),
+    };
+}
+```
+
+Prefer a `null` arm over `_` or `var`. A catch-all arm hides the warning you want when someone adds a new case type. In .NET 11, `System.Text.Json` serializes a union as its active case, and `[JsonPolymorphic(InferClosedTypePolymorphism = true)]` finds the derived types of a closed class for you.
 
 <div id="exceptions"></div>
 
@@ -3315,6 +3362,14 @@ chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
 dotnet project convert app.cs
 ```
 
+**.NET 11 additions:** `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
+
+```csharp
+#:include helpers.cs                      // Another source file (.NET 11)
+#:include ./libs/MyLibrary.dll            // A .dll becomes an assembly reference
+#:property Company="Contoso Tools"        // Quoted value (.NET 11)
+```
+
 **Additional resources:**
 
 - [C# coding conventions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
@@ -3345,16 +3400,18 @@ A quick index of the newest language features, with links to where each one is c
 | User-defined compound assignment | Instance `operator +=` and `operator ++` that mutate in place | [Operator overloading](#operator-overloading) |
 | File-based app directives | `#:package`, `#:sdk`, `#:property`, `#:project` | [File-based apps](#file-based-apps-net-10) |
 
-**C# 15 (preview, .NET 11 due November 2026)**
+**C# 15 (.NET 11, released November 2026)**
 
 | Feature | One-liner | Covered in |
 |---|---|---|
-| Union types | `public union Pet(Cat, Dog, Bird);` with exhaustive `switch` | [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15-preview) |
-| Closed hierarchies | `closed` classes with a fixed set of subclasses per assembly | [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15-preview) |
+| Union types | `public union Pet(Cat, Dog, Bird);` with exhaustive `switch` | [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15) |
+| Closed hierarchies | `closed` classes with a fixed set of subclasses per assembly | [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15) |
 | Extension indexers | `this[int i]` inside an `extension` block | [Extension members](#extension-members-c-14) |
 | Labeled `break` and `continue` | `break outer;` from a nested loop | [Loops](#loops) |
 | Collection expression arguments | `[with(capacity: 10), .. items]` | [Collection expressions](#collection-expressions-c-12) |
-| Memory safety, step one | Pointers and `fixed` without `unsafe`; `unsafe(expr)` | [Unsafe code](#unsafe-code) |
+| Memory safety, step one (preview) | Pointers and `fixed` without `unsafe`; `unsafe(expr)` | [Unsafe code](#unsafe-code) |
+| Static interface members on older runtimes | Non-virtual `static` members in interfaces, even without runtime support for default interface methods | [Interfaces](#interfaces) |
+| File-based app updates (.NET 11 SDK) | `#:include`, quoted directive values | [File-based apps](#file-based-apps-net-10) |
 
 **Additional resources:**
 
