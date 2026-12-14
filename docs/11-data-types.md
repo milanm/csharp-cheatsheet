@@ -2,7 +2,7 @@
 
 # Data types
 
-C# supports a variety of composite data types to organize and represent data.
+C# has several kinds of types for your own data: classes, structs, records, interfaces, enums and tuples. This page shows how to declare each one.
 
 ## Classes
 

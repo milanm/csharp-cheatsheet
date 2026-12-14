@@ -2,7 +2,7 @@
 
 # Pattern matching
 
-C# supports various pattern matching techniques for more expressive conditional logic.
+A pattern checks the shape of a value: its type, its properties or its elements. Patterns work in `is` expressions and in `switch`, and they replace long chains of `if` statements and casts.
 
 ## Type patterns
 

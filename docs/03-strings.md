@@ -2,7 +2,7 @@
 
 # Strings
 
-Strings in C# are immutable sequences of Unicode characters represented by the `string` type (an alias for `System.String`). C# offers a rich set of string manipulation features, from basic concatenation to advanced interpolation and raw string literals. The language has evolved significantly to make string handling more intuitive and efficient.
+A `string` in C# is a sequence of Unicode characters, and `string` is another name for `System.String`. A string never changes after you create it, so every method that seems to change it returns a new string. This page covers string literals and the common string methods. [String formatting](#string-formatting) covers numbers and dates.
 
 ## String interpolation
 

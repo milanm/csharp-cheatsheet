@@ -2,7 +2,7 @@
 
 # Generics
 
-Generics let you define type-safe, reusable classes, methods, and interfaces. They improve code reuse, type safety, and performance by avoiding boxing/unboxing overhead.
+Generics let you write a class or a method once and use it with many types, such as `List<int>` and `List<string>`. The compiler checks the types, and value types are stored as they are, without boxing (wrapping them in an object).
 
 ## Generic classes
 

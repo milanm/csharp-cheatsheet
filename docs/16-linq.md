@@ -2,7 +2,7 @@
 
 # LINQ (Language Integrated Query)
 
-LINQ provides powerful query capabilities for collections, making it easier to filter, transform, and aggregate data. It brings database-like query operations to in-memory collections.
+LINQ (Language Integrated Query) is a set of methods that filter, sort, group and transform collections, such as `Where`, `Select` and `GroupBy`. The same methods work on lists in memory and, through Entity Framework, on databases.
 
 ```csharp
 using System.Linq;

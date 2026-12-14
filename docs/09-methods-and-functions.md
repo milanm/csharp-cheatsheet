@@ -2,9 +2,7 @@
 
 # Methods and functions
 
-Methods are the fundamental building blocks of C# programs that encapsulate behavior and logic. They provide a way to organize code into reusable units, improving maintainability and readability. 
-
-C# offers various ways to define methods with different parameter types, return values, and syntax options to accommodate different programming styles and needs.
+A method is a named block of code in a class or a struct. C# has several ways to pass parameters and to write short methods, and this page shows them.
 
 ## Basic method syntax
 

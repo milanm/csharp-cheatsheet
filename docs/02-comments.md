@@ -2,7 +2,7 @@
 
 # Comments
 
-Comments in C# provide ways to document your code, explain complex logic, and temporarily disable code during development. C# supports three types of comments: single-line, multi-line, and XML documentation comments. Good commenting practices are essential for code maintainability, especially in team environments.
+Comments explain code to the people who read it, and the compiler ignores them. C# has three kinds: single-line (`//`), multi-line (`/* */`) and XML documentation comments (`///`), which IDEs show as tooltips.
 
 ```csharp
 // This is a single-line comment

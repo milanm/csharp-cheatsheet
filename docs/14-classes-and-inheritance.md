@@ -2,11 +2,7 @@
 
 # Classes and inheritance
 
-**Classes** are the foundation of object-oriented programming in C#, serving as blueprints for creating objects that encapsulate data and behavior. 
-
-**Inheritance** is a powerful mechanism that enables code reuse and polymorphism by allowing classes to inherit attributes and methods from parent classes. 
-
-Proper use of these features helps create maintainable, extensible code with clear hierarchies.
+A **class** describes a kind of object: the data it holds and the methods it has. **Inheritance** lets a class reuse the members of a base class and change some of them. A class can inherit from one base class and implement many interfaces.
 
 ## Constructors and initialization
 

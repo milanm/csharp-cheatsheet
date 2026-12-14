@@ -2,7 +2,7 @@
 
 # Basic types and literals
 
-C# is a strongly-typed language with a comprehensive type system that forms the foundation of all C# programs. Understanding these basic types is essential for writing efficient and type-safe code. 
+Every variable in C# has a type, and the compiler checks it. This page covers the built-in types and how to write their values in code.
 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 

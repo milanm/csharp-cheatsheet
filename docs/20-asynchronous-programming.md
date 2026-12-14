@@ -2,7 +2,7 @@
 
 # Asynchronous programming
 
-Asynchronous programming in C# allows you to write non-blocking code that can improve responsiveness and throughput, particularly in I/O-bound and network operations. Modern C# provides elegant syntax with async/await that makes asynchronous code almost as straightforward to write as synchronous code, while maintaining the performance benefits.
+Asynchronous code does not block a thread while it waits for a file, a database or the network. With `async` and `await`, it reads almost like normal code. Use it for I/O. For work that keeps the CPU busy, use `Task.Run` or parallel code instead.
 
 ## When to use asynchronous programming
 

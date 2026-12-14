@@ -1,10 +1,8 @@
 ## Introduction
 
-This C# cheat sheet is a quick reference for C# developers at all skill levels. It covers the core language features, modern patterns, and best practices as of 2026.
+This C# cheat sheet is a quick reference for C# developers at every level. It covers the language features, modern patterns and good practices as of 2026.
 
-The cheat sheet organizes **fundamental concepts into more advanced topics**, making it useful for learning and reference.
-
-C# has evolved significantly since its inception, with regular updates introducing powerful new features while maintaining backward compatibility.
+The sections go from the basics to advanced topics, so you can use it both to learn and to look things up.
 
 This guide covers the language **through C# 15 (shipped with .NET 11 in November 2026)**. Every example that depends on a specific language or runtime version is labeled, so you can tell what works on the version you target.
 

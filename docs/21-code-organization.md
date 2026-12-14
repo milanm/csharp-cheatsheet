@@ -2,9 +2,7 @@
 
 # Code organization
 
-How you organize your C# code significantly impacts its readability, maintainability, and extensibility. Well-organized code follows consistent patterns, respects separation of concerns, and leverages language features to create clear boundaries between components. 
-
-Modern C# includes numerous features that help enforce good code organization principles.
+Namespaces, `using` directives, access modifiers and partial classes decide where code lives and who can use it. This page covers each of them, from file-scoped namespaces to file-based apps.
 
 ## Namespaces
 

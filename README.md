@@ -23,11 +23,9 @@ Know TypeScript? The website also has **[C# for TypeScript developers](https://c
 
 ## Introduction
 
-This C# cheat sheet is a quick reference for C# developers at all skill levels. It covers the core language features, modern patterns, and best practices as of 2026.
+This C# cheat sheet is a quick reference for C# developers at every level. It covers the language features, modern patterns and good practices as of 2026.
 
-The cheat sheet organizes **fundamental concepts into more advanced topics**, making it useful for learning and reference.
-
-C# has evolved significantly since its inception, with regular updates introducing powerful new features while maintaining backward compatibility.
+The sections go from the basics to advanced topics, so you can use it both to learn and to look things up.
 
 This guide covers the language **through C# 15 (shipped with .NET 11 in November 2026)**. Every example that depends on a specific language or runtime version is labeled, so you can tell what works on the version you target.
 
@@ -331,7 +329,7 @@ Environment.ExitCode = 1;                      // Exit code without returning fr
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/comments/)
 
-Comments in C# provide ways to document your code, explain complex logic, and temporarily disable code during development. C# supports three types of comments: single-line, multi-line, and XML documentation comments. Good commenting practices are essential for code maintainability, especially in team environments.
+Comments explain code to the people who read it, and the compiler ignores them. C# has three kinds: single-line (`//`), multi-line (`/* */`) and XML documentation comments (`///`), which IDEs show as tooltips.
 
 ```csharp
 // This is a single-line comment
@@ -369,7 +367,7 @@ public int Add(int a, int b) => a + b;
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/strings/)
 
-Strings in C# are immutable sequences of Unicode characters represented by the `string` type (an alias for `System.String`). C# offers a rich set of string manipulation features, from basic concatenation to advanced interpolation and raw string literals. The language has evolved significantly to make string handling more intuitive and efficient.
+A `string` in C# is a sequence of Unicode characters, and `string` is another name for `System.String`. A string never changes after you create it, so every method that seems to change it returns a new string. This page covers string literals and the common string methods. [String formatting](#string-formatting) covers numbers and dates.
 
 ## String interpolation
 
@@ -624,7 +622,7 @@ string same = string.Format("{{ \"id\": {0} }}", id);
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/basic-types-and-literals/)
 
-C# is a strongly-typed language with a comprehensive type system that forms the foundation of all C# programs. Understanding these basic types is essential for writing efficient and type-safe code. 
+Every variable in C# has a type, and the compiler checks it. This page covers the built-in types and how to write their values in code.
 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
@@ -1061,7 +1059,7 @@ Your own types can define operators such as `+`, `==` or `<`. [Operator overload
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/statements/)
 
-Statements are the building blocks of C# code execution, controlling the flow of your program and dictating how operations are carried out. Understanding these core language constructs is essential for effective C# programming.
+Statements are the steps that a method runs: decisions, loops, and blocks such as `using` and `lock`. This page shows each kind with a short example.
 
 ## Control flow
 
@@ -1518,9 +1516,7 @@ public IEnumerable<T> Where<T>(IEnumerable<T> source, Func<T, bool> predicate)
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/methods-and-functions/)
 
-Methods are the fundamental building blocks of C# programs that encapsulate behavior and logic. They provide a way to organize code into reusable units, improving maintainability and readability. 
-
-C# offers various ways to define methods with different parameter types, return values, and syntax options to accommodate different programming styles and needs.
+A method is a named block of code in a class or a struct. C# has several ways to pass parameters and to write short methods, and this page shows them.
 
 ## Basic method syntax
 
@@ -1814,7 +1810,7 @@ public void Display(int value, string format)
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/delegates-and-events/)
 
-**Delegates** are type-safe pointers to methods, enabling flexible method invocation. They are often used for callbacks, event handling, and implementing the observer pattern. Delegates can point to static or instance methods and can be multicast (pointing to multiple methods).
+A **delegate** is a variable that holds a method with a fixed parameter list and return type. You use delegates for callbacks and events. One delegate can hold more than one method, and calling it runs all of them.
 
 ## Custom delegate types
 
@@ -1877,7 +1873,7 @@ button.Clicked += (sender, args) => Console.WriteLine("Clicked!");
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/data-types/)
 
-C# supports a variety of composite data types to organize and represent data.
+C# has several kinds of types for your own data: classes, structs, records, interfaces, enums and tuples. This page shows how to declare each one.
 
 ## Classes
 
@@ -2336,7 +2332,7 @@ public record Order(string Id, List<string> Items);
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/generics/)
 
-Generics let you define type-safe, reusable classes, methods, and interfaces. They improve code reuse, type safety, and performance by avoiding boxing/unboxing overhead.
+Generics let you write a class or a method once and use it with many types, such as `List<int>` and `List<string>`. The compiler checks the types, and value types are stored as they are, without boxing (wrapping them in an object).
 
 ## Generic classes
 
@@ -2433,11 +2429,7 @@ public interface IShape<TSelf> where TSelf : IShape<TSelf>
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/classes-and-inheritance/)
 
-**Classes** are the foundation of object-oriented programming in C#, serving as blueprints for creating objects that encapsulate data and behavior. 
-
-**Inheritance** is a powerful mechanism that enables code reuse and polymorphism by allowing classes to inherit attributes and methods from parent classes. 
-
-Proper use of these features helps create maintainable, extensible code with clear hierarchies.
+A **class** describes a kind of object: the data it holds and the methods it has. **Inheritance** lets a class reuse the members of a base class and change some of them. A class can inherit from one base class and implement many interfaces.
 
 ## Constructors and initialization
 
@@ -2762,7 +2754,7 @@ When designing class hierarchies, consider these guidelines:
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/collections/)
 
-Collections in C# provide powerful ways to store, manage, and manipulate groups of related objects. The .NET framework offers various collection types optimized for different scenarios, from simple arrays to complex specialized collections. Choosing the right collection type is essential for writing efficient and maintainable code.
+Collections hold groups of items. An array has a fixed length, `List<T>` grows as you add items, `Dictionary<TKey, TValue>` finds a value by its key, and `HashSet<T>` keeps each item once. Pick the collection by how you will look up the items.
 
 ## Collection expressions (C# 12+)
 
@@ -3071,7 +3063,7 @@ bool stackContains = stack.Contains(2);
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/linq/)
 
-LINQ provides powerful query capabilities for collections, making it easier to filter, transform, and aggregate data. It brings database-like query operations to in-memory collections.
+LINQ (Language Integrated Query) is a set of methods that filter, sort, group and transform collections, such as `Where`, `Select` and `GroupBy`. The same methods work on lists in memory and, through Entity Framework, on databases.
 
 ```csharp
 using System.Linq;
@@ -3186,7 +3178,7 @@ var uniquePeople = people.Distinct(byName);
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/pattern-matching/)
 
-C# supports various pattern matching techniques for more expressive conditional logic.
+A pattern checks the shape of a value: its type, its properties or its elements. Patterns work in `is` expressions and in `switch`, and they replace long chains of `if` statements and casts.
 
 ## Type patterns
 
@@ -3399,7 +3391,7 @@ Prefer a `null` arm over `_` or `var`. A catch-all arm hides the warning you wan
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/exceptions/)
 
-Exception handling is a critical aspect of robust C# applications, which allows you to manage errors and unexpected conditions. Well-designed exception handling balances providing useful feedback to users, maintaining application stability, and preserving valuable diagnostic information for developers.
+An exception stops the normal flow of the code when something goes wrong. It carries the error and the stack trace up to the first `catch` that handles it. Catch only the exceptions you can handle, and let the rest go up.
 
 ## Try-catch-finally
 
@@ -3709,7 +3701,7 @@ public sealed class Uploader : IAsyncDisposable
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/asynchronous-programming/)
 
-Asynchronous programming in C# allows you to write non-blocking code that can improve responsiveness and throughput, particularly in I/O-bound and network operations. Modern C# provides elegant syntax with async/await that makes asynchronous code almost as straightforward to write as synchronous code, while maintaining the performance benefits.
+Asynchronous code does not block a thread while it waits for a file, a database or the network. With `async` and `await`, it reads almost like normal code. Use it for I/O. For work that keeps the CPU busy, use `Task.Run` or parallel code instead.
 
 ## When to use asynchronous programming
 
@@ -4046,9 +4038,7 @@ public async Task ConsumeAsyncStreamAsync()
 
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/code-organization/)
 
-How you organize your C# code significantly impacts its readability, maintainability, and extensibility. Well-organized code follows consistent patterns, respects separation of concerns, and leverages language features to create clear boundaries between components. 
-
-Modern C# includes numerous features that help enforce good code organization principles.
+Namespaces, `using` directives, access modifiers and partial classes decide where code lives and who can use it. This page covers each of them, from file-scoped namespaces to file-based apps.
 
 ## Namespaces
 

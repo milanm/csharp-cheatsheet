@@ -2,7 +2,7 @@
 
 # Exceptions
 
-Exception handling is a critical aspect of robust C# applications, which allows you to manage errors and unexpected conditions. Well-designed exception handling balances providing useful feedback to users, maintaining application stability, and preserving valuable diagnostic information for developers.
+An exception stops the normal flow of the code when something goes wrong. It carries the error and the stack trace up to the first `catch` that handles it. Catch only the exceptions you can handle, and let the rest go up.
 
 ## Try-catch-finally
 

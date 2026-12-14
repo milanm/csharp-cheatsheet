@@ -2,7 +2,7 @@
 
 # Delegates and events
 
-**Delegates** are type-safe pointers to methods, enabling flexible method invocation. They are often used for callbacks, event handling, and implementing the observer pattern. Delegates can point to static or instance methods and can be multicast (pointing to multiple methods).
+A **delegate** is a variable that holds a method with a fixed parameter list and return type. You use delegates for callbacks and events. One delegate can hold more than one method, and calling it runs all of them.
 
 ## Custom delegate types
 

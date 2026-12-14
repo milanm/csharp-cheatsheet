@@ -2,7 +2,7 @@
 
 # Statements
 
-Statements are the building blocks of C# code execution, controlling the flow of your program and dictating how operations are carried out. Understanding these core language constructs is essential for effective C# programming.
+Statements are the steps that a method runs: decisions, loops, and blocks such as `using` and `lock`. This page shows each kind with a short example.
 
 ## Control flow
 

@@ -2,7 +2,7 @@
 
 # Collections
 
-Collections in C# provide powerful ways to store, manage, and manipulate groups of related objects. The .NET framework offers various collection types optimized for different scenarios, from simple arrays to complex specialized collections. Choosing the right collection type is essential for writing efficient and maintainable code.
+Collections hold groups of items. An array has a fixed length, `List<T>` grows as you add items, `Dictionary<TKey, TValue>` finds a value by its key, and `HashSet<T>` keeps each item once. Pick the collection by how you will look up the items.
 
 ## Collection expressions (C# 12+)
 
