@@ -1,0 +1,27 @@
+name: Links
+
+# Microsoft Learn and other sites move pages often. This checks every external
+# link in docs/ and readme/ once a week, and on demand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Patreon and some GitHub pages refuse bots, so they are skipped.
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept 200,206,429
+            --exclude "patreon\.com"
+            --exclude "^https://github\.com/.*/(blob|tree|edit)/"
+            "docs/**/*.md" "readme/*.md"
+          fail: true

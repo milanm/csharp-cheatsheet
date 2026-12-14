@@ -238,6 +238,9 @@ An overview of the C# language features and concepts covered in this cheat sheet
 ${preview("csharp-mindmap-preview.webp", "C# mind map", "csharp-mindmap.png")}
 `;
 
+// Page bodies for llms-full.txt: the whole cheat sheet as one Markdown file.
+const fullText = [];
+
 for (const page of allPages) {
   const editUrl = `${repoUrl}/edit/main/docs/${page.file}`;
   let body = pageBody(page);
@@ -284,6 +287,7 @@ for (const page of allPages) {
   }
   const meta = pageMeta(page);
   const updated = lastUpdated(page);
+  fullText.push({ page, body });
   writeFileSync(
     outFile,
     frontmatter(
@@ -299,6 +303,32 @@ for (const page of allPages) {
       (updated ? `lastUpdated: ${updated}\n` : "") + meta.head,
     ) + body,
   );
+}
+
+// llms.txt (https://llmstxt.org): a short map of the site for AI tools, plus the full
+// text in one file. Both are generated, like the pages.
+{
+  const absolute = (md) => md.replace(/\]\((\/[^)\s]*)\)/g, `](${site.url.replace(/\/$/, "")}$1)`);
+  const line = (p) => `- [${p.title}](${site.url}${p.slug}/): ${seo[p.slug]?.description ?? ""}`;
+  const llms = [
+    `# ${site.name}`,
+    `> ${seo[""].description}`,
+    `Written by ${site.author.name} (${site.author.url}). The C# examples are compiled on .NET 11 in CI. The full text of every page is in ${site.url}llms-full.txt.`,
+    "## C# language",
+    sections.filter((p) => !p.isHome).map(line).join("\n"),
+    ...tracks.map((t) => [`## ${t.label}`, trackPages.filter((p) => p.track === t.folder).map(line).join("\n")].join("\n\n")),
+    "## Optional",
+    `- [One-page cheat sheet (PDF)](${site.url}one-page/csharp-cheatsheet.pdf): the whole language on one page`,
+    `- [Source on GitHub](${repoUrl}): the Markdown files this site is built from`,
+  ].join("\n\n");
+  writeFileSync(join(publicDir, "llms.txt"), llms + "\n");
+  const full = [
+    `# ${site.name}\n\n> ${seo[""].description}\n\nWritten by ${site.author.name}. Source: ${repoUrl}`,
+    ...fullText.map(({ page, body }) =>
+      `# ${page.track && page.slug !== page.track ? `${page.title} (C# for TypeScript developers)` : page.title}\n\nURL: ${site.url}${page.slug}/\n\n${absolute(body).replace(/^<\/?div[^>]*>\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim()}`,
+    ),
+  ].join("\n\n");
+  writeFileSync(join(publicDir, "llms-full.txt"), full + "\n");
 }
 
 // The 404 page: no index, and the topic list so a visitor from an old link can go on.
