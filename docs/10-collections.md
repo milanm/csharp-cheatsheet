@@ -381,7 +381,7 @@ foreach (var (person, order) in people.FullJoin(orders,       // Keeps unmatched
     Console.WriteLine($"{person?.Name ?? "(no customer)"}: {order?.Total ?? 0m}");
 
 // .NET 11: build an equality comparer from a key
-var byName = EqualityComparer<Person>.Create(p => p.Name);
+var byName = EqualityComparer<Person>.Create(p => p?.Name);   // The key selector also gets null
 var uniquePeople = people.Distinct(byName);
 ```
 

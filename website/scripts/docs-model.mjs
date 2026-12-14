@@ -46,26 +46,43 @@ export function divIds(markdown) {
   return [...markdown.matchAll(/<div id="([^"]+)"><\/div>/g)].map((m) => m[1]);
 }
 
-/** All sections in docs/, in order. The 00- file is the home page. */
-export function readSections() {
-  return readdirSync(docsDir)
+/** Extra tracks: a folder in docs/ with its own numbered pages and sidebar group. */
+export const tracks = [{ folder: "typescript", label: "C# for TypeScript developers" }];
+
+function readFolder(folder) {
+  const dir = folder ? join(docsDir, folder) : docsDir;
+  return readdirSync(dir)
     .filter((name) => /^\d{2}-.+\.md$/.test(name))
     .sort()
-    .map((file) => {
+    .map((name) => {
+      const file = folder ? `${folder}/${name}` : name;
       const source = read(join(docsDir, file));
-      const order = Number(file.slice(0, 2));
-      const isHome = order === 0;
+      const order = Number(name.slice(0, 2));
+      const isHome = !folder && order === 0;
       const first = headings(source)[0];
+      const base = name.replace(/^\d{2}-/, "").replace(/\.md$/, "");
       return {
         file,
         source,
         order,
         isHome,
-        slug: isHome ? "" : file.replace(/^\d{2}-/, "").replace(/\.md$/, ""),
+        track: folder,
+        // The first page of a track is the track's index page.
+        slug: isHome ? "" : folder ? (order === 0 ? folder : `${folder}/${base}`) : base,
         title: headingText(first.text).trim(),
         titleDepth: first.depth,
       };
     });
+}
+
+/** The main cheat sheet: docs/NN-*.md, in order. The 00- file is the home page. */
+export function readSections() {
+  return readFolder("");
+}
+
+/** Pages of one extra track, in order. */
+export function readTrack(folder) {
+  return readFolder(folder);
 }
 
 /** The README parts in the order scripts/gen-readme.mjs joins them. */

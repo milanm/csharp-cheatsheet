@@ -1,12 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import { readSections } from "./scripts/docs-model.mjs";
+import { readSections, readTrack, tracks } from "./scripts/docs-model.mjs";
 
 const sections = readSections().filter((section) => !section.isHome);
 
 export default defineConfig({
-  site: "https://csharp-cheatsheet.netlify.app",
+  site: "https://csharpcheatsheet.dev",
   integrations: [
     starlight({
       title: "C# Cheat Sheet",
@@ -26,11 +26,19 @@ export default defineConfig({
       sidebar: [
         { label: "Introduction", link: "/" },
         { label: "Language", items: sections.map((section) => section.slug) },
+        ...tracks.map((track) => ({
+          label: track.label,
+          items: readTrack(track.folder).map((page) => page.slug),
+        })),
       ],
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ["./src/styles/brand.css"],
       // Long comments in the snippets wrap instead of scrolling sideways.
-      expressiveCode: { defaultProps: { wrap: true, preserveIndent: true } },
+      expressiveCode: {
+        defaultProps: { wrap: true, preserveIndent: true },
+        // No colored rule on top of the active tab: flat tabs, divided by lines.
+        styleOverrides: { frames: { editorActiveTabIndicatorTopColor: "transparent" } },
+      },
     }),
   ],
 });

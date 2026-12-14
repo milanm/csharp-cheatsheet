@@ -62,3 +62,21 @@
   --sl-color-bg-nav: var(--sl-color-black);
   --sl-color-bg-sidebar: var(--sl-color-black);
 }
+
+/* TypeScript and C# side by side (docs/typescript). Stacked on small screens. */
+main:has(.pair) {
+  --sl-content-width: 66rem;
+}
+.sl-markdown-content .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.sl-markdown-content .pair > * {
+  margin-top: 0;
+}
+@media (min-width: 72rem) {
+  .sl-markdown-content .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

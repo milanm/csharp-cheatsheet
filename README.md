@@ -17,6 +17,8 @@
 
 If you want to learn more about C# and .NET technologies, be sure to subscribe to **[my newsletter](https://newsletter.techworld-with-milan.com/)**.
 
+Read this cheat sheet as a website, with search and dark mode, at **[csharpcheatsheet.dev](https://csharpcheatsheet.dev)**.
+
 ## Introduction
 
 This C# cheat sheet is a quick reference for C# developers at all skill levels. It covers the core language features, modern patterns, and best practices as of 2026.
@@ -142,6 +144,13 @@ If you like or are using this project to learn or start your solution, please gi
   - [Properties and indexers](#properties-and-indexers)
   - [File-based apps](#file-based-apps-net-10)
 - [What's new in C# 14 and C# 15](#whats-new-in-c-14-and-c-15)
+- [C# for TypeScript developers](docs/typescript/00-overview.md) (separate pages)
+  - [Types and variables](docs/typescript/01-types-and-variables.md)
+  - [Null and undefined](docs/typescript/02-null-and-undefined.md)
+  - [Unions and narrowing](docs/typescript/03-unions-and-narrowing.md)
+  - [Async and await](docs/typescript/04-async-and-await.md)
+  - [Arrays and LINQ](docs/typescript/05-arrays-and-linq.md)
+  - [Modules and packages](docs/typescript/06-modules-and-packages.md)
 
 <div id="comments"></div>
 
@@ -2314,7 +2323,7 @@ foreach (var (person, order) in people.FullJoin(orders,       // Keeps unmatched
     Console.WriteLine($"{person?.Name ?? "(no customer)"}: {order?.Total ?? 0m}");
 
 // .NET 11: build an equality comparer from a key
-var byName = EqualityComparer<Person>.Create(p => p.Name);
+var byName = EqualityComparer<Person>.Create(p => p?.Name);   // The key selector also gets null
 var uniquePeople = people.Distinct(byName);
 ```
 

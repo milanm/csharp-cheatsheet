@@ -78,4 +78,11 @@
   - [Properties and indexers](#properties-and-indexers)
   - [File-based apps](#file-based-apps-net-10)
 - [What's new in C# 14 and C# 15](#whats-new-in-c-14-and-c-15)
+- [C# for TypeScript developers](docs/typescript/00-overview.md) (separate pages)
+  - [Types and variables](docs/typescript/01-types-and-variables.md)
+  - [Null and undefined](docs/typescript/02-null-and-undefined.md)
+  - [Unions and narrowing](docs/typescript/03-unions-and-narrowing.md)
+  - [Async and await](docs/typescript/04-async-and-await.md)
+  - [Arrays and LINQ](docs/typescript/05-arrays-and-linq.md)
+  - [Modules and packages](docs/typescript/06-modules-and-packages.md)
 
