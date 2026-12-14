@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  readme-and-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.5"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: README matches docs/
+        run: node scripts/gen-readme.mjs --check
+
+      - name: Build the website
+        working-directory: website
+        run: |
+          npm ci
+          npm run build
