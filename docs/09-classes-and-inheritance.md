@@ -71,8 +71,9 @@ public class Person(string name, int age)
     public string Name { get; } = name;
     public int Age { get; } = age;
     
-    // Can use constructor parameters directly in methods
-    public virtual string Introduce() => $"My name is {name} and I'm {age} years old";
+    // Use the properties here. Reading 'name' in a method would store it
+    // a second time, in a hidden field (warning CS9124).
+    public virtual string Introduce() => $"My name is {Name} and I'm {Age} years old";
     
     // Can still have additional constructors
     public Person(string name) : this(name, 0)
@@ -86,8 +87,8 @@ public class Employee(string name, int age, string department) : Person(name, ag
 {
     public string Department { get; } = department;
     
-    // Using base constructor parameters
-    public override string Introduce() => $"{base.Introduce()} working in {department}";
+    // Extends the base version
+    public override string Introduce() => $"{base.Introduce()} working in {Department}";
 }
 
 // Usage
@@ -316,10 +317,10 @@ When designing class hierarchies, consider these guidelines:
 
 **Additional resources:**
 
-- [Classes and objects (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/classes-and-objects)
+- [Classes and objects (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)
 - [Inheritance (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance)
 - [Abstract classes and methods (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/abstract)
-- [Primary constructors (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-12.0/primary-constructors)
+- [Primary constructors (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/tutorials/primary-constructors)
 - [Operator overloading (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading)
 - [C# object-oriented programming best practices (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/object-oriented-programming)
 

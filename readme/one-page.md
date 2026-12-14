@@ -4,9 +4,9 @@ The whole language on a single page, for printing or keeping open on a second sc
 
 [![C# one-page cheat sheet](one-page/csharp-cheatsheet.png)](one-page/csharp-cheatsheet.png)
 
-The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-cheatsheet.html) with [one-page/render.py](one-page/render.py). It covers C# 14 and .NET 10, the current LTS release. The sections below cover everything, including C# 15.
+The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-cheatsheet.html) with [one-page/render.py](one-page/render.py). It covers C# 15 and .NET 11. The sections below explain each topic in more detail.
 
-The image below show an **overview of the C# language features and concepts** covered in this cheat sheet:
+The image below shows an **overview of the C# language features and concepts** covered in this cheat sheet:
 
 ![C# Mind map](csharp-mindmap.png)
 

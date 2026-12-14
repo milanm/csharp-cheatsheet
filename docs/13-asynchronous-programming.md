@@ -1,6 +1,6 @@
 <div id="asynchronous-programming"></div>
 
-# Asynchronous Programming
+# Asynchronous programming
 
 Asynchronous programming in C# allows you to write non-blocking code that can improve responsiveness and throughput, particularly in I/O-bound and network operations. Modern C# provides elegant syntax with async/await that makes asynchronous code almost as straightforward to write as synchronous code, while maintaining the performance benefits.
 
@@ -59,7 +59,7 @@ public async void Button_Click(object sender, EventArgs e)
 }
 ```
 
-## Guidelines for async methods:
+## Guidelines for async methods
 
 1. **Naming convention**: Append "Async" to method names that return Task or Task<T>
 2. **Return types**:
@@ -79,9 +79,11 @@ public Task<int> CalculateAsync(int a, int b)
 {
     return Task.Run(() =>
     {
-        // Simulate CPU-bound work
-        Thread.Sleep(1000);
-        return a + b;
+        // CPU-bound work runs on a thread-pool thread
+        long sum = 0;
+        for (int i = 0; i < 100_000_000; i++)
+            sum += i % (a + b + 1);
+        return (int)(sum % 1000);
     });
 }
 
@@ -147,7 +149,7 @@ public async Task ExceptionHandlingExampleAsync()
     {
         // Multiple awaits in one try block
         string data = await DownloadDataAsync("https://example.com/api/data");
-        int result = await ProcessDataAsync(data);
+        int result = await ParseDataAsync(data);
         await SaveResultAsync(result);
     }
     catch (HttpRequestException ex)
@@ -155,7 +157,7 @@ public async Task ExceptionHandlingExampleAsync()
         // Handle network-related exceptions
         Console.WriteLine($"Network error: {ex.Message}");
     }
-    catch (JsonException ex)
+    catch (JsonException ex)   // using System.Text.Json;
     {
         // Handle JSON parsing exceptions
         Console.WriteLine($"Invalid data format: {ex.Message}");
@@ -203,7 +205,7 @@ public async Task HandleMultipleExceptionsAsync()
 }
 ```
 
-## Async exception handling best practices:
+## Async exception handling best practices
 
 1. Always handle exceptions in async methods, especially in async void methods
 2. Be aware that `Task.WhenAll` throws only the first exception; check all tasks for exceptions
@@ -291,7 +293,7 @@ private async Task<int> GetValueSlowlyAsync()
 
 // Async streams with IAsyncEnumerable
 public async IAsyncEnumerable<string> GetDataStreamAsync(
-    [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    [EnumeratorCancellation] CancellationToken cancellationToken = default)   // using System.Runtime.CompilerServices;
 {
     for (int i = 0; i < 10; i++)
     {

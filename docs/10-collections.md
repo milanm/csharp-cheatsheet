@@ -4,7 +4,7 @@
 
 Collections in C# provide powerful ways to store, manage, and manipulate groups of related objects. The .NET framework offers various collection types optimized for different scenarios, from simple arrays to complex specialized collections. Choosing the right collection type is essential for writing efficient and maintainable code.
 
-## Collection Expressions (C# 12+)
+## Collection expressions (C# 12+)
 
 Collection expressions are a concise way to initialize collections, introduced in C# 12. They provide a unified syntax for creating and initializing different collection types.
 
@@ -19,8 +19,8 @@ IEnumerable<int> sequence = [1, 2, 3];             // Interfaces work too
 int[] empty = [];                                  // Empty collection
 
 // Any type with a collection initializer (Add method) or a [CollectionBuilder] attribute works.
-// Dictionaries are not a target yet: the key => value form is still a proposal, so use
-// a collection initializer for Dictionary<TKey, TValue>.
+// A Dictionary<TKey, TValue> takes only an empty []. The [key: value] form
+// (dictionary expressions) is still a proposal, so use a collection initializer.
 
 // Spread operator - combining collections
 int[] moreNumbers = [0, .. numbers, 6];     // [0, 1, 2, 3, 4, 5, 6]
@@ -267,7 +267,7 @@ bool isSubset = setA.IsSubsetOf(setB);
 bool isSuperset = setA.IsSupersetOf(setB);
 ```
 
-## Queue and Stack
+## Queue and stack
 
 Queues (FIFO - first in, first out) and Stacks (LIFO - last in, first out) are specialized collections that support specific access patterns common in many algorithms and data processing scenarios.
 

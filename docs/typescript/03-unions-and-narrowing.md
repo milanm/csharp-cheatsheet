@@ -34,7 +34,7 @@ public union Id(string, int);   // C# 15
 
 </div>
 
-Each case type converts to the union on its own, so you pass a `string` or an `int` directly. The patterns in the `switch` test the value inside the union.
+Each case type converts to the union on its own, so you pass a `string` or an `int` directly. The patterns in the `switch` test the value inside the union. A `default` union holds `null`, and this `switch` throws `SwitchExpressionException` for it. [Closed hierarchies and union types](../11-pattern-matching.md#closed-hierarchies-and-union-types-c-15) shows how to handle that case.
 
 ## Discriminated unions
 

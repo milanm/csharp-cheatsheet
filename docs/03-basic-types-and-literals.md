@@ -7,6 +7,11 @@ C# is a strongly-typed language with a comprehensive type system that forms the 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
 ```csharp
+// Alias any type, including tuples and nullable types (C# 12+, at file top)
+using intptr = nint;               // Native-sized integer
+using uintptr = nuint;             // Unsigned native-sized integer
+using Point = (int X, int Y);      // Tuple alias
+
 // Integer types
 byte byteValue = 255;                // 8-bit unsigned integer (0 to 255)
 sbyte sbyteValue = -128;             // 8-bit signed integer (-128 to 127)
@@ -55,11 +60,6 @@ int defaultInt = default;            // 0
 bool defaultBool = default;          // false
 string defaultString = default;      // null
 DateTime defaultDateTime = default;  // 0001-01-01 00:00:00
-
-// Alias any type, including tuples and nullable types (C# 12+, at file top)
-using intptr = nint;               // Native-sized integer
-using uintptr = nuint;             // Unsigned native-sized integer
-using Point = (int X, int Y);      // Tuple alias
 
 // nameof with unbound generic types (C# 14+)
 string listName = nameof(List<>);            // "List"

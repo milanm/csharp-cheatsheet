@@ -12,7 +12,8 @@ QA checks (any FAIL must be fixed before shipping):
   - any text rendered below MIN_FONT_PX
   - box-shadow anywhere (brand rule)
   - emoji anywhere (brand rule)
-  - no C# 15 preview material anywhere (this sheet is C# 14 / .NET 10)
+  - the header names the current release (C# 15 / .NET 11), and no preview-only
+    feature (the C# 15 memory safety changes) appears on the sheet
   - no footer band
   - code cells in a panel all share one width, so the notes line up
   - per-column heights (must be within BALANCE_TOLERANCE of each other)
@@ -226,9 +227,11 @@ def main() -> int:
     src = HTML.read_text(encoding="utf-8")
     if "<footer" in src:
         failures.append("footer band still present")
-    for banned in ("C# 15", "union ", "closed record", "break outer", "with(capacity"):
+    if "C# 15 / .NET 11" not in src:
+        failures.append("header does not name C# 15 / .NET 11")
+    for banned in ("C# 14 / .NET 10", "unsafe(", "AllowUnsafeBlocks"):
         if banned in src:
-            failures.append(f"C# 15 preview material still present: {banned!r}")
+            failures.append(f"stale or preview material present: {banned!r}")
     if EMOJI.search(src):
         failures.append("emoji found in the HTML source")
     if re.search(r"box-shadow\s*:", src):

@@ -435,7 +435,7 @@ public IEnumerable<T> Where<T>(IEnumerable<T> source, Func<T, bool> predicate)
 }
 ```
 
-### Benefits of yield:
+### Benefits of yield
 
 1. **Lazy evaluation**: Results are computed only when needed
 2. **Memory efficiency**: No need to build the entire collection at once

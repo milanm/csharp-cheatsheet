@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>C# Cheat Sheet — 2026 edition — TechWorld with Milan</title>
+<title>C# Cheat Sheet, 2026 edition | TechWorld with Milan</title>
 <style>
 /* ============================================================
    TechWorld with Milan — one-page C# cheat sheet
-   Covers C# 14 / .NET 10 only. No preview-language material.
+   Covers C# 15 / .NET 11. No preview-language material.
 
    Brand: assets/brand.css design language — dark navy header band,
    lavender-gray paper body, white cards with 1.5px ink borders,
@@ -190,7 +190,7 @@ main { position: relative; padding: 28px 40px 32px; }
   <header>
     <div class="head-left">
       <h1>C<span class="hl">#</span> Cheat Sheet</h1>
-      <div class="sub"><b>2026 edition &middot; C# 14 / .NET 10</b></div>
+      <div class="sub"><b>2026 edition &middot; C# 15 / .NET 11</b></div>
     </div>
     <div class="head-logo"><img src="file:///root/.claude/skills/synced/acb76ae3-784c-4c86-bd03-ce5b0aa44400_a3c0c1ef-f73b-4513-be5f-7c3d17c6f5dd/techworld-infographics/assets/logos/logo-white.png" alt="TechWorld with Milan"></div>
   </header>
@@ -325,7 +325,7 @@ main { position: relative; padding: 28px 40px 32px; }
 
         <div class="r"><pre>Action&lt;string&gt; log = Write;</pre><div class="d">returns void</div></div>
 
-        <div class="r"><pre>(x, y = 10) =&gt; x + y</pre><div class="d">default &middot; <v>C# 12</v></div></div>
+        <div class="r"><pre>(int x, int y = 10) =&gt; x + y</pre><div class="d">default &middot; <v>C# 12</v></div></div>
 
       </div>
     </section>
@@ -340,6 +340,9 @@ main { position: relative; padding: 28px 40px 32px; }
         <div class="r"><pre>public bool Ok =&gt; Age &gt;= 18;</pre><div class="d">computed property</div></div>
 
         <div class="r"><pre>public int Id { get; init; }</pre><div class="d">init-only &middot; <v>C# 9</v></div></div>
+
+        <div class="r"><pre>public int Hours
+{ get; set =&gt; field = value; }</pre><div class="d"><k>field</k> keyword &middot; <v>C# 14</v></div></div>
 
         <div class="r"><pre>class Person(string name)</pre><div class="d">primary ctor &middot; <v>C# 12</v></div></div>
 
@@ -511,9 +514,11 @@ private protected</pre><div class="d">anywhere / assembly / derived / this type 
         <div class="r"><pre>public partial string Conn
     { get; set; }</pre><div class="d">partial &middot; <v>C# 13</v></div></div>
 
-        <div class="r"><pre>#:package Spectre.Console
+        <div class="r"><pre>#:package Spectre.Console@*
 using Spectre.Console;
 AnsiConsole.Write("Hi");</pre><div class="d"><k>dotnet run app.cs</k> &middot; <v>.NET 10</v></div></div>
+
+        <div class="r"><pre>#:include helpers.cs</pre><div class="d">add a file &middot; <v>SDK 10.0.300</v></div></div>
 
       </div>
     </section>
@@ -600,7 +605,7 @@ AnsiConsole.Write("Hi");</pre><div class="d"><k>dotnet run app.cs</k> &middot; <
 
         <div class="r"><pre>numbers[^1]</pre><div class="d">last element &middot; <v>C# 8</v></div></div>
 
-        <div class="r"><pre>numbers[1..^1]</pre><div class="d">range; not on <k>List&lt;T&gt;</k></div></div>
+        <div class="r"><pre>numbers[1..^1]</pre><div class="d">range; makes a copy</div></div>
 
         <div class="r"><pre>queue.Dequeue()</pre><div class="d">FIFO; stack is LIFO</div></div>
 
@@ -642,8 +647,6 @@ select n * 2</pre><div class="d">query syntax</div></div>
 
         <div class="r"><pre>xs.CountBy(w =&gt; w)</pre><div class="d">per key &middot; <v>.NET 9</v></div></div>
 
-        <div class="r"><pre>xs.Index()</pre><div class="d">index + item &middot; <v>.NET 9</v></div></div>
-
         <div class="r"><pre>people.LeftJoin(orders,
     p =&gt; p.Id,
     o =&gt; o.CustomerId,
@@ -656,25 +659,32 @@ select n * 2</pre><div class="d">query syntax</div></div>
 
 
     <section class="p acc">
-      <h2>18 &nbsp;New in C# 14 (.NET 10)</h2>
+      <h2>18 &nbsp;New in C# 15 (.NET 11)</h2>
       <div class="b">
 
-        <div class="r"><pre>extension(List&lt;int&gt; src)</pre><div class="d">extension members</div></div>
+        <div class="r"><pre>union Pet(Cat, Dog);</pre><div class="d">one of its cases</div></div>
 
-        <div class="r"><pre>int Hours
-{ get; set =&gt; field = value; }</pre><div class="d">the <k>field</k> keyword</div></div>
+        <div class="r"><pre>pet switch
+{
+    Cat c =&gt; c.Name,
+    Dog d =&gt; d.Name
+}</pre><div class="d">exhaustive, no <k>_</k> arm</div></div>
 
-        <div class="r"><pre>customer?.Order = value;</pre><div class="d">null-conditional set</div></div>
+        <div class="r"><pre>closed record class Shape;</pre><div class="d">fixed set of subtypes</div></div>
 
-        <div class="r"><pre>nameof(List&lt;&gt;)</pre><div class="d">unbound generics</div></div>
+        <div class="r"><pre>outer: foreach (var r in rows)
+    foreach (var x in r)
+        if (x &lt; 0)
+            break outer;</pre><div class="d">also <k>continue outer</k></div></div>
 
-        <div class="r"><pre>ReadOnlySpan&lt;int&gt; s = array;</pre><div class="d">first-class spans</div></div>
+        <div class="r"><pre>List&lt;int&gt; l =
+    [with(capacity: 8), 1, 2];</pre><div class="d">collection arguments</div></div>
 
-        <div class="r"><pre>(s, out n) =&gt; Try(s, out n)</pre><div class="d">lambda modifiers</div></div>
-
-        <div class="r"><pre>partial Settings(string p);</pre><div class="d">partial ctor, event</div></div>
-
-        <div class="r"><pre>public void operator +=(T x)</pre><div class="d">mutates in place</div></div>
+        <div class="r"><pre>extension(IEnumerable&lt;int&gt; s)
+{
+    public int this[int i]
+        =&gt; s.ElementAt(i);
+}</pre><div class="d">extension indexer</div></div>
 
       </div>
     </section>

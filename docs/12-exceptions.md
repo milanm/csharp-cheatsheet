@@ -53,7 +53,7 @@ finally
 }
 ```
 
-## When to use different Exception approaches
+## When to use different exception approaches
 
 1. **Specific vs. general Exception catching**:
    - Catch specific exceptions when you can handle them in a meaningful way
@@ -73,7 +73,7 @@ finally
    - Reserve exception handling for truly exceptional conditions, not for normal control flow
    - Consider validation before operations that might throw exceptions
 
-## Throwing Exceptions
+## Throwing exceptions
 
 Throwing exceptions should be done deliberately and with consideration for the calling code. This includes choosing appropriate exception types, providing meaningful messages, and including relevant context.
 
@@ -117,7 +117,7 @@ catch (Exception ex)
 }
 ```
 
-## Guidelines for Exception types:
+## Guidelines for exception types
 
 1. **System.ArgumentException**: Use when a method argument is invalid
 2. **System.ArgumentNullException**: Use when an argument is unexpectedly null
@@ -128,7 +128,7 @@ catch (Exception ex)
 7. **System.FormatException**: Use when string format is incorrect for the expected type
 8. **Custom exceptions**: Create when built-in exceptions don't appropriately describe your error
 
-## Custom Exceptions
+## Custom exceptions
 
 Custom exceptions allow you to create domain-specific error types that provide more meaningful context about what went wrong in your application. They should be created when built-in exception types don't adequately capture the specific error condition.
 
@@ -181,5 +181,5 @@ Exception handling has performance implications that should be considered in you
 - [Best practices for Exceptions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions)
 - [Creating and throwing Exceptions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/exceptions/how-to-create-user-defined-exceptions)
 - [IDisposable pattern (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose)
-- [Exception handling in async code (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/exception-handling-task-asynchronous-pattern)
+- [Exception handling with tasks (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library)
 

@@ -29,7 +29,7 @@ public class Customer
 }
 ```
 
-### Namespace organization best practices:
+### Namespace organization best practices
 
 1. Structure namespaces to reflect logical organization, not folder structure
 2. Consider using a company or project name as the top-level namespace
@@ -67,7 +67,7 @@ using RGB = (byte Red, byte Green, byte Blue);
 
 ```
 
-### Using directives best practices:
+### Using directives best practices
 
 1. Place `using` directives at the top of the file, outside of namespace declarations
 2. Order `using` directives alphabetically, with System namespaces first
@@ -205,7 +205,7 @@ public class AccessModifierDemo
 }
 ```
 
-### Access modifier guidelines:
+### Access modifier guidelines
 
 1. **public**: Use for types and members that form your public API
 2. **internal**: Use for types and members that should be available within your assembly but not externally
@@ -271,7 +271,7 @@ public class PropertyDemo
         get => key switch
         {
             "first" => _data[0],
-            "last" => _data[^1],                               // The “Hat” Operator (^) is used as a prefix to count indexes starting from the end of a list.
+            "last" => _data[^1],   // ^1 is the last element
             _ => throw new ArgumentException("Invalid key")
         };
     }
@@ -282,13 +282,20 @@ public class PropertyDemo
 
 Since .NET 10 a single `.cs` file can be a complete application. Run it with `dotnet run app.cs`, no project file needed. `#:` directives at the top of the file replace the settings you would otherwise put in a `.csproj`, and C# 14 recognizes them as preprocessor directives. When the script outgrows one file, `dotnet project convert app.cs` turns it into a regular project.
 
+The SDK reads the rest of a `#:` line as the directive's value, so a comment on the same line breaks the build. Put comments on their own line.
+
 ```csharp
 #!/usr/bin/env -S dotnet --
-#:package Spectre.Console@0.49.1          // NuGet package reference (version optional)
-#:sdk Microsoft.NET.Sdk.Web               // Use a different SDK, e.g. for a minimal API
-#:property TargetFramework=net10.0        // Any MSBuild property
-#:property PublishAot=true
-#:project ../Shared/Shared.csproj         // Reference another project
+// NuGet package reference. Without central package management, give a version or @* for the latest.
+#:package Spectre.Console@0.49.1
+// Use a different SDK, for example for a minimal API
+#:sdk Microsoft.NET.Sdk.Web
+// Any MSBuild property
+#:property TargetFramework=net10.0
+// Native AOT publishing is on by default; this turns it off
+#:property PublishAot=false
+// Reference another project
+#:project ../Shared/Shared.csproj
 
 using Spectre.Console;
 
@@ -301,12 +308,15 @@ chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
 dotnet project convert app.cs
 ```
 
-In .NET 11, `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
+`#:include` adds other files to the app, so a script can grow past one file before you convert it. It works in .NET 11 and in the .NET 10 SDK from version 10.0.300. In .NET 11, directive values can be quoted, `#:ref` references another file-based app or library, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
 
 ```csharp
-#:include helpers.cs                      // Another source file (.NET 11)
-#:include ./libs/MyLibrary.dll            // A .dll becomes an assembly reference
-#:property Company="Contoso Tools"        // Quoted value (.NET 11)
+// Another source file
+#:include helpers.cs
+// A .dll becomes an assembly reference (.NET 11)
+#:include ./libs/MyLibrary.dll
+// Quoted value (.NET 11)
+#:property Company="Contoso Tools"
 ```
 
 **Additional resources:**

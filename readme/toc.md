@@ -49,7 +49,7 @@
   - [Lists](#lists)
   - [Dictionary](#dictionary)
   - [HashSet](#hashset)
-  - [Queue and Stack](#queue-and-stack)
+  - [Queue and stack](#queue-and-stack)
   - [LINQ](#linq-language-integrated-query)
 - [Pattern matching](#pattern-matching)
   - [Type patterns](#type-patterns)

@@ -64,7 +64,7 @@ bool equals = string.Equals("abc", "ABC", StringComparison.OrdinalIgnoreCase); /
 int comparison = string.Compare("abc", "ABC", StringComparison.Ordinal); // not equal
 ```
 
-For better performance with repeated string concatenation (as String is immutable type), use `StringBuilder`:
+For better performance with repeated string concatenation (strings are immutable), use `StringBuilder`:
 
 ```csharp
 using System.Text;
@@ -81,6 +81,6 @@ string result = sb.ToString();
 
 - [String class (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.string)
 - [String interpolation (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated)
-- [Raw String literals (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-11.0/raw-string-literal)
+- [Raw String literals (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/raw-string)
 - [String performance best practices](https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-strings)
 

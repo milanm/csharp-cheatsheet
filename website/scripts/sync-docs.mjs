@@ -144,7 +144,7 @@ for (const image of images) {
 const homeImages = `
 ## One-page cheat sheet
 
-The whole language on a single page, for printing or keeping open on a second screen. It covers C# 14 and .NET 10, the current LTS release. [Download the PDF](/one-page/csharp-cheatsheet.pdf) or click the image for the full-size version.
+The whole language on a single page, for printing or keeping open on a second screen. It covers C# 15 and .NET 11. [Download the PDF](/one-page/csharp-cheatsheet.pdf) or click the image for the full-size version.
 
 [![C# one-page cheat sheet](/one-page/csharp-cheatsheet-preview.webp)](/one-page/csharp-cheatsheet.png)
 

@@ -41,9 +41,11 @@ export default defineConfig({
       ],
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ["./src/styles/brand.css"],
-      // Long comments in the snippets wrap instead of scrolling sideways.
+      // Code lines don't wrap. A wrapped line pushes its trailing comment onto the next
+      // line, where it reads as a comment on the next statement. Long lines scroll inside
+      // the code block instead; the page itself stays within the screen width.
       expressiveCode: {
-        defaultProps: { wrap: true, preserveIndent: true },
+        defaultProps: { wrap: false },
         // No colored rule on top of the active tab: flat tabs, divided by lines.
         styleOverrides: { frames: { editorActiveTabIndicatorTopColor: "transparent" } },
       },

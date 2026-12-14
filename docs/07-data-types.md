@@ -81,9 +81,9 @@ Since C# 10, structs can have field and property initializers and an explicit pa
 // Basic struct definition
 public struct Point
 {
-    // Fields
-    public double X { get; set; }
-    public double Y { get; set; }
+    // Properties, init-only so the struct stays immutable
+    public double X { get; init; }
+    public double Y { get; init; }
     
     // Constructor
     public Point(double x, double y)

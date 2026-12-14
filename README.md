@@ -48,9 +48,9 @@ The whole language on a single page, for printing or keeping open on a second sc
 
 [![C# one-page cheat sheet](one-page/csharp-cheatsheet.png)](one-page/csharp-cheatsheet.png)
 
-The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-cheatsheet.html) with [one-page/render.py](one-page/render.py). It covers C# 14 and .NET 10, the current LTS release. The sections below cover everything, including C# 15.
+The sheet is generated from [one-page/csharp-cheatsheet.html](one-page/csharp-cheatsheet.html) with [one-page/render.py](one-page/render.py). It covers C# 15 and .NET 11. The sections below explain each topic in more detail.
 
-The image below show an **overview of the C# language features and concepts** covered in this cheat sheet:
+The image below shows an **overview of the C# language features and concepts** covered in this cheat sheet:
 
 ![C# Mind map](csharp-mindmap.png)
 
@@ -115,7 +115,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Lists](#lists)
   - [Dictionary](#dictionary)
   - [HashSet](#hashset)
-  - [Queue and Stack](#queue-and-stack)
+  - [Queue and stack](#queue-and-stack)
   - [LINQ](#linq-language-integrated-query)
 - [Pattern matching](#pattern-matching)
   - [Type patterns](#type-patterns)
@@ -254,7 +254,7 @@ bool equals = string.Equals("abc", "ABC", StringComparison.OrdinalIgnoreCase); /
 int comparison = string.Compare("abc", "ABC", StringComparison.Ordinal); // not equal
 ```
 
-For better performance with repeated string concatenation (as String is immutable type), use `StringBuilder`:
+For better performance with repeated string concatenation (strings are immutable), use `StringBuilder`:
 
 ```csharp
 using System.Text;
@@ -271,7 +271,7 @@ string result = sb.ToString();
 
 - [String class (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/api/system.string)
 - [String interpolation (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated)
-- [Raw String literals (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-11.0/raw-string-literal)
+- [Raw String literals (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/raw-string)
 - [String performance best practices](https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-strings)
 
 <div id="basic-types-and-literals"></div>
@@ -283,6 +283,11 @@ C# is a strongly-typed language with a comprehensive type system that forms the 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
 ```csharp
+// Alias any type, including tuples and nullable types (C# 12+, at file top)
+using intptr = nint;               // Native-sized integer
+using uintptr = nuint;             // Unsigned native-sized integer
+using Point = (int X, int Y);      // Tuple alias
+
 // Integer types
 byte byteValue = 255;                // 8-bit unsigned integer (0 to 255)
 sbyte sbyteValue = -128;             // 8-bit signed integer (-128 to 127)
@@ -331,11 +336,6 @@ int defaultInt = default;            // 0
 bool defaultBool = default;          // false
 string defaultString = default;      // null
 DateTime defaultDateTime = default;  // 0001-01-01 00:00:00
-
-// Alias any type, including tuples and nullable types (C# 12+, at file top)
-using intptr = nint;               // Native-sized integer
-using uintptr = nuint;             // Unsigned native-sized integer
-using Point = (int X, int Y);      // Tuple alias
 
 // nameof with unbound generic types (C# 14+)
 string listName = nameof(List<>);            // "List"
@@ -815,7 +815,7 @@ public IEnumerable<T> Where<T>(IEnumerable<T> source, Func<T, bool> predicate)
 }
 ```
 
-### Benefits of yield:
+### Benefits of yield
 
 1. **Lazy evaluation**: Results are computed only when needed
 2. **Memory efficiency**: No need to build the entire collection at once
@@ -1251,9 +1251,9 @@ Since C# 10, structs can have field and property initializers and an explicit pa
 // Basic struct definition
 public struct Point
 {
-    // Fields
-    public double X { get; set; }
-    public double Y { get; set; }
+    // Properties, init-only so the struct stays immutable
+    public double X { get; init; }
+    public double Y { get; init; }
     
     // Constructor
     public Point(double x, double y)
@@ -1692,8 +1692,9 @@ public class Person(string name, int age)
     public string Name { get; } = name;
     public int Age { get; } = age;
     
-    // Can use constructor parameters directly in methods
-    public virtual string Introduce() => $"My name is {name} and I'm {age} years old";
+    // Use the properties here. Reading 'name' in a method would store it
+    // a second time, in a hidden field (warning CS9124).
+    public virtual string Introduce() => $"My name is {Name} and I'm {Age} years old";
     
     // Can still have additional constructors
     public Person(string name) : this(name, 0)
@@ -1707,8 +1708,8 @@ public class Employee(string name, int age, string department) : Person(name, ag
 {
     public string Department { get; } = department;
     
-    // Using base constructor parameters
-    public override string Introduce() => $"{base.Introduce()} working in {department}";
+    // Extends the base version
+    public override string Introduce() => $"{base.Introduce()} working in {Department}";
 }
 
 // Usage
@@ -1937,10 +1938,10 @@ When designing class hierarchies, consider these guidelines:
 
 **Additional resources:**
 
-- [Classes and objects (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/classes-and-objects)
+- [Classes and objects (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)
 - [Inheritance (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance)
 - [Abstract classes and methods (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/abstract)
-- [Primary constructors (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-12.0/primary-constructors)
+- [Primary constructors (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/tutorials/primary-constructors)
 - [Operator overloading (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading)
 - [C# object-oriented programming best practices (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/object-oriented-programming)
 
@@ -1951,7 +1952,7 @@ When designing class hierarchies, consider these guidelines:
 
 Collections in C# provide powerful ways to store, manage, and manipulate groups of related objects. The .NET framework offers various collection types optimized for different scenarios, from simple arrays to complex specialized collections. Choosing the right collection type is essential for writing efficient and maintainable code.
 
-## Collection Expressions (C# 12+)
+## Collection expressions (C# 12+)
 
 Collection expressions are a concise way to initialize collections, introduced in C# 12. They provide a unified syntax for creating and initializing different collection types.
 
@@ -1966,8 +1967,8 @@ IEnumerable<int> sequence = [1, 2, 3];             // Interfaces work too
 int[] empty = [];                                  // Empty collection
 
 // Any type with a collection initializer (Add method) or a [CollectionBuilder] attribute works.
-// Dictionaries are not a target yet: the key => value form is still a proposal, so use
-// a collection initializer for Dictionary<TKey, TValue>.
+// A Dictionary<TKey, TValue> takes only an empty []. The [key: value] form
+// (dictionary expressions) is still a proposal, so use a collection initializer.
 
 // Spread operator - combining collections
 int[] moreNumbers = [0, .. numbers, 6];     // [0, 1, 2, 3, 4, 5, 6]
@@ -2214,7 +2215,7 @@ bool isSubset = setA.IsSubsetOf(setB);
 bool isSuperset = setA.IsSupersetOf(setB);
 ```
 
-## Queue and Stack
+## Queue and stack
 
 Queues (FIFO - first in, first out) and Stacks (LIFO - last in, first out) are specialized collections that support specific access patterns common in many algorithms and data processing scenarios.
 
@@ -2626,7 +2627,7 @@ finally
 }
 ```
 
-## When to use different Exception approaches
+## When to use different exception approaches
 
 1. **Specific vs. general Exception catching**:
    - Catch specific exceptions when you can handle them in a meaningful way
@@ -2646,7 +2647,7 @@ finally
    - Reserve exception handling for truly exceptional conditions, not for normal control flow
    - Consider validation before operations that might throw exceptions
 
-## Throwing Exceptions
+## Throwing exceptions
 
 Throwing exceptions should be done deliberately and with consideration for the calling code. This includes choosing appropriate exception types, providing meaningful messages, and including relevant context.
 
@@ -2690,7 +2691,7 @@ catch (Exception ex)
 }
 ```
 
-## Guidelines for Exception types:
+## Guidelines for exception types
 
 1. **System.ArgumentException**: Use when a method argument is invalid
 2. **System.ArgumentNullException**: Use when an argument is unexpectedly null
@@ -2701,7 +2702,7 @@ catch (Exception ex)
 7. **System.FormatException**: Use when string format is incorrect for the expected type
 8. **Custom exceptions**: Create when built-in exceptions don't appropriately describe your error
 
-## Custom Exceptions
+## Custom exceptions
 
 Custom exceptions allow you to create domain-specific error types that provide more meaningful context about what went wrong in your application. They should be created when built-in exception types don't adequately capture the specific error condition.
 
@@ -2754,11 +2755,11 @@ Exception handling has performance implications that should be considered in you
 - [Best practices for Exceptions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions)
 - [Creating and throwing Exceptions (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/exceptions/how-to-create-user-defined-exceptions)
 - [IDisposable pattern (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose)
-- [Exception handling in async code (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/exception-handling-task-asynchronous-pattern)
+- [Exception handling with tasks (Microsoft Docs)](https://learn.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library)
 
 <div id="asynchronous-programming"></div>
 
-# Asynchronous Programming
+# Asynchronous programming
 
 Asynchronous programming in C# allows you to write non-blocking code that can improve responsiveness and throughput, particularly in I/O-bound and network operations. Modern C# provides elegant syntax with async/await that makes asynchronous code almost as straightforward to write as synchronous code, while maintaining the performance benefits.
 
@@ -2817,7 +2818,7 @@ public async void Button_Click(object sender, EventArgs e)
 }
 ```
 
-## Guidelines for async methods:
+## Guidelines for async methods
 
 1. **Naming convention**: Append "Async" to method names that return Task or Task<T>
 2. **Return types**:
@@ -2837,9 +2838,11 @@ public Task<int> CalculateAsync(int a, int b)
 {
     return Task.Run(() =>
     {
-        // Simulate CPU-bound work
-        Thread.Sleep(1000);
-        return a + b;
+        // CPU-bound work runs on a thread-pool thread
+        long sum = 0;
+        for (int i = 0; i < 100_000_000; i++)
+            sum += i % (a + b + 1);
+        return (int)(sum % 1000);
     });
 }
 
@@ -2905,7 +2908,7 @@ public async Task ExceptionHandlingExampleAsync()
     {
         // Multiple awaits in one try block
         string data = await DownloadDataAsync("https://example.com/api/data");
-        int result = await ProcessDataAsync(data);
+        int result = await ParseDataAsync(data);
         await SaveResultAsync(result);
     }
     catch (HttpRequestException ex)
@@ -2913,7 +2916,7 @@ public async Task ExceptionHandlingExampleAsync()
         // Handle network-related exceptions
         Console.WriteLine($"Network error: {ex.Message}");
     }
-    catch (JsonException ex)
+    catch (JsonException ex)   // using System.Text.Json;
     {
         // Handle JSON parsing exceptions
         Console.WriteLine($"Invalid data format: {ex.Message}");
@@ -2961,7 +2964,7 @@ public async Task HandleMultipleExceptionsAsync()
 }
 ```
 
-## Async exception handling best practices:
+## Async exception handling best practices
 
 1. Always handle exceptions in async methods, especially in async void methods
 2. Be aware that `Task.WhenAll` throws only the first exception; check all tasks for exceptions
@@ -3049,7 +3052,7 @@ private async Task<int> GetValueSlowlyAsync()
 
 // Async streams with IAsyncEnumerable
 public async IAsyncEnumerable<string> GetDataStreamAsync(
-    [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    [EnumeratorCancellation] CancellationToken cancellationToken = default)   // using System.Runtime.CompilerServices;
 {
     for (int i = 0; i < 10; i++)
     {
@@ -3120,7 +3123,7 @@ public class Customer
 }
 ```
 
-### Namespace organization best practices:
+### Namespace organization best practices
 
 1. Structure namespaces to reflect logical organization, not folder structure
 2. Consider using a company or project name as the top-level namespace
@@ -3158,7 +3161,7 @@ using RGB = (byte Red, byte Green, byte Blue);
 
 ```
 
-### Using directives best practices:
+### Using directives best practices
 
 1. Place `using` directives at the top of the file, outside of namespace declarations
 2. Order `using` directives alphabetically, with System namespaces first
@@ -3296,7 +3299,7 @@ public class AccessModifierDemo
 }
 ```
 
-### Access modifier guidelines:
+### Access modifier guidelines
 
 1. **public**: Use for types and members that form your public API
 2. **internal**: Use for types and members that should be available within your assembly but not externally
@@ -3362,7 +3365,7 @@ public class PropertyDemo
         get => key switch
         {
             "first" => _data[0],
-            "last" => _data[^1],                               // The “Hat” Operator (^) is used as a prefix to count indexes starting from the end of a list.
+            "last" => _data[^1],   // ^1 is the last element
             _ => throw new ArgumentException("Invalid key")
         };
     }
@@ -3373,13 +3376,20 @@ public class PropertyDemo
 
 Since .NET 10 a single `.cs` file can be a complete application. Run it with `dotnet run app.cs`, no project file needed. `#:` directives at the top of the file replace the settings you would otherwise put in a `.csproj`, and C# 14 recognizes them as preprocessor directives. When the script outgrows one file, `dotnet project convert app.cs` turns it into a regular project.
 
+The SDK reads the rest of a `#:` line as the directive's value, so a comment on the same line breaks the build. Put comments on their own line.
+
 ```csharp
 #!/usr/bin/env -S dotnet --
-#:package Spectre.Console@0.49.1          // NuGet package reference (version optional)
-#:sdk Microsoft.NET.Sdk.Web               // Use a different SDK, e.g. for a minimal API
-#:property TargetFramework=net10.0        // Any MSBuild property
-#:property PublishAot=true
-#:project ../Shared/Shared.csproj         // Reference another project
+// NuGet package reference. Without central package management, give a version or @* for the latest.
+#:package Spectre.Console@0.49.1
+// Use a different SDK, for example for a minimal API
+#:sdk Microsoft.NET.Sdk.Web
+// Any MSBuild property
+#:property TargetFramework=net10.0
+// Native AOT publishing is on by default; this turns it off
+#:property PublishAot=false
+// Reference another project
+#:project ../Shared/Shared.csproj
 
 using Spectre.Console;
 
@@ -3392,12 +3402,15 @@ chmod +x app.cs && ./app.cs  # Run directly on Linux/macOS via the shebang line
 dotnet project convert app.cs
 ```
 
-In .NET 11, `#:include` adds other files to the app, so a script can grow past one file before you convert it. Directive values can be quoted, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
+`#:include` adds other files to the app, so a script can grow past one file before you convert it. It works in .NET 11 and in the .NET 10 SDK from version 10.0.300. In .NET 11, directive values can be quoted, `#:ref` references another file-based app or library, and `#:package`, `#:project`, and `#:ref` accept extra `Name=Value` metadata.
 
 ```csharp
-#:include helpers.cs                      // Another source file (.NET 11)
-#:include ./libs/MyLibrary.dll            // A .dll becomes an assembly reference
-#:property Company="Contoso Tools"        // Quoted value (.NET 11)
+// Another source file
+#:include helpers.cs
+// A .dll becomes an assembly reference (.NET 11)
+#:include ./libs/MyLibrary.dll
+// Quoted value (.NET 11)
+#:property Company="Contoso Tools"
 ```
 
 **Additional resources:**
