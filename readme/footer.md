@@ -16,4 +16,4 @@ If you think the cheatsheet can be improved, please open a PR with any updates a
 
 ## Author
 
-[Dr. Milan Milanović](https://milan.milanovic.org) -  CTO at [3MD](https://3mdinc.com) and Microsoft MVP for Developer Technologies.
+[Dr. Milan Milanović](https://milan.milanovic.org) -  CTO at [Trucking Hub](https://www.truckinghub.com/) and Microsoft MVP for Developer Technologies.

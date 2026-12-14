@@ -9,11 +9,13 @@
 //   - links to other files in docs/, such as (../11-pattern-matching.md#...), point to their page
 
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import GithubSlugger from "github-slugger";
 import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSections, readTrack, tracks, anchorMap, pagePath, headings, headingText, repoRoot } from "./docs-model.mjs";
+import { seo, site, typescriptPairs } from "./seo.mjs";
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(siteDir, "src", "content", "docs");
@@ -119,6 +121,79 @@ function homePage(body) {
     .concat("\n");
 }
 
+// Search title, description, social title and structured data for one page.
+function pageMeta(page) {
+  const entry = seo[page.slug];
+  if (!entry) {
+    problems.push(`${page.file}: no title and description in scripts/seo.mjs for "${page.slug}"`);
+    return { description: "", head: "" };
+  }
+  const url = `${site.url}${page.slug ? `${page.slug}/` : ""}`;
+  const author = { "@type": "Person", name: site.author.name, url: site.author.url };
+  const isPartOf = { "@type": "WebSite", name: site.name, url: site.url };
+  const data = [];
+  if (page.isHome) {
+    data.push({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, inLanguage: "en", author, publisher: author });
+    data.push({ "@context": "https://schema.org", "@type": "Person", ...author, jobTitle: "CTO", worksFor: { "@type": "Organization", name: "Trucking Hub", url: "https://www.truckinghub.com/" }, sameAs: site.author.sameAs });
+  } else {
+    const updated = lastUpdated(page);
+    data.push({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: entry.title,
+      description: entry.description,
+      url,
+      inLanguage: "en",
+      ...(updated ? { dateModified: updated } : {}),
+      author,
+      isPartOf,
+    });
+    if (page.track) {
+      const trackIndex = trackPages.find((p) => p.track === page.track && p.slug === page.track);
+      const crumbs = [
+        { name: site.name, url: site.url },
+        { name: trackIndex.title, url: `${site.url}${trackIndex.slug}/` },
+        ...(page.slug === page.track ? [] : [{ name: page.title, url }]),
+      ];
+      data.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+      });
+    }
+  }
+  const tags = [
+    `  - tag: title\n    content: ${JSON.stringify(entry.title)}`,
+    `  - tag: meta\n    attrs:\n      property: og:title\n      content: ${JSON.stringify(entry.title)}`,
+    ...(page.isHome ? [`  - tag: meta\n    attrs:\n      property: og:type\n      content: website`] : []),
+    ...data.map((d) => `  - tag: script\n    attrs:\n      type: application/ld+json\n    content: ${JSON.stringify(JSON.stringify(d))}`),
+  ];
+  return { description: entry.description, head: `head:\n${tags.join("\n")}\n` };
+}
+
+// Date of the last commit that changed the page's file in docs/. A shallow clone
+// (Netlify can build from one) would give every page the same date, so fetch the
+// history first. Without git, pages show no date.
+let history = null;
+function lastUpdated(page) {
+  if (history === null) {
+    try {
+      const shallow = execFileSync("git", ["-C", repoRoot, "rev-parse", "--is-shallow-repository"], { encoding: "utf8" }).trim();
+      if (shallow === "true") execFileSync("git", ["-C", repoRoot, "fetch", "--unshallow", "--quiet"], { stdio: "ignore" });
+      history = true;
+    } catch {
+      history = false;
+    }
+  }
+  if (!history) return null;
+  try {
+    const date = execFileSync("git", ["-C", repoRoot, "log", "-1", "--format=%cI", "--", `docs/${page.file}`], { encoding: "utf8" }).trim();
+    return date || null;
+  } catch {
+    return null;
+  }
+}
+
 const linkList = (pages) => pages.map((p) => `- [${p.title}](${pagePath(p.slug)})`).join("\n");
 
 rmSync(outDir, { recursive: true, force: true });
@@ -132,27 +207,35 @@ const images = [
   { from: "one-page/csharp-cheatsheet.pdf" },
   { from: "csharp-mindmap.png", preview: "csharp-mindmap-preview.webp" },
 ];
+const previewSize = {};
 for (const image of images) {
   const target = join(publicDir, image.from);
   mkdirSync(dirname(target), { recursive: true });
   copyFileSync(join(repoRoot, image.from), target);
   if (image.preview) {
-    await sharp(join(repoRoot, image.from)).resize({ width: 1200 }).webp({ quality: 82 }).toFile(join(publicDir, image.preview));
+    const info = await sharp(join(repoRoot, image.from)).resize({ width: 1200 }).webp({ quality: 74 }).toFile(join(publicDir, image.preview));
+    previewSize[image.preview] = info;
   }
 }
+
+// A preview image with its size set, so the page does not jump while it loads.
+const preview = (file, alt, full) => {
+  const { width, height } = previewSize[file];
+  return `<a href="/${full}"><img src="/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"></a>`;
+};
 
 const homeImages = `
 ## One-page cheat sheet
 
 The whole language on a single page, for printing or keeping open on a second screen. It covers C# 15 and .NET 11. [Download the PDF](/one-page/csharp-cheatsheet.pdf) or click the image for the full-size version.
 
-[![C# one-page cheat sheet](/one-page/csharp-cheatsheet-preview.webp)](/one-page/csharp-cheatsheet.png)
+${preview("one-page/csharp-cheatsheet-preview.webp", "C# one-page cheat sheet", "one-page/csharp-cheatsheet.png")}
 
 ## Mind map
 
 An overview of the C# language features and concepts covered in this cheat sheet.
 
-[![C# mind map](/csharp-mindmap-preview.webp)](/csharp-mindmap.png)
+${preview("csharp-mindmap-preview.webp", "C# mind map", "csharp-mindmap.png")}
 `;
 
 for (const page of allPages) {
@@ -160,19 +243,18 @@ for (const page of allPages) {
   let body = pageBody(page);
 
   if (page.isHome) {
+    const homeMeta = pageMeta(page);
     body = homePage(body);
     writeFileSync(
       join(outDir, "index.md"),
       frontmatter(
         {
           title: "C# Cheat Sheet",
-          description:
-            "A quick reference for modern C#, through C# 15 and .NET 11. Every example that needs a specific language or runtime version is labeled.",
+          description: homeMeta.description,
           editUrl,
           tableOfContents: false,
         },
-        // The page title equals the site title, so set the browser tab text directly.
-        'head:\n  - tag: title\n    content: "C# Cheat Sheet: modern C# through C# 15 and .NET 11"\n',
+        homeMeta.head,
       ) + body,
     );
     continue;
@@ -193,23 +275,40 @@ for (const page of allPages) {
     }
   }
   mkdirSync(dirname(outFile), { recursive: true });
-  const subheadings = headings(page.source).slice(1, 4).map((h) => h.text.replace(/`/g, "")).join(", ");
-  const description = page.track
-    ? `${page.title}: TypeScript and C# side by side.`
-    : `C# cheat sheet: ${page.title.toLowerCase()}${subheadings ? ` (${subheadings})` : ""}.`;
+  // A C# page links to the TypeScript page on the same topic.
+  const pair = typescriptPairs[page.slug];
+  if (pair) {
+    const target = trackPages.find((p) => p.slug === pair);
+    if (!target) problems.push(`scripts/seo.mjs: typescriptPairs names a missing page: ${pair}`);
+    else body = `${body.trimEnd()}\n\nKnow TypeScript? See [${target.title}](${pagePath(target.slug)}), with TypeScript and C# side by side.\n`;
+  }
+  const meta = pageMeta(page);
+  const updated = lastUpdated(page);
   writeFileSync(
     outFile,
-    frontmatter({
-      title: page.title,
-      description,
-      editUrl,
-      // The track index sits under a group with the same name, so call it Overview.
-      sidebar: isTrackIndex ? { order: page.order, label: "Overview" } : { order: page.order },
-      // Track pages show code side by side, so they use the full width.
-      ...(page.track ? { tableOfContents: false } : {}),
-    }) + body,
+    frontmatter(
+      {
+        title: page.title,
+        description: meta.description,
+        editUrl,
+        // The track index sits under a group with the same name, so call it Overview.
+        sidebar: isTrackIndex ? { order: page.order, label: "Overview" } : { order: page.order },
+        // Track pages show code side by side, so they use the full width.
+        ...(page.track ? { tableOfContents: false } : {}),
+      },
+      (updated ? `lastUpdated: ${updated}\n` : "") + meta.head,
+    ) + body,
   );
 }
+
+// The 404 page: no index, and the topic list so a visitor from an old link can go on.
+writeFileSync(
+  join(outDir, "404.md"),
+  frontmatter(
+    { title: "Page not found", editUrl: false, tableOfContents: false, pagefind: false },
+    'head:\n  - tag: meta\n    attrs:\n      name: robots\n      content: noindex\n',
+  ) + `This page does not exist. Search with the bar at the top, or pick a topic below.\n\n${topicsBlock()}`,
+);
 
 if (problems.length) {
   console.error(problems.join("\n"));

@@ -18,6 +18,8 @@ export default defineConfig({
         alt: "Tech World With Milan",
       },
       favicon: "/favicon.png",
+      // Adds the author line and the newsletter link under every page.
+      components: { Footer: "./src/components/Footer.astro" },
       // Social share card. Source: og/card.html, rendered to public/og/csharp-cheatsheet.png.
       head: [
         { tag: "meta", attrs: { property: "og:image", content: "https://csharpcheatsheet.dev/og/csharp-cheatsheet.png" } },
@@ -25,6 +27,8 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
         { tag: "meta", attrs: { property: "og:image:alt", content: "C# Cheat Sheet: C# 15 and .NET 11, at csharpcheatsheet.dev" } },
         { tag: "meta", attrs: { name: "twitter:image", content: "https://csharpcheatsheet.dev/og/csharp-cheatsheet.png" } },
+        { tag: "meta", attrs: { name: "twitter:creator", content: "@milan_milanovic" } },
+        { tag: "meta", attrs: { name: "author", content: "Milan Milanović" } },
       ],
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/milanm/csharp-cheatsheet" },

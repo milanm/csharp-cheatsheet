@@ -1,0 +1,151 @@
+// Search titles and descriptions for every page, keyed by page slug ("" is the home page).
+// The page heading (h1) and the sidebar label stay short; these texts only go into
+// <title>, the meta description and the social cards. They live here and not in docs/,
+// because frontmatter in docs/ would end up in the README.
+//
+// Keep titles under about 60 characters and descriptions between 140 and 160.
+// The build fails when a page has no entry, so a new page can't ship without one.
+
+export const site = {
+  name: "C# Cheat Sheet",
+  url: "https://csharpcheatsheet.dev/",
+  author: {
+    name: "Milan Milanović",
+    url: "https://milan.milanovic.org",
+    sameAs: [
+      "https://github.com/milanm",
+      "https://www.linkedin.com/in/milanmilanovic/",
+      "https://x.com/milan_milanovic",
+      "https://bsky.app/profile/milanmilanovic.bsky.social",
+      "https://newsletter.techworld-with-milan.com/",
+    ],
+  },
+};
+
+export const seo = {
+  "": {
+    title: "C# Cheat Sheet: C# 15 and .NET 11 Quick Reference + PDF",
+    description:
+      "Modern C# cheat sheet through C# 15 and .NET 11: syntax, LINQ, async and await, pattern matching and records. Version-labeled examples and a free one-page PDF.",
+  },
+  comments: {
+    title: "C# Comments Cheat Sheet: XML Documentation Comments",
+    description:
+      "C# comment syntax at a glance: single-line, multi-line and XML documentation comments, with <summary>, <param> and <returns> examples for your methods.",
+  },
+  strings: {
+    title: "C# Strings Cheat Sheet: Interpolation and Raw Literals",
+    description:
+      "C# string examples: interpolation, verbatim and raw string literals (C# 11+), UTF-8 literals, the \\e escape (C# 13), common string methods and StringBuilder.",
+  },
+  "basic-types-and-literals": {
+    title: "C# Basic Types and Literals Cheat Sheet",
+    description:
+      "C# built-in types and literals: int, long, double, decimal, bool, char, DateTime, nullable types, default values, const vs readonly, init and required.",
+  },
+  statements: {
+    title: "C# Statements Cheat Sheet: if, switch, Loops, using, yield",
+    description:
+      "C# control flow at a glance: if/else, switch, for, foreach, while, labeled break (C# 15), lock with System.Threading.Lock, using, unsafe code and yield.",
+  },
+  "methods-and-functions": {
+    title: "C# Methods Cheat Sheet: Parameters, Lambdas, Extensions",
+    description:
+      "C# methods: expression-bodied members, ref, out, in and params, local functions, extension methods and C# 14 extension members, lambdas and overloading.",
+  },
+  "delegates-and-events": {
+    title: "C# Delegates and Events Cheat Sheet with Examples",
+    description:
+      "C# delegates and events with short examples: custom delegate types, multicast delegates, += and -=, EventHandler, and raising events safely with ?.Invoke.",
+  },
+  "data-types": {
+    title: "C# Data Types: Classes, Structs, Records, Enums, Tuples",
+    description:
+      "C# data types side by side: classes and structs, records and record structs, interfaces, enums, tuples and nullable types, with version labels up to C# 15.",
+  },
+  generics: {
+    title: "C# Generics Cheat Sheet: Constraints and Generic Math",
+    description:
+      "C# generics with examples: generic classes and methods, where constraints (class, struct, new(), notnull, unmanaged), static abstract members and generic math.",
+  },
+  "classes-and-inheritance": {
+    title: "C# Classes and Inheritance Cheat Sheet",
+    description:
+      "C# classes and inheritance: constructors, primary constructors (C# 12), abstract and sealed classes, virtual and override, polymorphism, operator overloading.",
+  },
+  collections: {
+    title: "C# Collections and LINQ Cheat Sheet: List, Dictionary",
+    description:
+      "C# collections and LINQ: collection expressions, arrays, spans, ranges, List, Dictionary, HashSet, Queue, Stack and LINQ, with new operators up to .NET 11.",
+  },
+  "pattern-matching": {
+    title: "C# Pattern Matching Cheat Sheet: switch, List Patterns",
+    description:
+      "C# pattern matching examples: type, property, tuple, logical and list patterns, discards, switch expressions, plus C# 15 union types and closed hierarchies.",
+  },
+  exceptions: {
+    title: "C# Exceptions Cheat Sheet: try/catch, throw, Filters",
+    description:
+      "C# exception handling: try-catch-finally, exception filters with when, throw vs throw ex, custom exceptions, and performance tips for when to use each one.",
+  },
+  "asynchronous-programming": {
+    title: "C# Async/Await Cheat Sheet: Task, ValueTask, Cancellation",
+    description:
+      "C# async and await at a glance: Task and Task<T>, async guidelines, exception handling, CancellationToken, Task.WhenAll, ValueTask and async streams.",
+  },
+  "code-organization": {
+    title: "C# Code Organization: Namespaces, Access Modifiers",
+    description:
+      "C# code organization: file-scoped namespaces, global using, file-local types, partial classes, access modifiers, the field keyword (C# 14) and file-based apps.",
+  },
+  "whats-new-in-c-14-and-c-15": {
+    title: "What's New in C# 14 and C# 15: Feature Cheat Sheet",
+    description:
+      "Every new feature in C# 14 (.NET 10) and C# 15 (.NET 11) in two tables: extension members, the field keyword, union types and closed hierarchies, with examples.",
+  },
+  typescript: {
+    title: "C# for TypeScript Developers: Side-by-Side Cheat Sheet",
+    description:
+      "Learn C# from TypeScript: the main differences and a quick map from TS to C#, from Promise to Task, map and filter to LINQ, and npm to NuGet, side by side.",
+  },
+  "typescript/types-and-variables": {
+    title: "TypeScript vs C#: Types, Variables, Interfaces, Records",
+    description:
+      "TypeScript and C# side by side: let and const vs var, number vs int, double and decimal, template strings, interfaces vs records, any and unknown, and enums.",
+  },
+  "typescript/null-and-undefined": {
+    title: "TypeScript vs C#: null, undefined and Nullable Types",
+    description:
+      "How C# handles null, for TypeScript developers: nullable reference types, ?. and ??, no truthiness, optional properties and parameters, and default values.",
+  },
+  "typescript/unions-and-narrowing": {
+    title: "TypeScript vs C#: Union Types and Narrowing (C# 15)",
+    description:
+      "TypeScript discriminated unions in C#: C# 15 union types, closed hierarchies, exhaustive switch, narrowing with patterns, string literal types and Result types.",
+  },
+  "typescript/async-and-await": {
+    title: "TypeScript vs C#: Promise vs Task, async and await",
+    description:
+      "Async in TypeScript and C# side by side: Promise vs Task, Promise.all vs Task.WhenAll, AbortController vs CancellationToken, for await vs await foreach.",
+  },
+  "typescript/arrays-and-linq": {
+    title: "TypeScript vs C#: Array Methods vs LINQ (map, filter)",
+    description:
+      "TypeScript array methods mapped to C# LINQ: map, filter and reduce vs Select, Where and Aggregate, grouping, Map and Set vs Dictionary and HashSet, spread.",
+  },
+  "typescript/modules-and-packages": {
+    title: "TypeScript vs C#: Modules, npm vs NuGet, tsconfig",
+    description:
+      "For TypeScript developers: imports vs namespaces, npm and package.json vs NuGet and .csproj, tsconfig vs project settings, and one-file scripts with dotnet run.",
+  },
+};
+
+// C# pages and the TypeScript page on the same topic link to each other.
+export const typescriptPairs = {
+  "pattern-matching": "typescript/unions-and-narrowing",
+  "asynchronous-programming": "typescript/async-and-await",
+  collections: "typescript/arrays-and-linq",
+  "data-types": "typescript/types-and-variables",
+  "basic-types-and-literals": "typescript/types-and-variables",
+  "code-organization": "typescript/modules-and-packages",
+};

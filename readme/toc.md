@@ -34,7 +34,7 @@
   - [Generic methods](#generic-methods)
   - [Constraints](#constraints)
   - [Static abstract members and generic math](#static-abstract-members-and-generic-math-c-11)
-- [Classes](#classes-and-inheritance)
+- [Classes and inheritance](#classes-and-inheritance)
   - [Constructors and initialization](#constructors-and-initialization)
   - [Primary constructors](#primary-constructors-c-12)
   - [Inheritance](#inheritance)

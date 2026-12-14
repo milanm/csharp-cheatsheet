@@ -1,0 +1,29 @@
+---
+// Starlight's footer (edit link, last updated, previous and next) plus who wrote the
+// cheat sheet and where to read more. Wired up in astro.config.mjs under components.
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default><slot /></Default>
+<div class="author">
+  <p>
+    Written by <a href="https://milan.milanovic.org">Dr. Milan Milanović</a>, CTO at
+    <a href="https://www.truckinghub.com/">Trucking Hub</a> and Microsoft MVP for Developer Technologies.
+  </p>
+  <p>
+    If you want to learn more about C# and .NET technologies, be sure to subscribe to
+    <a href="https://newsletter.techworld-with-milan.com/">my newsletter</a>.
+  </p>
+</div>
+
+<style>
+  .author {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-2);
+  }
+  .author p + p {
+    margin-top: 0.5rem;
+  }
+</style>

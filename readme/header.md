@@ -18,3 +18,5 @@ If you want to learn more about C# and .NET technologies, be sure to subscribe t
 
 Read this cheat sheet as a website, with search and dark mode, at **[csharpcheatsheet.dev](https://csharpcheatsheet.dev)**.
 
+Know TypeScript? The website also has **[C# for TypeScript developers](https://csharpcheatsheet.dev/typescript/)**, with TypeScript and C# side by side.
+

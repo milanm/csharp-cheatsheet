@@ -1,6 +1,6 @@
 <div id="classes-and-inheritance"></div>
 
-# Classes 
+# Classes and inheritance
 
 **Classes** are the foundation of object-oriented programming in C#, serving as blueprints for creating objects that encapsulate data and behavior. 
 

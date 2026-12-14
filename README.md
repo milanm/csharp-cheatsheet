@@ -19,6 +19,8 @@ If you want to learn more about C# and .NET technologies, be sure to subscribe t
 
 Read this cheat sheet as a website, with search and dark mode, at **[csharpcheatsheet.dev](https://csharpcheatsheet.dev)**.
 
+Know TypeScript? The website also has **[C# for TypeScript developers](https://csharpcheatsheet.dev/typescript/)**, with TypeScript and C# side by side.
+
 ## Introduction
 
 This C# cheat sheet is a quick reference for C# developers at all skill levels. It covers the core language features, modern patterns, and best practices as of 2026.
@@ -100,7 +102,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Generic methods](#generic-methods)
   - [Constraints](#constraints)
   - [Static abstract members and generic math](#static-abstract-members-and-generic-math-c-11)
-- [Classes](#classes-and-inheritance)
+- [Classes and inheritance](#classes-and-inheritance)
   - [Constructors and initialization](#constructors-and-initialization)
   - [Primary constructors](#primary-constructors-c-12)
   - [Inheritance](#inheritance)
@@ -156,6 +158,8 @@ If you like or are using this project to learn or start your solution, please gi
 
 # Comments
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/comments/)
+
 Comments in C# provide ways to document your code, explain complex logic, and temporarily disable code during development. C# supports three types of comments: single-line, multi-line, and XML documentation comments. Good commenting practices are essential for code maintainability, especially in team environments.
 
 ```csharp
@@ -191,6 +195,8 @@ public int Add(int a, int b) => a + b;
 <div id="strings"></div>
 
 # Strings
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/strings/)
 
 Strings in C# are immutable sequences of Unicode characters represented by the `string` type (an alias for `System.String`). C# offers a rich set of string manipulation features, from basic concatenation to advanced interpolation and raw string literals. The language has evolved significantly to make string handling more intuitive and efficient.
 
@@ -277,6 +283,8 @@ string result = sb.ToString();
 <div id="basic-types-and-literals"></div>
 
 # Basic types and literals
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/basic-types-and-literals/)
 
 C# is a strongly-typed language with a comprehensive type system that forms the foundation of all C# programs. Understanding these basic types is essential for writing efficient and type-safe code. 
 
@@ -381,6 +389,8 @@ public required string Name { get; init; }
 <div id="statements"></div>
 
 # Statements
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/statements/)
 
 Statements are the building blocks of C# code execution, controlling the flow of your program and dictating how operations are carried out. Understanding these core language constructs is essential for effective C# programming.
 
@@ -837,6 +847,8 @@ public IEnumerable<T> Where<T>(IEnumerable<T> source, Func<T, bool> predicate)
 
 # Methods and functions
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/methods-and-functions/)
+
 Methods are the fundamental building blocks of C# programs that encapsulate behavior and logic. They provide a way to organize code into reusable units, improving maintainability and readability. 
 
 C# offers various ways to define methods with different parameter types, return values, and syntax options to accommodate different programming styles and needs.
@@ -1131,6 +1143,8 @@ public void Display(int value, string format)
 
 # Delegates and events
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/delegates-and-events/)
+
 **Delegates** are type-safe pointers to methods, enabling flexible method invocation. They are often used for callbacks, event handling, and implementing the observer pattern. Delegates can point to static or instance methods and can be multicast (pointing to multiple methods).
 
 ```csharp
@@ -1171,6 +1185,8 @@ button.Clicked += (sender, args) => Console.WriteLine("Clicked!");
 <div id="data-types"></div>
 
 # Data types
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/data-types/)
 
 C# supports a variety of composite data types to organize and represent data.
 
@@ -1528,6 +1544,8 @@ nullableString ??= "Default";
 
 # Generics
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/generics/)
+
 Generics let you define type-safe, reusable classes, methods, and interfaces. They improve code reuse, type safety, and performance by avoiding boxing/unboxing overhead.
 
 ## Generic classes
@@ -1621,7 +1639,9 @@ public interface IShape<TSelf> where TSelf : IShape<TSelf>
 
 <div id="classes-and-inheritance"></div>
 
-# Classes 
+# Classes and inheritance
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/classes-and-inheritance/)
 
 **Classes** are the foundation of object-oriented programming in C#, serving as blueprints for creating objects that encapsulate data and behavior. 
 
@@ -1949,6 +1969,8 @@ When designing class hierarchies, consider these guidelines:
 <div id="collections"></div>
 
 # Collections
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/collections/)
 
 Collections in C# provide powerful ways to store, manage, and manipulate groups of related objects. The .NET framework offers various collection types optimized for different scenarios, from simple arrays to complex specialized collections. Choosing the right collection type is essential for writing efficient and maintainable code.
 
@@ -2365,6 +2387,8 @@ var uniquePeople = people.Distinct(byName);
 
 # Pattern matching
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/pattern-matching/)
+
 C# supports various pattern matching techniques for more expressive conditional logic.
 
 ## Type patterns
@@ -2576,6 +2600,8 @@ Prefer a `null` arm over `_` or `var`. A catch-all arm hides the warning you wan
 
 # Exceptions
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/exceptions/)
+
 Exception handling is a critical aspect of robust C# applications, which allows you to manage errors and unexpected conditions. Well-designed exception handling balances providing useful feedback to users, maintaining application stability, and preserving valuable diagnostic information for developers.
 
 ## Try-catch-finally
@@ -2760,6 +2786,8 @@ Exception handling has performance implications that should be considered in you
 <div id="asynchronous-programming"></div>
 
 # Asynchronous programming
+
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/asynchronous-programming/)
 
 Asynchronous programming in C# allows you to write non-blocking code that can improve responsiveness and throughput, particularly in I/O-bound and network operations. Modern C# provides elegant syntax with async/await that makes asynchronous code almost as straightforward to write as synchronous code, while maintaining the performance benefits.
 
@@ -3096,6 +3124,8 @@ public async Task ConsumeAsyncStreamAsync()
 
 # Code organization
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/code-organization/)
+
 How you organize your C# code significantly impacts its readability, maintainability, and extensibility. Well-organized code follows consistent patterns, respects separation of concerns, and leverages language features to create clear boundaries between components. 
 
 Modern C# includes numerous features that help enforce good code organization principles.
@@ -3427,6 +3457,8 @@ dotnet project convert app.cs
 
 # What's new in C# 14 and C# 15
 
+[Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/whats-new-in-c-14-and-c-15/)
+
 A quick index of the newest language features, with links to where each one is covered in this sheet.
 
 ## C# 14 (.NET 10, released November 2025)
@@ -3482,4 +3514,4 @@ If you think the cheatsheet can be improved, please open a PR with any updates a
 
 ## Author
 
-[Dr. Milan Milanović](https://milan.milanovic.org) -  CTO at [3MD](https://3mdinc.com) and Microsoft MVP for Developer Technologies.
+[Dr. Milan Milanović](https://milan.milanovic.org) -  CTO at [Trucking Hub](https://www.truckinghub.com/) and Microsoft MVP for Developer Technologies.
