@@ -22,16 +22,23 @@ These pages put the same code in both languages, side by side. Each page covers 
 | `interface User { name: string }` | `record User(string Name);` | [Object shapes](01-types-and-variables.md#object-shapes-interfaces-and-records) |
 | `{ ...user, name: "Ana" }` | `user with { Name = "Ana" }` | [Object shapes](01-types-and-variables.md#object-shapes-interfaces-and-records) |
 | `T \| undefined`, `?.`, `??` | `T?`, `?.`, `??` | [Nullable types](02-null-and-undefined.md#nullable-types) |
-| `"active" \| "blocked"` | `enum Status { Active, Blocked }` | [String literal types](03-unions-and-narrowing.md#string-literal-types) |
-| Discriminated union | `union` type (C# 15) or `closed` record (C# 15) | [Discriminated unions](03-unions-and-narrowing.md#discriminated-unions) |
-| `never` exhaustiveness check | Compiler warning on a non-exhaustive `switch` | [Exhaustiveness checks](03-unions-and-narrowing.md#exhaustiveness-checks) |
-| `Promise<T>` | `Task<T>` | [Async functions](04-async-and-await.md#async-functions) |
-| `Promise.all` / `Promise.race` | `Task.WhenAll` / `Task.WhenAny` | [Running tasks in parallel](04-async-and-await.md#running-tasks-in-parallel) |
-| `AbortController` | `CancellationTokenSource` | [Cancellation](04-async-and-await.md#cancellation-and-timeouts) |
-| `for await (...)` | `await foreach (...)` | [Async streams](04-async-and-await.md#async-streams) |
-| `map` / `filter` / `reduce` | `Select` / `Where` / `Aggregate` | [Method names](05-arrays-and-linq.md#method-names) |
-| `Map` / `Set` | `Dictionary<TKey, TValue>` / `HashSet<T>` | [Map and Set](05-arrays-and-linq.md#map-and-set) |
-| `import { add } from "./math";` | `using MyApp.Utils;` | [Imports and namespaces](06-modules-and-packages.md#imports-and-namespaces) |
-| npm, `package.json` | NuGet, `.csproj` | [Packages](06-modules-and-packages.md#packages) |
-| `"strictNullChecks": true` in `tsconfig.json` | `<Nullable>enable</Nullable>` | [Project settings](06-modules-and-packages.md#project-settings) |
-| `npx tsx script.ts` | `dotnet run script.cs` (.NET 10+) | [One-file scripts](06-modules-and-packages.md#one-file-scripts) |
+| `constructor(public name: string)` | `class User(string name)` (C# 12) | [Classes](03-classes-and-interfaces.md#classes) |
+| `get total()` / `set total(v)` | `public decimal Total { get; set; }` | [Properties and fields](03-classes-and-interfaces.md#properties-and-fields) |
+| Structural `interface` | `interface IShape` that a class names | [Interfaces](03-classes-and-interfaces.md#interfaces) |
+| `T extends { length: number }` | `where T : IHasLength` | [Constraints](04-generics.md#constraints) |
+| `keyof User` | `nameof(User.Name)` | [No keyof](04-generics.md#no-keyof-mapped-or-conditional-types) |
+| `"active" \| "blocked"` | `enum Status { Active, Blocked }` | [String literal types](05-unions-and-narrowing.md#string-literal-types) |
+| Discriminated union | `union` type (C# 15) or `closed` record (C# 15) | [Discriminated unions](05-unions-and-narrowing.md#discriminated-unions) |
+| `never` exhaustiveness check | Compiler warning on a non-exhaustive `switch` | [Exhaustiveness checks](05-unions-and-narrowing.md#exhaustiveness-checks) |
+| `catch (e: unknown)` with `instanceof` | `catch (JsonException e)` | [try, catch and finally](06-errors.md#try-catch-and-finally) |
+| `class MyError extends Error` | `class MyException : Exception` | [Custom errors](06-errors.md#custom-errors) |
+| `Promise<T>` | `Task<T>` | [Async functions](07-async-and-await.md#async-functions) |
+| `Promise.all` / `Promise.race` | `Task.WhenAll` / `Task.WhenAny` | [Running tasks in parallel](07-async-and-await.md#running-tasks-in-parallel) |
+| `AbortController` | `CancellationTokenSource` | [Cancellation](07-async-and-await.md#cancellation-and-timeouts) |
+| `for await (...)` | `await foreach (...)` | [Async streams](07-async-and-await.md#async-streams) |
+| `map` / `filter` / `reduce` | `Select` / `Where` / `Aggregate` | [Method names](08-arrays-and-linq.md#method-names) |
+| `Map` / `Set` | `Dictionary<TKey, TValue>` / `HashSet<T>` | [Map and Set](08-arrays-and-linq.md#map-and-set) |
+| `import { add } from "./math";` | `using MyApp.Utils;` | [Imports and namespaces](09-modules-and-packages.md#imports-and-namespaces) |
+| npm, `package.json` | NuGet, `.csproj` | [Packages](09-modules-and-packages.md#packages) |
+| `"strictNullChecks": true` in `tsconfig.json` | `<Nullable>enable</Nullable>` | [Project settings](09-modules-and-packages.md#project-settings) |
+| `npx tsx script.ts` | `dotnet run script.cs` (.NET 10+) | [One-file scripts](09-modules-and-packages.md#one-file-scripts) |

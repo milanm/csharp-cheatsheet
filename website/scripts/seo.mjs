@@ -153,10 +153,25 @@ export const seo = {
     description:
       "How C# handles null, for TypeScript developers: nullable reference types, ?. and ??, no truthiness, optional properties and parameters, and default values.",
   },
+  "typescript/classes-and-interfaces": {
+    title: "TypeScript vs C#: Classes, Interfaces, Access Modifiers",
+    description:
+      "Classes in TypeScript and C# side by side: constructors and primary constructors, properties vs fields, private by default, named interfaces, abstract classes.",
+  },
+  "typescript/generics": {
+    title: "TypeScript vs C#: Generics, Constraints, No keyof",
+    description:
+      "Generics in TypeScript and C#: generic functions and classes, extends vs where constraints, no keyof or mapped types and what to use instead, run-time generics.",
+  },
   "typescript/unions-and-narrowing": {
     title: "TypeScript vs C#: Union Types and Narrowing (C# 15)",
     description:
       "TypeScript discriminated unions in C#: C# 15 union types, closed hierarchies, exhaustive switch, narrowing with patterns, string literal types and Result types.",
+  },
+  "typescript/errors": {
+    title: "TypeScript vs C#: Errors, try/catch and Exceptions",
+    description:
+      "Error handling in TypeScript and C# side by side: throw, typed catch instead of unknown, exception filters with when, custom exceptions, async errors, using.",
   },
   "typescript/async-and-await": {
     title: "TypeScript vs C#: Promise vs Task, async and await",
@@ -184,4 +199,7 @@ export const typescriptPairs = {
   "data-types": "typescript/types-and-variables",
   "basic-types-and-literals": "typescript/types-and-variables",
   "code-organization": "typescript/modules-and-packages",
+  "classes-and-inheritance": "typescript/classes-and-interfaces",
+  generics: "typescript/generics",
+  exceptions: "typescript/errors",
 };
