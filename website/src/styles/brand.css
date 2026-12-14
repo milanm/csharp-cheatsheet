@@ -1,6 +1,57 @@
 /* Tech World With Milan colors on top of Starlight.
    Purple is the only accent. Flat surfaces, separated by lines. */
 
+/* ---------- Fonts ----------
+   DM Sans for text and headings (the same face as the social card and the
+   infographics), JetBrains Mono for code. Both are self-hosted from Fontsource,
+   imported in astro.config.mjs. */
+:root {
+  --sl-font: "DM Sans Variable", system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+
+  /* Type scale. Body 17px, nothing in the interface under 14px. */
+  --sl-text-2xs: 0.8125rem;  /* 13px, only the Ctrl K hint */
+  --sl-text-xs: 0.875rem;    /* 14px, table of contents */
+  --sl-text-sm: 0.9375rem;   /* 15px, sidebar, footer */
+  --sl-text-body: 1.0625rem; /* 17px, text */
+  --sl-text-code: 0.9375rem; /* 15px, code blocks */
+  --sl-text-code-sm: 0.875em;/* inline code follows the text around it */
+  --sl-line-height: 1.65;
+  --sl-line-height-headings: 1.15;
+
+  --sl-text-h1: 2.25rem;     /* 36px on phones */
+  --sl-text-h2: 1.625rem;    /* 26px */
+  --sl-text-h3: 1.25rem;     /* 20px */
+  --sl-text-h4: 1.0625rem;   /* 17px */
+}
+@media (max-width: 49.99em) {
+  :root {
+    --sl-text-code: 0.875rem; /* 14px on phones, so more of each line fits */
+  }
+}
+@media (min-width: 50em) {
+  :root {
+    --sl-text-h1: 2.75rem;   /* 44px */
+    --sl-text-h2: 1.875rem;  /* 30px */
+    --sl-text-h3: 1.375rem;  /* 22px */
+    --sl-text-h4: 1.125rem;  /* 18px */
+  }
+}
+.sl-markdown-content {
+  font-size: var(--sl-text-body);
+}
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
+h1#_top {
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+/* Code shows the characters you type: no => arrows or != glyphs. */
+.sl-markdown-content code,
+.expressive-code pre {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
 :root {
   --sl-color-accent-low: #2a1d52;
   --sl-color-accent: #8755ff;
@@ -14,6 +65,18 @@
   --sl-color-gray-5: #353d52;
   --sl-color-gray-6: #1f2535;
   --sl-color-black: #161b28;
+
+  /* One line color for every divider: header, sidebar, contents, tables, code. */
+  --tw-line: #2e3549;
+  --sl-color-hairline: var(--tw-line);
+  --sl-color-hairline-light: var(--tw-line);
+  --sl-color-hairline-shade: var(--tw-line);
+  --sl-color-bg-inline-code: #252b3c;
+
+  /* No drop shadows anywhere. */
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
 }
 
 :root[data-theme="light"] {
@@ -30,13 +93,34 @@
   --sl-color-gray-6: #eeecf6;
   --sl-color-gray-7: #f6f5fb;
   --sl-color-black: #ffffff;
+
+  --tw-line: #d9d6e6;
+  --sl-color-bg-inline-code: #f1eff8;
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
 }
 
 /* Tables: rows divided by lines, no zebra fill. Starlight keeps wide tables
    scrollable inside their own box, so the page never gets wider than the screen. */
 .sl-markdown-content :is(th, td) {
   border-inline: 0;
+  border-bottom-color: var(--tw-line);
   vertical-align: top;
+}
+.sl-markdown-content th {
+  white-space: nowrap;
+}
+/* Code in a table cell needs no gray chip, the monospace face is enough. */
+.sl-markdown-content td code {
+  white-space: nowrap;
+  background-color: transparent;
+  padding-inline: 0;
+  color: var(--sl-color-white);
+}
+/* Home page version map: version, release and support stay on one line. */
+.sl-markdown-content .version-map td:nth-child(-n + 3) {
+  white-space: nowrap;
 }
 .sl-markdown-content tr:nth-child(2n) {
   background-color: transparent;
@@ -45,6 +129,12 @@
 .site-title img {
   height: 2.5rem;
   width: auto;
+}
+/* The site name in the heading color, not a second purple element next to the logo. */
+.site-title {
+  color: var(--sl-color-white);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* One flat surface: header and sidebar use the page background, lines divide them. */
@@ -92,9 +182,88 @@ main:has(.pair) {
 }
 .sl-markdown-content .topics h3 {
   font-size: var(--sl-text-lg);
+  margin-bottom: 0.5rem;
+}
+/* Topic links: a flat index divided by lines, no bullets, no underlines. */
+.sl-markdown-content .topics ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.sl-markdown-content .topics li {
+  margin-top: 0;
+  border-top: 1px solid var(--tw-line);
+}
+.sl-markdown-content .topics li:last-child {
+  border-bottom: 1px solid var(--tw-line);
+}
+.sl-markdown-content .topics li a {
+  display: block;
+  padding-block: 0.55rem;
+  color: var(--sl-color-white);
+  font-weight: 500;
+  text-decoration: none;
+}
+.sl-markdown-content .topics li a:hover {
+  color: var(--sl-color-text-accent);
 }
 @media (min-width: 50rem) {
   .sl-markdown-content .topics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Links: a thin underline that clears the descenders. */
+.sl-markdown-content a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+/* Inline code that wraps keeps its padding on both lines. */
+.sl-markdown-content code {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Sidebar: the current page is marked by color and weight, not a filled block,
+   and nested lists have no vertical rule beside them. */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background-color: transparent;
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+.sidebar-content ul ul li {
+  border-inline-start: 0;
+}
+
+/* Mobile menu button: flat and outlined (it was a white disc with a shadow in dark mode). */
+.sl-menu-button,
+.sl-menu-button:has(~ :popover-open) {
+  background-color: var(--sl-color-bg-nav);
+  color: var(--sl-color-white);
+  border: 1px solid var(--tw-line);
+}
+
+/* Code blocks: flat, on the page color, framed by one line. Titled blocks
+   (the TypeScript and C# pairs) get a flat tab bar divided by a line. */
+.expressive-code {
+  --ec-brdCol: var(--tw-line);
+  --ec-frm-edBg: var(--sl-color-bg);
+  --ec-frm-trmBg: var(--sl-color-bg);
+  --ec-frm-edActTabBg: var(--sl-color-bg);
+  --ec-frm-edTabBarBg: var(--sl-color-bg);
+  --ec-frm-trmTtbBg: var(--sl-color-bg);
+  --ec-frm-edTabBarBrdBtmCol: var(--tw-line);
+  --ec-frm-edTabBarBrdCol: var(--tw-line);
+  --ec-frm-trmTtbBrdBtmCol: var(--tw-line);
+}
+/* Phones: code runs edge to edge, so a few more characters fit per line. */
+@media (max-width: 49.99em) {
+  .sl-markdown-content .expressive-code {
+    margin-inline: calc(-1 * var(--sl-content-pad-x));
+  }
+  .sl-markdown-content .expressive-code :is(pre, .header),
+  .sl-markdown-content .expressive-code .header::before {
+    border-inline-width: 0;
   }
 }

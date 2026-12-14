@@ -1,9 +1,15 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { ExpressiveCodeTheme } from "@astrojs/starlight/expressive-code";
+import { readFileSync } from "node:fs";
 import { readSections, readTrack, tracks } from "./scripts/docs-model.mjs";
 
 const sections = readSections().filter((section) => !section.isHome);
+
+// Code colors in the brand palette: purple keywords, blue types, green strings, gray comments.
+const codeTheme = (file) =>
+  ExpressiveCodeTheme.fromJSONString(readFileSync(new URL(`./src/code-themes/${file}`, import.meta.url), "utf-8"));
 
 export default defineConfig({
   site: "https://csharpcheatsheet.dev",
@@ -44,14 +50,25 @@ export default defineConfig({
         })),
       ],
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
-      customCss: ["./src/styles/brand.css"],
+      customCss: [
+        // Self-hosted fonts (Fontsource): DM Sans with the optical size axis, JetBrains Mono.
+        "@fontsource-variable/dm-sans/opsz.css",
+        "@fontsource-variable/jetbrains-mono",
+        "./src/styles/brand.css",
+      ],
       // Code lines don't wrap. A wrapped line pushes its trailing comment onto the next
       // line, where it reads as a comment on the next statement. Long lines scroll inside
       // the code block instead; the page itself stays within the screen width.
       expressiveCode: {
         defaultProps: { wrap: false },
-        // No colored rule on top of the active tab: flat tabs, divided by lines.
-        styleOverrides: { frames: { editorActiveTabIndicatorTopColor: "transparent" } },
+        themes: [codeTheme("twwm-dark.json"), codeTheme("twwm-light.json")],
+        useStarlightUiThemeColors: true,
+        styleOverrides: {
+          // Code gets a tighter line height than the text (Starlight uses 1.75 for both).
+          codeLineHeight: "1.6",
+          // No colored rule on top of the active tab: flat tabs, divided by lines.
+          frames: { editorActiveTabIndicatorTopColor: "transparent" },
+        },
       },
     }),
   ],

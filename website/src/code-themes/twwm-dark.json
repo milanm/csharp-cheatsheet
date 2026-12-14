@@ -1,0 +1,105 @@
+{
+  "name": "TWWM Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#161b28",
+    "editor.foreground": "#e6e8f0"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#8a93aa"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.control",
+        "keyword.other",
+        "keyword.type",
+        "constant.language",
+        "variable.language",
+        "support.type.primitive",
+        "keyword.operator.expression",
+        "keyword.operator.new",
+        "punctuation.definition.interpolation",
+        "punctuation.section.embedded",
+        "punctuation.definition.template-expression"
+      ],
+      "settings": {
+        "foreground": "#b79cff"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.interface",
+        "entity.name.struct",
+        "entity.name.namespace",
+        "support.class",
+        "entity.other.inherited-class",
+        "support.type"
+      ],
+      "settings": {
+        "foreground": "#8cbcff"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "string.quoted",
+        "punctuation.definition.string",
+        "constant.character.escape",
+        "string.template"
+      ],
+      "settings": {
+        "foreground": "#7fd3b1"
+      }
+    },
+    {
+      "scope": [
+        "meta.interpolation",
+        "meta.embedded.line",
+        "meta.template.expression"
+      ],
+      "settings": {
+        "foreground": "#e6e8f0"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#f2a97e"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "meta.function-call"
+      ],
+      "settings": {
+        "foreground": "#e6e8f0"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator",
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#aab1c4"
+      }
+    }
+  ]
+}

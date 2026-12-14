@@ -43,7 +43,7 @@ var big = BigInteger.Pow(2, 64);
 
 </div>
 
-Use `int` or `long` for whole numbers, `double` for measurements, and `decimal` for money. At run time, `int` math overflows silently unless you use a `checked` block. The compiler already rejects a constant expression that overflows. See [Basic types and literals](../03-basic-types-and-literals.md).
+Use `int` or `long` for whole numbers, `double` for measurements, and `decimal` for money. At run time, `int` math overflows silently unless you use a `checked` block. The compiler already rejects a constant expression that overflows. See [Basic types and literals](../05-basic-types-and-literals.md).
 
 ## Strings
 
@@ -67,7 +67,7 @@ var json = $$"""
 
 </div>
 
-A raw string literal (`"""`) keeps quotes and line breaks as written. With `$$`, a single `{` stays a literal brace and `{{ }}` marks a value. See [Strings](../02-strings.md).
+A raw string literal (`"""`) keeps quotes and line breaks as written. With `$$`, a single `{` stays a literal brace and `{{ }}` marks a value. See [Strings](../03-strings.md).
 
 ## Object shapes: interfaces and records
 
@@ -92,7 +92,7 @@ public record Point(int X, int Y);
 
 </div>
 
-A record gives you a constructor, read-only properties, value equality, and a readable `ToString()` in one line. For data you pass around, a record is the closest match to a TypeScript interface. `with` copies only the top level, so nested objects, such as a list, are shared by both copies. Use a C# `interface` when you want a contract that several classes implement. See [Records](../08-data-types.md#records-c-90).
+A record gives you a constructor, read-only properties, value equality, and a readable `ToString()` in one line. For data you pass around, a record is the closest match to a TypeScript interface. `with` copies only the top level, so nested objects, such as a list, are shared by both copies. Use a C# `interface` when you want a contract that several classes implement. See [Records](../11-data-types.md#records-c-90).
 
 <div class="pair">
 
@@ -201,4 +201,4 @@ public enum Status { Active, Blocked }
 
 </div>
 
-C# has no string literal types, so an enum is the usual replacement. An enum is a named `int`, and any `int` can be cast to it, so check values that come from outside with `Enum.IsDefined`. See [Enums](../08-data-types.md#enums).
+C# has no string literal types, so an enum is the usual replacement. An enum is a named `int`, and any `int` can be cast to it, so check values that come from outside with `Enum.IsDefined`. See [Enums](../11-data-types.md#enums).

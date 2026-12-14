@@ -34,7 +34,7 @@ public union Id(string, int);   // C# 15
 
 </div>
 
-Each case type converts to the union on its own, so you pass a `string` or an `int` directly. The patterns in the `switch` test the value inside the union. A `default` union holds `null`, and this `switch` throws `SwitchExpressionException` for it. [Closed hierarchies and union types](../13-pattern-matching.md#closed-hierarchies-and-union-types-c-15) shows how to handle that case.
+Each case type converts to the union on its own, so you pass a `string` or an `int` directly. The patterns in the `switch` test the value inside the union. A `default` union holds `null`, and this `switch` throws `SwitchExpressionException` for it. [Closed hierarchies and union types](../17-pattern-matching.md#closed-hierarchies-and-union-types-c-15) shows how to handle that case.
 
 ## Discriminated unions
 
@@ -111,7 +111,7 @@ public record Square(double Side) : Shape;
 
 `closed` means that every direct subclass must live in the same assembly. That fixed list is what lets the compiler check the `switch`. TypeScript has no way to close a class hierarchy, so adding a `Triangle` there breaks nothing at compile time. In C#, every `switch` expression over `Shape` without a `Triangle` arm gets a warning.
 
-Use a **union** when the case types already exist or have nothing in common, such as `string` and `int` or types from a library. Use a **closed hierarchy** when you own all the cases and want a shared base type. See [Closed hierarchies and union types](../13-pattern-matching.md#closed-hierarchies-and-union-types-c-15).
+Use a **union** when the case types already exist or have nothing in common, such as `string` and `int` or types from a library. Use a **closed hierarchy** when you own all the cases and want a shared base type. See [Closed hierarchies and union types](../17-pattern-matching.md#closed-hierarchies-and-union-types-c-15).
 
 ## Exhaustiveness checks
 
@@ -172,7 +172,7 @@ if (value is DateTime date)
 
 </div>
 
-`is` checks the type, checks properties, and gives you a typed variable in one step. See [Pattern matching](../13-pattern-matching.md).
+`is` checks the type, checks properties, and gives you a typed variable in one step. See [Pattern matching](../17-pattern-matching.md).
 
 ## String literal types
 

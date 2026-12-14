@@ -38,6 +38,11 @@ export const seo = {
     description:
       "C# string examples: interpolation, verbatim and raw string literals (C# 11+), UTF-8 literals, the \\e escape (C# 13), common string methods and StringBuilder.",
   },
+  "string-formatting": {
+    title: "C# String Format Cheat Sheet: Numbers, Dates, Culture",
+    description:
+      "C# string formatting with real outputs: N2, F2, D5, C and P, custom formats, dates with yyyy-MM-dd, alignment, and culture from en-US to de-DE, on .NET 11.",
+  },
   "basic-types-and-literals": {
     title: "C# Basic Types and Literals Cheat Sheet",
     description:
