@@ -129,6 +129,11 @@ public int Factorial(int n)
 Extension methods allow you to add methods to existing types without modifying the original type, making them particularly useful for extending types you don't control.
 
 ```csharp
+// Usage
+string text = "Hello, World!";
+bool isEmpty = text.IsNullOrEmpty(); // false
+string truncated = text.Truncate(5); // "Hello"
+
 // Must be defined in a non-nested, non-generic static class
 public static class StringExtensions
 {
@@ -145,11 +150,6 @@ public static class StringExtensions
         return value.Length <= maxLength ? value : value.Substring(0, maxLength);
     }
 }
-
-// Usage
-string text = "Hello, World!";
-bool isEmpty = text.IsNullOrEmpty(); // false
-string truncated = text.Truncate(5); // "Hello"
 ```
 
 ## Extension members (C# 14+)
@@ -157,6 +157,14 @@ string truncated = text.Truncate(5); // "Hello"
 C# 14 adds `extension` blocks. Besides methods, you can now declare extension **properties**, **static** members, and **operators** for a type you don't own. The old `this` parameter syntax still works and compiles to the same IL, so existing extension methods can be moved into a block without a breaking change.
 
 ```csharp
+// Usage
+IEnumerable<int> numbers = [1, 2, 3];
+bool empty = numbers.IsEmpty;                      // Extension property
+var doubled = numbers.MapTo(n => n * 2);
+var none = IEnumerable<int>.Identity;              // Static extension property
+IEnumerable<int> more = [4, 5];
+var both = numbers + more;                         // Extension operator
+
 // Still a top-level, non-generic static class
 public static class EnumerableExtensions
 {
@@ -184,16 +192,13 @@ public static class EnumerableExtensions
         public static IEnumerable<T> operator +(IEnumerable<T> left, IEnumerable<T> right) => left.Concat(right);
     }
 }
+```
 
-// Usage
-IEnumerable<int> numbers = [1, 2, 3];
-bool empty = numbers.IsEmpty;                      // Extension property
-var doubled = numbers.MapTo(n => n * 2);
-var none = IEnumerable<int>.Identity;              // Static extension property
-IEnumerable<int> more = [4, 5];
-var both = numbers + more;                         // Extension operator
+C# 15 adds extension **indexers**. The extension block must name the receiver:
 
-// Extension indexers (C# 15) - the block must name the receiver
+```csharp
+int third = Enumerable.Range(1, 10)[2];   // 3
+
 public static class SequenceIndexer
 {
     extension(IEnumerable<int> sequence)
@@ -201,7 +206,6 @@ public static class SequenceIndexer
         public int this[int index] => sequence.ElementAt(index);
     }
 }
-int third = Enumerable.Range(1, 10)[2]; // 3
 ```
 
 Rules to remember: an extension block does not create a scope, so all members in the containing static class need unique signatures. A type parameter goes either on the `extension` declaration or on the member, never both.
@@ -250,13 +254,13 @@ int other = add(5, 3);    // 8
 `ref`, `in`, `out`, `scoped`, and `ref readonly` can be applied to lambda parameters without spelling out the parameter types. Only `params` still needs an explicitly typed list.
 
 ```csharp
-delegate bool TryParse<T>(string text, out T result);
-
 // Before C# 14 you had to type every parameter to use a modifier
 TryParse<int> parseOld = (string text, out int result) => int.TryParse(text, out result);
 
 // C# 14
 TryParse<int> parse = (text, out result) => int.TryParse(text, out result);
+
+delegate bool TryParse<T>(string text, out T result);
 ```
 
 ## Method overloading

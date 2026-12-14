@@ -142,24 +142,12 @@ var (name, _) = person; // Discard the age
 Two C# 15 features make `switch` exhaustive without a `_` fallback arm. A **closed** class fixes the set of direct descendants at compile time (they must live in the same assembly), so the compiler knows when every case is covered. A **union** declares a type whose value is exactly one of several case types.
 
 ```csharp
-// Closed hierarchy: 'closed' implies abstract; derived types must be in this assembly
-public closed record class Shape;
-public record class Circle(double Radius) : Shape;
-public record class Square(double Side) : Shape;
-
 double Area(Shape shape) => shape switch
 {
     Circle(var r) => Math.PI * r * r,
     Square(var s) => s * s,
     // No warning and no default arm: the compiler knows these are all the cases
 };
-
-// Union type: a value that is a Cat, a Dog, or a Bird
-public record class Cat(string Name);
-public record class Dog(string Name);
-public record class Bird(string Name);
-
-public union Pet(Cat, Dog, Bird);
 
 Pet pet = new Dog("Rex");            // Implicit conversion from each case type
 
@@ -169,6 +157,18 @@ string name = pet switch
     Cat c => c.Name,
     Bird b => b.Name,                // Exhaustive: adding a case type breaks this switch
 };
+
+// Closed hierarchy: 'closed' implies abstract; derived types must be in this assembly
+public closed record class Shape;
+public record class Circle(double Radius) : Shape;
+public record class Square(double Side) : Shape;
+
+// Union type: a value that is a Cat, a Dog, or a Bird
+public record class Cat(string Name);
+public record class Dog(string Name);
+public record class Bird(string Name);
+
+public union Pet(Cat, Dog, Bird);
 ```
 
 A class that derives from a closed class is not closed itself, so other assemblies can still derive from it. Mark those classes `closed` too if you want every `switch` to stay exhaustive all the way down.
@@ -176,8 +176,7 @@ A class that derives from a closed class is not closed itself, so other assembli
 A union has a few more rules:
 
 ```csharp
-// Case types can be any type: classes, structs, records, interfaces, primitives
-public union IntOrString(int, string);         // Value-type cases are boxed
+// Uses Pet and pet from the example above
 
 // The compiler generates a struct with a Value property of type object?
 Pet nobody = default;                          // A default union holds null
@@ -191,6 +190,9 @@ string label = nobody switch
 
 // Type patterns test the contents, not the union itself
 bool isRex = pet is Dog { Name: "Rex" };
+
+// Case types can be any type: classes, structs, records, interfaces, primitives
+public union IntOrString(int, string);         // Value-type cases are boxed
 
 // A union can have a body, but no instance fields or auto-properties
 public record class Meters(double Value);

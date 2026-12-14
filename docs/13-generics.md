@@ -7,6 +7,11 @@ Generics let you write a class or a method once and use it with many types, such
 ## Generic classes
 
 ```csharp
+// Usage
+var intRepo = new Repository<int>();
+intRepo.Add(42);
+int number = intRepo.Get(0);
+
 public class Repository<T>
 {
     private readonly List<T> _items = new();
@@ -14,17 +19,12 @@ public class Repository<T>
     public void Add(T item) => _items.Add(item);
     public T Get(int index) => _items[index];
 }
-
-// Usage
-var intRepo = new Repository<int>();
-intRepo.Add(42);
-int number = intRepo.Get(0);
 ```
 
 ## Generic methods
 
 ```csharp
-public T Echo<T>(T input) => input;
+T Echo<T>(T input) => input;
 
 // Usage - the type argument is usually inferred
 string message = Echo("Hello");
@@ -50,18 +50,23 @@ Constraints limit which types can be used as type arguments, and in return let y
 | `where T : allows ref struct` | `T` may be a ref struct such as `Span<T>` (C# 13+) |
 
 ```csharp
-public class EmployeeRepository<T> where T : Employee, new()
-{
-    public T Create() => new T();
-}
-
 // Multiple constraints on multiple type parameters
-public TResult Convert<TSource, TResult>(TSource value)
+TResult Convert<TSource, TResult>(TSource value)
     where TSource : notnull
     where TResult : class, new()
 {
     var result = new TResult();   // new() lets you create a TResult
     return result;
+}
+
+public class EmployeeRepository<T> where T : Employee, new()
+{
+    public T Create() => new T();
+}
+
+public class Employee
+{
+    public string Name { get; set; } = "";
 }
 ```
 

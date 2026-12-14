@@ -60,19 +60,20 @@ export function versionsPage(data, sectionTitles, problems) {
   // dead controls; the defaults table and the list of versions below work without it.
   const pickerData = {
     order,
-    versions: data.versions.map((v) => ({ version: v.version, anchor: versionAnchor.get(v.version) })),
+    versions: data.versions.map((v) => ({ version: v.version, anchor: versionAnchor.get(v.version), framework: frameworkFor(defaults, v.version) })),
     features: features.map((f) => ({ id: f.id, name: f.name, version: f.version, anchor: anchorOf.get(f.id) })),
   };
-  const options = order
-    .map((v) => {
-      const framework = frameworkFor(defaults, v);
-      const label = `C# ${v}${framework ? ` · ${framework}` : ""}`;
-      return `<option value="${v}"${v === "7.3" ? " selected" : ""}>${escapeHtml(label)}</option>`;
-    })
-    .join("");
+  const latest = order[order.length - 1];
+  const option = (v, selected) => {
+    const framework = frameworkFor(defaults, v);
+    const label = `C# ${v}${framework ? ` · ${framework}` : ""}`;
+    return `<option value="${v}"${v === selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
+  };
+  const options = order.map((v) => option(v, "7.3")).join("");
+  const toOptions = order.slice(1).map((v) => option(v, latest)).join("");
   const picker = `<div class="cv-picker" id="cv-picker" hidden data-pagefind-ignore>
-<p class="cv-intro">Pick your version. The list shows the features you get when you move to a newer one.</p>
-<p class="cv-ask"><label for="cv-from">I use</label> <select id="cv-from">${options}</select></p>
+<p class="cv-intro">Pick your version and the one you want to move to. The list shows the features you get.</p>
+<p class="cv-ask"><span class="cv-field"><label for="cv-from">I use</label> <select id="cv-from">${options}</select></span> <span class="cv-field" id="cv-to-field"><label for="cv-to">Move to</label> <select id="cv-to">${toOptions}</select></span></p>
 <p class="cv-result" id="cv-result" aria-live="polite"></p>
 <div class="cv-missing" id="cv-missing"></div>
 <p class="cv-share"><button type="button" id="cv-copy">Copy a link to this list</button> <span id="cv-copied" aria-live="polite"></span></p>

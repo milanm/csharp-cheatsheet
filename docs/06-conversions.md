@@ -98,14 +98,14 @@ if (value is string s3)             // Test and convert in one step
 A type can define its own conversions with `implicit operator` and `explicit operator`. Make a conversion implicit only when it can never fail or lose data.
 
 ```csharp
+Meters distance = (Meters)5.0;
+double raw = distance;              // 5
+
 public readonly record struct Meters(double Value)
 {
     public static implicit operator double(Meters m) => m.Value;   // Always safe
     public static explicit operator Meters(double v) => new(v);    // The caller has to say so
 }
-
-Meters distance = (Meters)5.0;
-double raw = distance;              // 5
 ```
 
 **Additional resources:**

@@ -17,6 +17,11 @@
 //     so a misspelled variable name is not caught; type and syntax errors are
 // Skip a block with ```csharp nocheck, and skip blocks with #: directives (file-based apps).
 // An error on a line whose comment says "Error:" is expected and does not fail the check.
+//
+// One rule checks each block exactly as published, before any of the steps above:
+// statements must come before type declarations (CS8803), so a copied block that
+// is pasted into Program.cs does not fail on its order. Member fragments with
+// `public` (CS0106 when pasted next to statements) are not checked here.
 
 using System.Text;
 using System.Text.RegularExpressions;
@@ -110,7 +115,7 @@ foreach (var block in blocks)
     var ns = FileNamespace(blockChunks);
     foreach (var (name, text) in DeclaredTypes(string.Join("\n", blockChunks.Where(c => c.Kind == Kind.Type).SelectMany(c => c.Text))))
         if (!Regex.IsMatch(text, @"\bpartial\b")) earlierTypes[name] = ns is null ? text : $"namespace {ns} {{\n{text}\n}}";
-    var errors = Check(block, contextTypes);
+    var errors = OrderAsPublished(block).Concat(Check(block, contextTypes)).ToList();
     if (errors.Count == 0)
     {
         if (verbose) Console.WriteLine($"ok   {block.File}:{block.Start}");
@@ -127,6 +132,18 @@ foreach (var block in blocks)
 
 Console.WriteLine($"\n{blocks.Count} C# blocks: {blocks.Count - failed - skipped} compile, {failed} with errors, {skipped} skipped.");
 return failed == 0 ? 0 : 1;
+
+// The block as a reader copies it: one file, no lines moved. Only CS8803 counts here,
+// because a fragment may still need types or names from earlier blocks. The parser
+// reports CS8803, so no compilation is needed.
+List<Problem> OrderAsPublished(Block block)
+{
+    var tree = CSharpSyntaxTree.ParseText(string.Join("\n", block.Lines), parseOptions);
+    return tree.GetDiagnostics().Where(d => d.Id == "CS8803")
+        .Select(d => new Problem(block.File, block.Start + d.Location.GetLineSpan().StartLinePosition.Line, d.Id,
+            "As published, a statement comes after a type declaration. Move the types below the statements."))
+        .ToList();
+}
 
 List<Problem> Check(Block block, Dictionary<string, string> contextTypes)
 {

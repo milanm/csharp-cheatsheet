@@ -125,7 +125,7 @@ public async Task ProcessAsTheyCompleteAsync(IEnumerable<string> urls)
     await foreach (Task<string> finished in Task.WhenEach(downloads))
     {
         string result = await finished;   // Already completed, so this just unwraps or throws
-        Console.WriteLine($"Got {result.Length} bytes");
+        Console.WriteLine($"Got {result.Length} characters");
     }
 }
 

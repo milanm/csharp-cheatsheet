@@ -91,7 +91,19 @@ const topicGroups = [
 
 const shortTitle = (title) => title.replace(/\s*\([^)]*\)$/, "");
 
-function topicsBlock() {
+// Home page: the three ways in that are not topics, right under the intro.
+function startLinks() {
+  const links = [
+    [`/${versionsSlug}/`, "Compare C# versions", "What changed from C# 6 to C# 15"],
+    ["/typescript/", "Coming from TypeScript?", "TypeScript and C# side by side"],
+    ["/one-page/csharp-cheatsheet.pdf", "Download the PDF", "The whole language on one page"],
+  ];
+  const items = links.map(([href, label, line]) => `<a href="${href}"><strong>${label}</strong><span>${line}</span></a>`);
+  return `<nav class="start-links" aria-label="Start here">\n${items.join("\n")}\n</nav>`;
+}
+
+// withExtras: the 404 page has no start links, so it lists the TypeScript and versions pages here.
+function topicsBlock(withExtras = true) {
   const bySlug = new Map(sections.map((s) => [s.slug, s]));
   const used = new Set(topicGroups.flatMap((g) => g.items.filter((i) => typeof i === "string")));
   const missing = sections.filter((s) => !s.isHome && !used.has(s.slug)).map((s) => s.slug);
@@ -103,7 +115,10 @@ function topicsBlock() {
     return `- [${shortTitle(section.title)}](${pagePath(i)})`;
   };
   const columns = groups.map((g) => `<div>\n\n### ${g.label}\n\n${g.items.map(item).join("\n")}\n\n</div>`).join("\n");
-  return `## Topics\n\n<div class="topics">\n${columns}\n</div>\n\nKnow TypeScript? [Compare it with C#](/typescript/), side by side.\n\nOn an older C# version? [See what you are missing](/${versionsSlug}/), from C# 6 to C# 15.\n`;
+  const extras = withExtras
+    ? `\n\nKnow TypeScript? [Compare it with C#](/typescript/), side by side.\n\nOn an older C# version? [See what you are missing](/${versionsSlug}/), from C# 6 to C# 15.`
+    : "";
+  return `## Topics\n\n<div class="topics">\n${columns}\n</div>${extras}\n`;
 }
 
 function homePage(body) {
@@ -113,7 +128,8 @@ function homePage(body) {
   const rest = paragraphs.filter((p) => !lead.includes(p));
   return [
     lead.join("\n\n"),
-    topicsBlock(),
+    startLinks(),
+    topicsBlock(false),
     homeImages.trim(),
     "## About this cheat sheet",
     rest.join("\n\n"),

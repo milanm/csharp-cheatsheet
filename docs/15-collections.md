@@ -119,13 +119,11 @@ int[] half = numbers[firstHalf];
 
 string word = "cheatsheet";
 string tail = word[^5..];          // "sheet"
+```
 
-// Implicit index access in object initializers (C# 13+)
-public class TimerRemaining
-{
-    public int[] Buffer { get; set; } = new int[10];
-}
+Since C# 13 you can also use `^` inside an object initializer:
 
+```csharp
 var countdown = new TimerRemaining
 {
     Buffer =
@@ -134,6 +132,11 @@ var countdown = new TimerRemaining
         [^2] = 1
     }
 };
+
+public class TimerRemaining
+{
+    public int[] Buffer { get; set; } = new int[10];
+}
 ```
 
 ## Lists

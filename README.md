@@ -854,14 +854,14 @@ if (value is string s3)             // Test and convert in one step
 A type can define its own conversions with `implicit operator` and `explicit operator`. Make a conversion implicit only when it can never fail or lose data.
 
 ```csharp
+Meters distance = (Meters)5.0;
+double raw = distance;              // 5
+
 public readonly record struct Meters(double Value)
 {
     public static implicit operator double(Meters m) => m.Value;   // Always safe
     public static explicit operator Meters(double v) => new(v);    // The caller has to say so
 }
-
-Meters distance = (Meters)5.0;
-double raw = distance;              // 5
 ```
 
 **Additional resources:**
@@ -987,10 +987,10 @@ The [Pattern matching](#pattern-matching) section shows what `is` can do with pa
 `with` makes a copy of a record, a struct or an anonymous type and changes the properties you list. The original stays as it was. The copy is shallow, so a list inside it is shared.
 
 ```csharp
-public record Person(string Name, int Age);
-
 var alice = new Person("Alice", 30);
 var older = alice with { Age = 31 };   // New Person("Alice", 31); alice is unchanged
+
+public record Person(string Name, int Age);
 ```
 
 ## nameof, sizeof and default
@@ -1034,9 +1034,6 @@ int constant = unchecked(int.MaxValue + 1);   // A constant overflow does not co
 `&`, `|`, `^` and `~` work on the bits of integers and on `[Flags]` enums. `>>>` (C# 11+) shifts right without keeping the sign bit.
 
 ```csharp
-[Flags]
-public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
-
 Access rights = Access.Read | Access.Write;     // Combine flags
 bool canWrite = (rights & Access.Write) != 0;   // Test a flag
 bool canRead = rights.HasFlag(Access.Read);
@@ -1045,6 +1042,9 @@ rights &= ~Access.Write;                        // Remove a flag
 int negative = -16;
 int signed = negative >> 2;      // -4, keeps the sign
 int unsigned = negative >>> 2;   // 1073741820, fills with zeros (C# 11+)
+
+[Flags]
+public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
 ```
 
 ## Operator overloading
@@ -1647,6 +1647,11 @@ public int Factorial(int n)
 Extension methods allow you to add methods to existing types without modifying the original type, making them particularly useful for extending types you don't control.
 
 ```csharp
+// Usage
+string text = "Hello, World!";
+bool isEmpty = text.IsNullOrEmpty(); // false
+string truncated = text.Truncate(5); // "Hello"
+
 // Must be defined in a non-nested, non-generic static class
 public static class StringExtensions
 {
@@ -1663,11 +1668,6 @@ public static class StringExtensions
         return value.Length <= maxLength ? value : value.Substring(0, maxLength);
     }
 }
-
-// Usage
-string text = "Hello, World!";
-bool isEmpty = text.IsNullOrEmpty(); // false
-string truncated = text.Truncate(5); // "Hello"
 ```
 
 ## Extension members (C# 14+)
@@ -1675,6 +1675,14 @@ string truncated = text.Truncate(5); // "Hello"
 C# 14 adds `extension` blocks. Besides methods, you can now declare extension **properties**, **static** members, and **operators** for a type you don't own. The old `this` parameter syntax still works and compiles to the same IL, so existing extension methods can be moved into a block without a breaking change.
 
 ```csharp
+// Usage
+IEnumerable<int> numbers = [1, 2, 3];
+bool empty = numbers.IsEmpty;                      // Extension property
+var doubled = numbers.MapTo(n => n * 2);
+var none = IEnumerable<int>.Identity;              // Static extension property
+IEnumerable<int> more = [4, 5];
+var both = numbers + more;                         // Extension operator
+
 // Still a top-level, non-generic static class
 public static class EnumerableExtensions
 {
@@ -1702,16 +1710,13 @@ public static class EnumerableExtensions
         public static IEnumerable<T> operator +(IEnumerable<T> left, IEnumerable<T> right) => left.Concat(right);
     }
 }
+```
 
-// Usage
-IEnumerable<int> numbers = [1, 2, 3];
-bool empty = numbers.IsEmpty;                      // Extension property
-var doubled = numbers.MapTo(n => n * 2);
-var none = IEnumerable<int>.Identity;              // Static extension property
-IEnumerable<int> more = [4, 5];
-var both = numbers + more;                         // Extension operator
+C# 15 adds extension **indexers**. The extension block must name the receiver:
 
-// Extension indexers (C# 15) - the block must name the receiver
+```csharp
+int third = Enumerable.Range(1, 10)[2];   // 3
+
 public static class SequenceIndexer
 {
     extension(IEnumerable<int> sequence)
@@ -1719,7 +1724,6 @@ public static class SequenceIndexer
         public int this[int index] => sequence.ElementAt(index);
     }
 }
-int third = Enumerable.Range(1, 10)[2]; // 3
 ```
 
 Rules to remember: an extension block does not create a scope, so all members in the containing static class need unique signatures. A type parameter goes either on the `extension` declaration or on the member, never both.
@@ -1768,13 +1772,13 @@ int other = add(5, 3);    // 8
 `ref`, `in`, `out`, `scoped`, and `ref readonly` can be applied to lambda parameters without spelling out the parameter types. Only `params` still needs an explicitly typed list.
 
 ```csharp
-delegate bool TryParse<T>(string text, out T result);
-
 // Before C# 14 you had to type every parameter to use a modifier
 TryParse<int> parseOld = (string text, out int result) => int.TryParse(text, out result);
 
 // C# 14
 TryParse<int> parse = (text, out result) => int.TryParse(text, out result);
+
+delegate bool TryParse<T>(string text, out T result);
 ```
 
 ## Method overloading
@@ -1819,17 +1823,17 @@ A **delegate** is a variable that holds a method with a fixed parameter list and
 ## Custom delegate types
 
 ```csharp
-public delegate int Operation(int x, int y);
-
-public int Add(int a, int b) => a + b;
-public int Multiply(int a, int b) => a * b;
-
 // Usage
 Operation op = Add;
 int result = op(3, 4); // 7
 op += Multiply;        // Multicast delegate: both methods run
 int last = op(3, 4);   // 12 - a multicast delegate returns the result of the last method
 op -= Add;             // Unsubscribe
+
+int Add(int a, int b) => a + b;
+int Multiply(int a, int b) => a * b;
+
+public delegate int Operation(int x, int y);
 ```
 
 ## Func, Action and Predicate
@@ -1853,6 +1857,10 @@ bool even = isEven(4);  // true
 **Events** are built on delegates and provide a way for classes to notify subscribers when something happens. Events are typically used in GUI applications and other scenarios where you want to decouple the event source from the event handler.
 
 ```csharp
+// Usage
+var button = new Button();
+button.Clicked += (sender, args) => Console.WriteLine("Clicked!");
+
 public class Button
 {
     public event EventHandler? Clicked;
@@ -1860,10 +1868,6 @@ public class Button
     protected virtual void OnClicked() =>
         Clicked?.Invoke(this, EventArgs.Empty);
 }
-
-// Usage
-var button = new Button();
-button.Clicked += (sender, args) => Console.WriteLine("Clicked!");
 ```
 
 **Additional resources**:
@@ -1884,6 +1888,18 @@ C# has several kinds of types for your own data: classes, structs, records, inte
 Classes are reference types that encapsulate data and behavior.
 
 ```csharp
+// Usage
+Person person = new Person();
+person.Name = "Alice";
+person.Age = 30;
+person.Introduce();
+
+Person bob = new Person("Bob", 25);
+string description = bob.GetDescription();
+bool isAdult = bob.IsAdult;
+
+bool isValid = Person.IsValidAge(20);
+
 // Basic class definition
 public class Person
 {
@@ -1932,18 +1948,6 @@ public class Person
         return age >= MinimumAge;
     }
 }
-
-// Usage
-Person person = new Person();
-person.Name = "Alice";
-person.Age = 30;
-person.Introduce();
-
-Person bob = new Person("Bob", 25);
-string description = bob.GetDescription();
-bool isAdult = bob.IsAdult;
-
-bool isValid = Person.IsValidAge(20);
 ```
 
 ## Structs
@@ -1953,6 +1957,10 @@ Structs are value types and are suitable for small, immutable data structures.
 Since C# 10, structs can have field and property initializers and an explicit parameterless constructor. Before that, initializers were only allowed on `static` or `const` members. Note that `default(Point)` still bypasses every initializer and constructor, so don't rely on them for invariants.
 
 ```csharp
+// Usage
+Point point = new Point(3, 4);
+double distance = point.DistanceFromOrigin(); // 5
+
 // Basic struct definition
 public struct Point
 {
@@ -1977,10 +1985,6 @@ public struct Point
     public override string ToString() => $"({X}, {Y})";
 }
 
-// Usage
-Point point = new Point(3, 4);
-double distance = point.DistanceFromOrigin(); // 5
-
 // Readonly struct (C# 7.2+) - the compiler enforces immutability and avoids
 // defensive copies when the struct is passed by 'in' or 'ref readonly'
 public readonly struct Money(decimal amount, string currency)
@@ -1996,9 +2000,6 @@ public readonly struct Money(decimal amount, string currency)
 Records are reference types designed for representing immutable data.
 
 ```csharp
-// Positional record (concise syntax)
-public record Person(string FirstName, string LastName, int Age);
-
 // Usage
 var person1 = new Person("John", "Doe", 30);
 var person2 = new Person("John", "Doe", 30);
@@ -2008,6 +2009,9 @@ bool areEqual = person1 == person2; // true
 
 // Non-destructive mutation with 'with' expression
 var person3 = person1 with { Age = 31 };
+
+// Positional record (concise syntax)
+public record Person(string FirstName, string LastName, int Age);
 
 // Records can also be defined with standard syntax for more flexibility
 public record Employee
@@ -2112,6 +2116,23 @@ public class MinimalLogger : ILogger
 Enums define a set of named constants.
 
 ```csharp
+// Usage
+DayOfWeek today = DayOfWeek.Monday;
+HttpStatusCode status = HttpStatusCode.OK;
+
+// Convert between enum and integer
+int dayValue = (int)today;
+DayOfWeek convertedDay = (DayOfWeek)3; // Wednesday
+
+// Parsing from string
+DayOfWeek parsed = Enum.Parse<DayOfWeek>("Friday");
+bool success = Enum.TryParse("Sunday", out DayOfWeek result);
+
+// Using flags
+Permissions userPermissions = Permissions.Read | Permissions.Write;
+bool canRead = userPermissions.HasFlag(Permissions.Read); // true
+bool canExecute = userPermissions.HasFlag(Permissions.Execute); // false
+
 // Basic enum
 public enum DayOfWeek
 {
@@ -2145,23 +2166,6 @@ public enum Permissions
     Execute = 4,
     All = Read | Write | Execute
 }
-
-// Usage
-DayOfWeek today = DayOfWeek.Monday;
-HttpStatusCode status = HttpStatusCode.OK;
-
-// Convert between enum and integer
-int dayValue = (int)today;
-DayOfWeek convertedDay = (DayOfWeek)3; // Wednesday
-
-// Parsing from string
-DayOfWeek parsed = Enum.Parse<DayOfWeek>("Friday");
-bool success = Enum.TryParse("Sunday", out DayOfWeek result);
-
-// Using flags
-Permissions userPermissions = Permissions.Read | Permissions.Write;
-bool canRead = userPermissions.HasFlag(Permissions.Read); // true
-bool canExecute = userPermissions.HasFlag(Permissions.Execute); // false
 ```
 
 ## Tuples
@@ -2274,6 +2278,11 @@ public record PersonRecord(string Name);
 To compare a class by its values, implement `IEquatable<T>` and override `Equals(object)` and `GetHashCode`. Override them together. Two equal objects must have the same hash code, or a `Dictionary` or a `HashSet` can't find them. A `record` writes all of this for you.
 
 ```csharp
+var price = new Money(10m, "EUR");
+var same = new Money(10m, "EUR");
+Console.WriteLine(price == same);                   // True
+Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
+
 public sealed class Money : IEquatable<Money>
 {
     public decimal Amount { get; }
@@ -2290,11 +2299,6 @@ public sealed class Money : IEquatable<Money>
     public static bool operator ==(Money? left, Money? right) => Equals(left, right);
     public static bool operator !=(Money? left, Money? right) => !Equals(left, right);
 }
-
-var price = new Money(10m, "EUR");
-var same = new Money(10m, "EUR");
-Console.WriteLine(price == same);                   // True
-Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
 ```
 
 ## Collections, lists inside records, and strings
@@ -2341,6 +2345,11 @@ Generics let you write a class or a method once and use it with many types, such
 ## Generic classes
 
 ```csharp
+// Usage
+var intRepo = new Repository<int>();
+intRepo.Add(42);
+int number = intRepo.Get(0);
+
 public class Repository<T>
 {
     private readonly List<T> _items = new();
@@ -2348,17 +2357,12 @@ public class Repository<T>
     public void Add(T item) => _items.Add(item);
     public T Get(int index) => _items[index];
 }
-
-// Usage
-var intRepo = new Repository<int>();
-intRepo.Add(42);
-int number = intRepo.Get(0);
 ```
 
 ## Generic methods
 
 ```csharp
-public T Echo<T>(T input) => input;
+T Echo<T>(T input) => input;
 
 // Usage - the type argument is usually inferred
 string message = Echo("Hello");
@@ -2384,18 +2388,23 @@ Constraints limit which types can be used as type arguments, and in return let y
 | `where T : allows ref struct` | `T` may be a ref struct such as `Span<T>` (C# 13+) |
 
 ```csharp
-public class EmployeeRepository<T> where T : Employee, new()
-{
-    public T Create() => new T();
-}
-
 // Multiple constraints on multiple type parameters
-public TResult Convert<TSource, TResult>(TSource value)
+TResult Convert<TSource, TResult>(TSource value)
     where TSource : notnull
     where TResult : class, new()
 {
     var result = new TResult();   // new() lets you create a TResult
     return result;
+}
+
+public class EmployeeRepository<T> where T : Employee, new()
+{
+    public T Create() => new T();
+}
+
+public class Employee
+{
+    public string Name { get; set; } = "";
 }
 ```
 
@@ -2493,6 +2502,10 @@ public class Employee : Person
 Primary constructors are a new feature in C# 12 that simplify class initialization by allowing constructor parameters to be defined directly in the class declaration. This reduces boilerplate code and makes the relationship between constructor parameters and class members more explicit.
 
 ```csharp
+// Usage
+var alice = new Person("Alice", 30);
+var bob = new Employee("Bob", 25, "Engineering");
+
 // Class with primary constructor
 public class Person(string name, int age)
 {
@@ -2519,10 +2532,6 @@ public class Employee(string name, int age, string department) : Person(name, ag
     // Extends the base version
     public override string Introduce() => $"{base.Introduce()} working in {Department}";
 }
-
-// Usage
-var alice = new Person("Alice", 30);
-var bob = new Employee("Bob", 25, "Engineering");
 ```
 
 Primary constructor parameters are not fields. If a member reads one, the compiler captures it in a hidden field, so assign it to a property or field when you need a stable, discoverable member. On `record` types the parameters become public properties instead.
@@ -2691,6 +2700,13 @@ Dog anotherDog = (Dog)animals[0];
 Types can define how built-in operators behave on them. Operators are `public static` and usually come in pairs (`==` with `!=`, `<` with `>`). C# 14 adds **instance** compound assignment and increment operators, which let you mutate in place instead of allocating a new value for `a += b`.
 
 ```csharp
+// Usage
+Vector2 a = (1, 2);          // Implicit conversion from tuple
+Vector2 b = new(3, 4);
+Vector2 sum = a + b;         // (4, 6)
+a += b;                      // Calls the instance operator +=, no new value allocated
+double length = (double)b;   // 5
+
 public struct Vector2(double x, double y)
 {
     public double X { get; set; } = x;
@@ -2728,13 +2744,6 @@ public struct Vector2(double x, double y)
     public static implicit operator Vector2((double X, double Y) t) => new(t.X, t.Y);
     public static explicit operator double(Vector2 v) => Math.Sqrt(v.X * v.X + v.Y * v.Y);
 }
-
-// Usage
-Vector2 a = (1, 2);          // Implicit conversion from tuple
-Vector2 b = new(3, 4);
-Vector2 sum = a + b;         // (4, 6)
-a += b;                      // Calls the instance operator +=, no new value allocated
-double length = (double)b;   // 5
 ```
 
 When designing class hierarchies, consider these guidelines:
@@ -2877,13 +2886,11 @@ int[] half = numbers[firstHalf];
 
 string word = "cheatsheet";
 string tail = word[^5..];          // "sheet"
+```
 
-// Implicit index access in object initializers (C# 13+)
-public class TimerRemaining
-{
-    public int[] Buffer { get; set; } = new int[10];
-}
+Since C# 13 you can also use `^` inside an object initializer:
 
+```csharp
 var countdown = new TimerRemaining
 {
     Buffer =
@@ -2892,6 +2899,11 @@ var countdown = new TimerRemaining
         [^2] = 1
     }
 };
+
+public class TimerRemaining
+{
+    public int[] Buffer { get; set; } = new int[10];
+}
 ```
 
 ## Lists
@@ -3324,24 +3336,12 @@ var (name, _) = person; // Discard the age
 Two C# 15 features make `switch` exhaustive without a `_` fallback arm. A **closed** class fixes the set of direct descendants at compile time (they must live in the same assembly), so the compiler knows when every case is covered. A **union** declares a type whose value is exactly one of several case types.
 
 ```csharp
-// Closed hierarchy: 'closed' implies abstract; derived types must be in this assembly
-public closed record class Shape;
-public record class Circle(double Radius) : Shape;
-public record class Square(double Side) : Shape;
-
 double Area(Shape shape) => shape switch
 {
     Circle(var r) => Math.PI * r * r,
     Square(var s) => s * s,
     // No warning and no default arm: the compiler knows these are all the cases
 };
-
-// Union type: a value that is a Cat, a Dog, or a Bird
-public record class Cat(string Name);
-public record class Dog(string Name);
-public record class Bird(string Name);
-
-public union Pet(Cat, Dog, Bird);
 
 Pet pet = new Dog("Rex");            // Implicit conversion from each case type
 
@@ -3351,6 +3351,18 @@ string name = pet switch
     Cat c => c.Name,
     Bird b => b.Name,                // Exhaustive: adding a case type breaks this switch
 };
+
+// Closed hierarchy: 'closed' implies abstract; derived types must be in this assembly
+public closed record class Shape;
+public record class Circle(double Radius) : Shape;
+public record class Square(double Side) : Shape;
+
+// Union type: a value that is a Cat, a Dog, or a Bird
+public record class Cat(string Name);
+public record class Dog(string Name);
+public record class Bird(string Name);
+
+public union Pet(Cat, Dog, Bird);
 ```
 
 A class that derives from a closed class is not closed itself, so other assemblies can still derive from it. Mark those classes `closed` too if you want every `switch` to stay exhaustive all the way down.
@@ -3358,8 +3370,7 @@ A class that derives from a closed class is not closed itself, so other assembli
 A union has a few more rules:
 
 ```csharp
-// Case types can be any type: classes, structs, records, interfaces, primitives
-public union IntOrString(int, string);         // Value-type cases are boxed
+// Uses Pet and pet from the example above
 
 // The compiler generates a struct with a Value property of type object?
 Pet nobody = default;                          // A default union holds null
@@ -3373,6 +3384,9 @@ string label = nobody switch
 
 // Type patterns test the contents, not the union itself
 bool isRex = pet is Dog { Name: "Rex" };
+
+// Case types can be any type: classes, structs, records, interfaces, primitives
+public union IntOrString(int, string);         // Value-type cases are boxed
 
 // A union can have a body, but no instance fields or auto-properties
 public record class Meters(double Value);
@@ -3528,6 +3542,17 @@ catch (Exception ex)
 Custom exceptions allow you to create domain-specific error types that provide more meaningful context about what went wrong in your application. They should be created when built-in exception types don't adequately capture the specific error condition.
 
 ```csharp
+// Usage (customerDatabase stands for your own data access code)
+void ProcessCustomer(int customerId)
+{
+    if (!customerDatabase.Exists(customerId))
+    {
+        throw new CustomerNotFoundException(customerId);
+    }
+    
+    // Process customer...
+}
+
 // Define custom exception
 public class CustomerNotFoundException : Exception
 {
@@ -3548,17 +3573,6 @@ public class CustomerNotFoundException : Exception
 
 // Note: the old serialization constructor and GetObjectData override are obsolete since .NET 8
 // (warning SYSLIB0051). BinaryFormatter is removed in .NET 9, so don't add them to new exceptions.
-
-// Usage
-void ProcessCustomer(int customerId)
-{
-    if (!customerDatabase.Exists(customerId))
-    {
-        throw new CustomerNotFoundException(customerId);
-    }
-    
-    // Process customer...
-}
 ```
 ## Performance considerations
 
@@ -3830,7 +3844,7 @@ public async Task ProcessAsTheyCompleteAsync(IEnumerable<string> urls)
     await foreach (Task<string> finished in Task.WhenEach(downloads))
     {
         string result = await finished;   // Already completed, so this just unwraps or throws
-        Console.WriteLine($"Got {result.Length} bytes");
+        Console.WriteLine($"Got {result.Length} characters");
     }
 }
 

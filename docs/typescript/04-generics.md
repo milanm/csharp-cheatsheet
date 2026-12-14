@@ -138,10 +138,17 @@ C# types can't be computed from other types. For the usual cases there are other
 <div class="pair">
 
 ```ts title="TypeScript"
-function isArrayOf<T>(value: unknown): value is T[] {
-  // T is gone at run time, so only the array part can be checked
-  return Array.isArray(value);
+// T is gone at run time, so the caller passes a check for one item
+function isArrayOf<T>(
+  value: unknown,
+  isItem: (item: unknown) => item is T
+): value is T[] {
+  return Array.isArray(value) && value.every(isItem);
 }
+
+const isText = (x: unknown): x is string => typeof x === "string";
+isArrayOf(["Ana"], isText);   // true
+isArrayOf([42], isText);      // false
 ```
 
 ```csharp title="C#"

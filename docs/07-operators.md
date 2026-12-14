@@ -113,10 +113,10 @@ The [Pattern matching](#pattern-matching) section shows what `is` can do with pa
 `with` makes a copy of a record, a struct or an anonymous type and changes the properties you list. The original stays as it was. The copy is shallow, so a list inside it is shared.
 
 ```csharp
-public record Person(string Name, int Age);
-
 var alice = new Person("Alice", 30);
 var older = alice with { Age = 31 };   // New Person("Alice", 31); alice is unchanged
+
+public record Person(string Name, int Age);
 ```
 
 ## nameof, sizeof and default
@@ -160,9 +160,6 @@ int constant = unchecked(int.MaxValue + 1);   // A constant overflow does not co
 `&`, `|`, `^` and `~` work on the bits of integers and on `[Flags]` enums. `>>>` (C# 11+) shifts right without keeping the sign bit.
 
 ```csharp
-[Flags]
-public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
-
 Access rights = Access.Read | Access.Write;     // Combine flags
 bool canWrite = (rights & Access.Write) != 0;   // Test a flag
 bool canRead = rights.HasFlag(Access.Read);
@@ -171,6 +168,9 @@ rights &= ~Access.Write;                        // Remove a flag
 int negative = -16;
 int signed = negative >> 2;      // -4, keeps the sign
 int unsigned = negative >>> 2;   // 1073741820, fills with zeros (C# 11+)
+
+[Flags]
+public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
 ```
 
 ## Operator overloading

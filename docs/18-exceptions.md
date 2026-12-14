@@ -133,6 +133,17 @@ catch (Exception ex)
 Custom exceptions allow you to create domain-specific error types that provide more meaningful context about what went wrong in your application. They should be created when built-in exception types don't adequately capture the specific error condition.
 
 ```csharp
+// Usage (customerDatabase stands for your own data access code)
+void ProcessCustomer(int customerId)
+{
+    if (!customerDatabase.Exists(customerId))
+    {
+        throw new CustomerNotFoundException(customerId);
+    }
+    
+    // Process customer...
+}
+
 // Define custom exception
 public class CustomerNotFoundException : Exception
 {
@@ -153,17 +164,6 @@ public class CustomerNotFoundException : Exception
 
 // Note: the old serialization constructor and GetObjectData override are obsolete since .NET 8
 // (warning SYSLIB0051). BinaryFormatter is removed in .NET 9, so don't add them to new exceptions.
-
-// Usage
-void ProcessCustomer(int customerId)
-{
-    if (!customerDatabase.Exists(customerId))
-    {
-        throw new CustomerNotFoundException(customerId);
-    }
-    
-    // Process customer...
-}
 ```
 ## Performance considerations
 

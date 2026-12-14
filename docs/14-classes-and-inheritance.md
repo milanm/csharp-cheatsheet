@@ -60,6 +60,10 @@ public class Employee : Person
 Primary constructors are a new feature in C# 12 that simplify class initialization by allowing constructor parameters to be defined directly in the class declaration. This reduces boilerplate code and makes the relationship between constructor parameters and class members more explicit.
 
 ```csharp
+// Usage
+var alice = new Person("Alice", 30);
+var bob = new Employee("Bob", 25, "Engineering");
+
 // Class with primary constructor
 public class Person(string name, int age)
 {
@@ -86,10 +90,6 @@ public class Employee(string name, int age, string department) : Person(name, ag
     // Extends the base version
     public override string Introduce() => $"{base.Introduce()} working in {Department}";
 }
-
-// Usage
-var alice = new Person("Alice", 30);
-var bob = new Employee("Bob", 25, "Engineering");
 ```
 
 Primary constructor parameters are not fields. If a member reads one, the compiler captures it in a hidden field, so assign it to a property or field when you need a stable, discoverable member. On `record` types the parameters become public properties instead.
@@ -258,6 +258,13 @@ Dog anotherDog = (Dog)animals[0];
 Types can define how built-in operators behave on them. Operators are `public static` and usually come in pairs (`==` with `!=`, `<` with `>`). C# 14 adds **instance** compound assignment and increment operators, which let you mutate in place instead of allocating a new value for `a += b`.
 
 ```csharp
+// Usage
+Vector2 a = (1, 2);          // Implicit conversion from tuple
+Vector2 b = new(3, 4);
+Vector2 sum = a + b;         // (4, 6)
+a += b;                      // Calls the instance operator +=, no new value allocated
+double length = (double)b;   // 5
+
 public struct Vector2(double x, double y)
 {
     public double X { get; set; } = x;
@@ -295,13 +302,6 @@ public struct Vector2(double x, double y)
     public static implicit operator Vector2((double X, double Y) t) => new(t.X, t.Y);
     public static explicit operator double(Vector2 v) => Math.Sqrt(v.X * v.X + v.Y * v.Y);
 }
-
-// Usage
-Vector2 a = (1, 2);          // Implicit conversion from tuple
-Vector2 b = new(3, 4);
-Vector2 sum = a + b;         // (4, 6)
-a += b;                      // Calls the instance operator +=, no new value allocated
-double length = (double)b;   // 5
 ```
 
 When designing class hierarchies, consider these guidelines:

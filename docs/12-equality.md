@@ -41,6 +41,11 @@ public record PersonRecord(string Name);
 To compare a class by its values, implement `IEquatable<T>` and override `Equals(object)` and `GetHashCode`. Override them together. Two equal objects must have the same hash code, or a `Dictionary` or a `HashSet` can't find them. A `record` writes all of this for you.
 
 ```csharp
+var price = new Money(10m, "EUR");
+var same = new Money(10m, "EUR");
+Console.WriteLine(price == same);                   // True
+Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
+
 public sealed class Money : IEquatable<Money>
 {
     public decimal Amount { get; }
@@ -57,11 +62,6 @@ public sealed class Money : IEquatable<Money>
     public static bool operator ==(Money? left, Money? right) => Equals(left, right);
     public static bool operator !=(Money? left, Money? right) => !Equals(left, right);
 }
-
-var price = new Money(10m, "EUR");
-var same = new Money(10m, "EUR");
-Console.WriteLine(price == same);                   // True
-Console.WriteLine(new HashSet<Money> { price, same }.Count);   // 1
 ```
 
 ## Collections, lists inside records, and strings

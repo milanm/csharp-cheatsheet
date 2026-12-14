@@ -9,6 +9,18 @@ C# has several kinds of types for your own data: classes, structs, records, inte
 Classes are reference types that encapsulate data and behavior.
 
 ```csharp
+// Usage
+Person person = new Person();
+person.Name = "Alice";
+person.Age = 30;
+person.Introduce();
+
+Person bob = new Person("Bob", 25);
+string description = bob.GetDescription();
+bool isAdult = bob.IsAdult;
+
+bool isValid = Person.IsValidAge(20);
+
 // Basic class definition
 public class Person
 {
@@ -57,18 +69,6 @@ public class Person
         return age >= MinimumAge;
     }
 }
-
-// Usage
-Person person = new Person();
-person.Name = "Alice";
-person.Age = 30;
-person.Introduce();
-
-Person bob = new Person("Bob", 25);
-string description = bob.GetDescription();
-bool isAdult = bob.IsAdult;
-
-bool isValid = Person.IsValidAge(20);
 ```
 
 ## Structs
@@ -78,6 +78,10 @@ Structs are value types and are suitable for small, immutable data structures.
 Since C# 10, structs can have field and property initializers and an explicit parameterless constructor. Before that, initializers were only allowed on `static` or `const` members. Note that `default(Point)` still bypasses every initializer and constructor, so don't rely on them for invariants.
 
 ```csharp
+// Usage
+Point point = new Point(3, 4);
+double distance = point.DistanceFromOrigin(); // 5
+
 // Basic struct definition
 public struct Point
 {
@@ -102,10 +106,6 @@ public struct Point
     public override string ToString() => $"({X}, {Y})";
 }
 
-// Usage
-Point point = new Point(3, 4);
-double distance = point.DistanceFromOrigin(); // 5
-
 // Readonly struct (C# 7.2+) - the compiler enforces immutability and avoids
 // defensive copies when the struct is passed by 'in' or 'ref readonly'
 public readonly struct Money(decimal amount, string currency)
@@ -121,9 +121,6 @@ public readonly struct Money(decimal amount, string currency)
 Records are reference types designed for representing immutable data.
 
 ```csharp
-// Positional record (concise syntax)
-public record Person(string FirstName, string LastName, int Age);
-
 // Usage
 var person1 = new Person("John", "Doe", 30);
 var person2 = new Person("John", "Doe", 30);
@@ -133,6 +130,9 @@ bool areEqual = person1 == person2; // true
 
 // Non-destructive mutation with 'with' expression
 var person3 = person1 with { Age = 31 };
+
+// Positional record (concise syntax)
+public record Person(string FirstName, string LastName, int Age);
 
 // Records can also be defined with standard syntax for more flexibility
 public record Employee
@@ -237,6 +237,23 @@ public class MinimalLogger : ILogger
 Enums define a set of named constants.
 
 ```csharp
+// Usage
+DayOfWeek today = DayOfWeek.Monday;
+HttpStatusCode status = HttpStatusCode.OK;
+
+// Convert between enum and integer
+int dayValue = (int)today;
+DayOfWeek convertedDay = (DayOfWeek)3; // Wednesday
+
+// Parsing from string
+DayOfWeek parsed = Enum.Parse<DayOfWeek>("Friday");
+bool success = Enum.TryParse("Sunday", out DayOfWeek result);
+
+// Using flags
+Permissions userPermissions = Permissions.Read | Permissions.Write;
+bool canRead = userPermissions.HasFlag(Permissions.Read); // true
+bool canExecute = userPermissions.HasFlag(Permissions.Execute); // false
+
 // Basic enum
 public enum DayOfWeek
 {
@@ -270,23 +287,6 @@ public enum Permissions
     Execute = 4,
     All = Read | Write | Execute
 }
-
-// Usage
-DayOfWeek today = DayOfWeek.Monday;
-HttpStatusCode status = HttpStatusCode.OK;
-
-// Convert between enum and integer
-int dayValue = (int)today;
-DayOfWeek convertedDay = (DayOfWeek)3; // Wednesday
-
-// Parsing from string
-DayOfWeek parsed = Enum.Parse<DayOfWeek>("Friday");
-bool success = Enum.TryParse("Sunday", out DayOfWeek result);
-
-// Using flags
-Permissions userPermissions = Permissions.Read | Permissions.Write;
-bool canRead = userPermissions.HasFlag(Permissions.Read); // true
-bool canExecute = userPermissions.HasFlag(Permissions.Execute); // false
 ```
 
 ## Tuples
