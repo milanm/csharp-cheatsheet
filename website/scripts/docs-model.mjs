@@ -59,7 +59,7 @@ export const topicGroups = [
   },
   {
     label: "Advanced",
-    items: ["pattern-matching", "exceptions", "disposing-resources", "asynchronous-programming", "delegates-and-events", "code-organization", "whats-new-in-c-14-and-c-15"],
+    items: ["pattern-matching", "exceptions", "disposing-resources", "asynchronous-programming", "delegates-and-events", "code-organization", "whats-new-in-c-14-and-c-15", "common-mistakes"],
   },
 ];
 

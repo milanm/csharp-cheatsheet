@@ -143,6 +143,11 @@ export const seo = {
     description:
       "Every new feature in C# 14 (.NET 10) and C# 15 (.NET 11) in two tables: extension members, the field keyword, union types and closed hierarchies, with examples.",
   },
+  "common-mistakes": {
+    title: "Common C# Mistakes and How to Fix Them",
+    description:
+      "12 common C# mistakes, each with the wrong code, the real output and the fix: throw ex, First vs Single, Any(), IQueryable, Task.WhenAll, const, DateTime.Now.",
+  },
   typescript: {
     title: "C# for TypeScript Developers: Side-by-Side Cheat Sheet",
     description:
