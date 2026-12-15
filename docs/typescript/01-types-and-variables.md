@@ -101,7 +101,7 @@ public record Point(int X, int Y);
 
 </div>
 
-A record gives you a constructor, read-only properties, value equality, and a readable `ToString()` in one line. For data you pass around, a record is the closest match to a TypeScript interface. `with` copies only the top level, so nested objects, such as a list, are shared by both copies. Use a C# `interface` when you want a contract that several classes implement. See [Records](../11-data-types.md#records-c-90).
+A record gives you a constructor, read-only properties, value equality, and a readable `ToString()` in one line. For data you pass around, a record is the closest match to a TypeScript interface. `with` copies only the top level, so nested objects, such as a list, are shared by both copies. Use a C# `interface` when you want a contract that several classes implement. See [Records](../11-data-types.md#records-c-9).
 
 <div class="pair">
 

@@ -15,7 +15,7 @@ A quick index of the newest language features, with links to where each one is c
 | [First-class spans](#collection-expressions-c-12) | Implicit conversions among `T[]`, `Span<T>`, `ReadOnlySpan<T>`; spans as extension receivers |
 | [Lambda parameter modifiers](#lambda-expressions) | `(text, out result) => ...` without parameter types |
 | [Partial constructors and events](#partial-classes-and-members) | Complete the partial member story for source generators |
-| [User-defined compound assignment](#operator-overloading) | Instance `operator +=` and `operator ++` that mutate in place |
+| [User-defined compound assignment](#operator-overloading-1) | Instance `operator +=` and `operator ++` that mutate in place |
 | [File-based app directives](#file-based-apps-net-10) | `#:package`, `#:sdk`, `#:property`, `#:project` |
 
 ## C# 15 (.NET 11, released November 2026)

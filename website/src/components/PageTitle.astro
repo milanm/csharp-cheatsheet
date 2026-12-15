@@ -6,6 +6,8 @@ import Default from "@astrojs/starlight/components/PageTitle.astro";
 import { tracks } from "../../scripts/docs-model.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id;
+// The home page draws its own title in the hero (scripts/sync-docs.mjs, homePage).
+const isHome = id === "index" || id === "";
 const track = tracks.find((t) => id.startsWith(`${t.folder}/`));
 const title = Astro.locals.starlightRoute.entry.data.title;
 ---
@@ -19,7 +21,7 @@ const title = Astro.locals.starlightRoute.entry.data.title;
     </nav>
   )
 }
-<Default />
+{!isHome && <Default />}
 
 <script>
   // Desktop: bring the current page's sidebar link into view when it is below the fold.

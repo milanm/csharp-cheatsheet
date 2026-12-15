@@ -39,6 +39,7 @@ export default defineConfig({
       // SocialIcons: "Newsletter" as a word in the header, not an icon.
       components: {
         Footer: "./src/components/Footer.astro",
+        Head: "./src/components/Head.astro",
         PageTitle: "./src/components/PageTitle.astro",
         SocialIcons: "./src/components/SocialIcons.astro",
       },
@@ -72,7 +73,11 @@ export default defineConfig({
         // Self-hosted fonts (Fontsource): DM Sans with the optical size axis, JetBrains Mono.
         "@fontsource-variable/dm-sans/opsz.css",
         "@fontsource-variable/jetbrains-mono",
+        // Lilita One for page titles, as in Milan's timeline graphics.
+        "@fontsource/lilita-one",
+        "./src/styles/tokens.css",
         "./src/styles/brand.css",
+        "./src/styles/timeline.css",
       ],
       // Code lines in docs/ are at most 66 characters, and 50 in the TypeScript pairs
       // (scripts/check-examples.cs checks both), so they fit a desktop column. On a phone
@@ -85,11 +90,25 @@ export default defineConfig({
         styleOverrides: {
           // Code gets a tighter line height than the text (Starlight uses 1.75 for both).
           codeLineHeight: "1.6",
+          // A flat well, no frame: the code sits on the page like the boxes in his graphics.
+          borderWidth: "0px",
+          borderRadius: "10px",
+          codeBackground: "var(--sl-color-gray-6)",
+          codePaddingBlock: "1rem",
+          codePaddingInline: "1.25rem",
           // Titles in the code frames at 15px, like the sidebar.
           uiFontSize: "0.9375rem",
           // No colored rule on top of the active tab: flat tabs, divided by lines.
           // The line under the tab bar runs under the title too.
-          frames: { editorActiveTabIndicatorTopColor: "transparent", editorActiveTabIndicatorBottomColor: "var(--tw-line)" },
+          frames: {
+            editorActiveTabIndicatorTopColor: "transparent",
+            editorActiveTabIndicatorBottomColor: "var(--tw-line)",
+            // The well: a shade darker than the page in both themes.
+            editorBackground: "var(--sl-color-gray-6)",
+            terminalBackground: "var(--sl-color-gray-6)",
+            editorActiveTabBackground: "var(--sl-color-gray-6)",
+            editorTabBarBackground: "var(--sl-color-black)",
+          },
         },
       },
     }),

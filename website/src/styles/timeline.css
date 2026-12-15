@@ -1,0 +1,320 @@
+/* The C# version timeline on /csharp-versions/ (see scripts/versions-page.mjs), drawn like
+   Milan's C#/.NET timeline graphics: the month, a dot on a dotted line, a hand-lettered
+   teal C# chip with its main features under it, the .NET chip in its era color, and a
+   column of runtime bands on the right. Flat, no boxes: rows sit on the page.
+   The picker (scripts/versions-picker.js) adds .is-new to the rows that are new for you.
+   The list has the not-content class, so Starlight's list spacing stays out of it. */
+
+.sl-markdown-content .tl {
+  /* Height of the first line of a row: the C# chip. The date, the dot and the .NET chip
+     line up on it. Fixed heights, so the line does not move when Excalifont loads. */
+  --tl-line: 2.375rem;
+  --tl-dot: 0.875rem;
+  --tl-date-w: 5.25rem;
+  --tl-dot-w: 2rem;
+  --tl-plat-w: 12.25rem;
+  --tl-tint: color-mix(in srgb, var(--era-new) 10%, var(--sl-color-bg));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+  column-gap: 0.75rem;
+  border-bottom: 1px solid var(--tw-line);
+}
+:root:not([data-theme="light"]) .sl-markdown-content .tl {
+  --tl-tint: color-mix(in srgb, var(--era-new) 16%, var(--sl-color-bg));
+}
+.sl-markdown-content .tl :where(li, p, div, time) {
+  margin: 0;
+}
+
+/* One row: date, dot, C# chip and features, .NET chip. */
+.sl-markdown-content .tl-row {
+  grid-column: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-date-w) var(--tl-dot-w) minmax(0, 1fr) var(--tl-plat-w);
+  align-items: start;
+  padding-block: 0.875rem;
+}
+/* The dotted line, through the dots, from the newest version to the oldest. */
+.sl-markdown-content .tl-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--tl-date-w) + var(--tl-dot-w) / 2 - 1px);
+  border-left: 2px dotted var(--sl-color-gray-4);
+}
+.sl-markdown-content .tl-row:first-child::before {
+  top: calc(0.875rem + var(--tl-line) / 2);
+}
+.sl-markdown-content .tl-row:nth-last-child(1 of .tl-row)::before {
+  bottom: calc(100% - 0.875rem - var(--tl-line) / 2);
+}
+
+.sl-markdown-content .tl-date {
+  grid-column: 1;
+  padding-right: 0.5rem;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  line-height: var(--tl-line);
+  color: var(--sl-color-gray-3);
+  font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content .tl-dot {
+  grid-column: 2;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--tl-dot);
+  height: var(--tl-dot);
+  margin-top: calc((var(--tl-line) - var(--tl-dot)) / 2);
+  border-radius: 50%;
+  border: 2px solid var(--sl-color-gray-3);
+  background: var(--sl-color-bg);
+}
+.sl-markdown-content .tl-main {
+  grid-column: 3;
+  min-width: 0;
+  padding-right: 1rem;
+}
+
+/* The C# chip: hand lettering in his teal box. A link for C# 6 to 15, plain for older. */
+.sl-markdown-content .tl-cs {
+  display: inline-block;
+  box-sizing: border-box;
+  height: var(--tl-line);
+  padding: 0 0.875rem;
+  font-family: var(--font-hand);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: calc(var(--tl-line) - 4px);
+  white-space: nowrap;
+  color: var(--era-ink);
+  background: var(--era-cs);
+  border: 2px solid var(--era-cs-edge);
+  border-radius: 10px;
+  text-decoration: none;
+}
+.sl-markdown-content a.tl-cs:hover {
+  border-color: var(--era-ink);
+}
+.sl-markdown-content .tl-fs {
+  margin-top: 0.375rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+}
+.sl-markdown-content .tl-more {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+}
+.sl-markdown-content .tl-more:hover {
+  text-decoration-thickness: 2px;
+}
+.sl-markdown-content .tl :is(.tl-cs, .tl-more):focus-visible {
+  outline: 3px solid var(--sl-color-text-accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* The .NET chip, in the era color of its family. */
+.sl-markdown-content .tl-plat {
+  grid-column: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  min-height: var(--tl-line);
+}
+.sl-markdown-content .tl-chip {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 2rem;
+  padding: 0 0.625rem;
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: calc(2rem - 4px);
+  white-space: nowrap;
+  color: var(--era-ink);
+  border: 2px solid;
+  border-radius: 10px;
+}
+.sl-markdown-content .tl-framework { background: var(--era-framework); border-color: var(--era-framework-edge); }
+.sl-markdown-content .tl-core { background: var(--era-core); border-color: var(--era-core-edge); }
+.sl-markdown-content .tl-net { background: var(--era-net); border-color: var(--era-net-edge); }
+.sl-markdown-content .tl-tools { background: var(--era-tools); border-color: var(--era-tools-edge); }
+
+/* The runtime as text: read out on wide screens, where the band shows it; shown next to
+   the .NET chip on phones. */
+.sl-markdown-content .tl-rt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The runtime bands: one per run of rows with the same runtime (grid-row set in the HTML). */
+.sl-markdown-content .tl-band {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 0.1875rem;
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.sl-markdown-content .tl-band span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+/* A long band keeps its name in view while you scroll, so it never reads as a bare
+   colored stripe. Hand lettering, as on the home page map. */
+.sl-markdown-content .tl-band {
+  align-items: flex-start;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+.sl-markdown-content .tl-band span {
+  position: sticky;
+  top: calc(var(--sl-nav-height, 4rem) + 1.5rem);
+  padding-block: 0.75rem;
+}
+.sl-markdown-content .tl-rt-core { background: var(--rt-core); }
+.sl-markdown-content .tl-rt-clr1 { background: var(--rt-clr1); }
+.sl-markdown-content .tl-rt-clr2 { background: var(--rt-clr2); }
+
+/* White on the light blue is 2.5:1, so this band has dark ink (6.2:1). */
+.sl-markdown-content .tl-rt-clr4 { background: var(--rt-clr4); color: var(--era-ink); }
+
+/* New for you: a soft tint across the whole row, a filled dot, a purple C# chip. */
+.sl-markdown-content .tl-row:not(.is-new) .tl-new {
+  display: none;
+}
+.sl-markdown-content .tl-row.is-new {
+  background: var(--tl-tint);
+}
+.sl-markdown-content .tl-row.is-new .tl-dot {
+  background: var(--era-new);
+  border-color: var(--era-new);
+}
+.sl-markdown-content .tl-row.is-new .tl-cs {
+  color: #fff;
+  background: var(--era-new);
+  border-color: var(--era-new-edge);
+}
+.sl-markdown-content .tl-row.is-new a.tl-cs:hover {
+  border-color: var(--era-ink);
+}
+
+/* Wide screens: a line from the C# chip to its .NET chip, as in the version map on the
+   home page, so the two read as one pair across the gap. */
+@media (min-width: 40rem) {
+  .sl-markdown-content .tl-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .sl-markdown-content .tl-main::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-inline: 0.375rem 0.5rem;
+    border-top: 2px solid var(--sl-color-gray-4);
+  }
+  .sl-markdown-content .tl-cs {
+    justify-self: start;
+  }
+  .sl-markdown-content .tl-fs {
+    grid-column: 1 / -1;
+    padding-right: 1rem;
+  }
+}
+
+/* Between phone and desktop the columns get narrower. */
+@media (max-width: 47.99rem) {
+  .sl-markdown-content .tl {
+    --tl-date-w: 4.75rem;
+    --tl-dot-w: 1.75rem;
+    --tl-plat-w: 11.5rem;
+  }
+}
+
+/* Phones: no band column. Each row is the dot on the left and, next to it, the date,
+   the chip with its features, and the .NET chip with the runtime. Lines divide the rows. */
+@media (max-width: 39.99rem) {
+  .sl-markdown-content .tl {
+    --tl-dot-w: 1.5rem;
+    display: block;
+  }
+  .sl-markdown-content .tl-band {
+    display: none;
+  }
+  .sl-markdown-content .tl-row {
+    grid-template-columns: var(--tl-dot-w) minmax(0, 1fr);
+    column-gap: 0.625rem;
+    padding-block: 0.875rem 1rem;
+    padding-inline-end: 0.75rem;
+  }
+  .sl-markdown-content .tl-row + .tl-row {
+    border-top: 1px solid var(--tw-line);
+  }
+  .sl-markdown-content .tl-row::before {
+    left: calc(var(--tl-dot-w) / 2 - 1px);
+  }
+  .sl-markdown-content .tl-row:first-child::before {
+    top: calc(0.875rem + 0.75rem);
+  }
+  .sl-markdown-content .tl-row:nth-last-child(1 of .tl-row)::before {
+    bottom: calc(100% - 0.875rem - 0.75rem);
+  }
+  .sl-markdown-content .tl-date {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+    text-align: left;
+    line-height: 1.5rem;
+  }
+  .sl-markdown-content .tl-dot {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: calc((1.5rem - var(--tl-dot)) / 2);
+  }
+  .sl-markdown-content .tl-main {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0.375rem;
+    padding: 0;
+  }
+  .sl-markdown-content .tl-plat {
+    grid-column: 2;
+    grid-row: 3;
+    min-height: 0;
+    margin-top: 0.75rem;
+  }
+  .sl-markdown-content .tl-rt {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 0.9375rem;
+    color: var(--sl-color-gray-3);
+  }
+}

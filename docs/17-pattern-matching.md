@@ -4,6 +4,16 @@
 
 A pattern checks the shape of a value: its type, its properties or its elements. Patterns work in `is` expressions and in `switch`, and they replace long chains of `if` statements and casts.
 
+| Example | Pattern | What it does |
+|---|---|---|
+| `string s` | [Type](#type-patterns) | Checks the type and casts in one step |
+| `{ Age: >= 30 }` | [Property](#property-patterns) | Checks the values of properties |
+| `(> 0, > 0)` | [Tuple](#tuple-patterns) | Checks several values at once |
+| `and` `or` `not` | [Logical](#logical-patterns) | Combines patterns, as in `> 0 and < 10` (C# 9+) |
+| `[> 0, ..]` | [List](#list-patterns-c-11) | Checks the elements of an array or a list (C# 11+) |
+| `_` | [Discard](#discard-pattern) | Matches anything. Often the last `switch` arm |
+| `closed` `union` | [Closed hierarchies and unions](#closed-hierarchies-and-union-types-c-15) | A `switch` covers every case without `_` (C# 15+) |
+
 ## Type patterns
 
 **Type patterns** allow you to check the type of an object and cast it in a single operation. This is particularly useful in `is` expressions and switch statements.
@@ -18,7 +28,7 @@ if (value is string text)
     Console.WriteLine(text.ToUpper());
 }
 
-// Switch expression with type patterns (C# 8.0+)
+// Switch expression with type patterns (C# 8+)
 string GetDisplayName(object item) => item switch
 {
     Person p => $"Person: {p.Name}",
@@ -82,7 +92,7 @@ string GetQuadrant(int x, int y) => (x, y) switch
 **Logical patterns** allow you to combine multiple conditions using logical operators like `and`, `or`, and `not`. This is useful for creating complex matching conditions.
 
 ```csharp
-// 'and', 'or', and 'not' patterns (C# 9.0+)
+// 'and', 'or', and 'not' patterns (C# 9+)
 if (person is { Age: > 20 and < 30, Name: "Alice" or "Bob" })
 {
     Console.WriteLine(
@@ -100,7 +110,7 @@ string CheckValue(int value) => value switch
 };
 ```
 
-## List patterns (C# 11.0+)
+## List patterns (C# 11+)
 
 **List patterns** allow you to match against the structure of collections, making it easier to work with arrays and lists.
 

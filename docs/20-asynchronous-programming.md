@@ -6,7 +6,7 @@ Asynchronous code does not block a thread while it waits for a file, a database 
 
 ## When to use asynchronous programming
 
-Understanding when to use async code is crucial. Use async code for **I/O-bound operations**:
+It is important to know when to use async code. Use it for **I/O-bound operations**:
 - Network requests
 - Database operations
 - File system operations
@@ -289,7 +289,7 @@ public async Task<string> DownloadWithTimeoutAsync(
 }
 ```
 
-## ValueTask and async streams (C# 8.0+)
+## ValueTask and async streams (C# 8+)
 
 `ValueTask` and async streams are newer features that enhance async programming in specific scenarios by improving performance and extending the asynchronous model to sequences.
 

@@ -18,7 +18,7 @@ namespace MyApplication.DataAccess
     }
 }
 
-// File-scoped namespaces (C# 10.0+)
+// File-scoped namespaces (C# 10+)
 namespace MyApplication.Business;
 
 public class Customer
@@ -40,7 +40,7 @@ public class Customer
 Using directives specify which namespaces are referenced in your code, allowing you to use types from those namespaces without fully qualifying them. They improve code readability by reducing repetition.
 
 ```csharp
-// Global using (C# 10.0+), applies to every file in the project.
+// Global using (C# 10+), applies to every file in the project.
 // Many projects keep them together in one file, such as
 // GlobalUsings.cs.
 // Global using directives come before all other using directives.
@@ -55,7 +55,7 @@ using System.Text;
 // Alias namespace
 using IO = System.IO;
 
-// Static imports (C# 6.0+)
+// Static imports (C# 6+)
 using static System.Math;
 using static System.Console;
 
@@ -270,16 +270,16 @@ public class PropertyDemo
     // If the type already has a member named 'field', use @field
     // or this.field to reach it
     
-    // Expression-bodied property (C# 6.0+)
+    // Expression-bodied property (C# 6+)
     public bool IsAdult => Age >= 18;
     
     // Property with different access levels
     public string Email { get; private set; }
     
-    // Init-only property (C# 9.0+)
+    // Init-only property (C# 9+)
     public string Id { get; init; }
     
-    // Required property (C# 11.0+)
+    // Required property (C# 11+)
     public required string Username { get; set; }
     
     // Indexers

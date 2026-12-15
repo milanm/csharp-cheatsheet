@@ -1,6 +1,10 @@
 // The "What am I missing?" picker on /csharp-versions/, inlined into the page right
-// after the list of versions, so it runs before the first paint and nothing moves.
-// Without JavaScript the picker stays hidden and the list shows every version.
+// after the result line, above the version timeline, so the picker and its sentence are
+// in place before the first paint and nothing moves. window.cvMark, called by a one-line
+// script right after the timeline, marks its rows and shows the link to share.
+// Without JavaScript the picker stays hidden and the timeline shows with no marks.
+// The picker never hides a row: it marks the versions after "I use", up to "Move to",
+// as new for you (timeline.css draws the mark) and writes "+6 features" in their links.
 // ?from=12&to=14 in the URL picks the versions, so a list can be shared as a link.
 // Without to, the target is the newest version.
 (() => {
@@ -9,15 +13,11 @@
   const target = document.getElementById("cv-to");
   const targetField = document.getElementById("cv-to-field");
   const result = document.getElementById("cv-result");
-  const list = document.getElementById("cv-list");
-  const rows = [...list.querySelectorAll(".cv-row")];
-  const copy = document.getElementById("cv-copy");
-  const status = document.getElementById("cv-copied");
   const rank = (v) => data.order.indexOf(v);
   const framework = new Map(data.versions.map((v) => [v.version, v.framework]));
   const total = data.count;
   const latest = data.order[data.order.length - 1];
-  const nbsp = "\u00a0";
+  const nbsp = " ";
 
   const params = new URLSearchParams(location.search);
   const from = params.get("from");
@@ -42,21 +42,31 @@
     return url;
   }
 
+  // A version is new for you when it comes after "I use", up to "Move to".
+  const isNew = (v) => select.value !== latest && rank(v) > rank(select.value) && rank(v) <= rank(target.value);
+
+  // The timeline rows of C# 6 to 15 carry a count; C# 1.0 to 5.0 are older than any
+  // version you can pick. Before the timeline is parsed there are no rows yet.
+  function mark() {
+    const list = document.getElementById("cv-list");
+    if (!list) return;
+    for (const row of list.querySelectorAll(".tl-row[data-count]")) {
+      const n = Number(row.dataset.count);
+      const on = isNew(row.dataset.version);
+      row.classList.toggle("is-new", on);
+      row.querySelector(".tl-n").textContent = `${on ? "+" : ""}${n} ${n === 1 ? "feature" : "features"}`;
+    }
+  }
+
   function show() {
     const mine = select.value;
     const goal = target.value;
-    let count = 0;
-    for (const row of rows) {
-      const v = row.dataset.version;
-      const inRange = mine !== latest && rank(v) > rank(mine) && rank(v) <= rank(goal);
-      row.hidden = !inRange;
-      if (inRange) count += Number(row.dataset.count);
-    }
-    list.hidden = mine === latest;
+    mark();
     if (mine === latest) {
       result.textContent = `You are on the newest version, so all ${total} features on this page are yours.`;
       return;
     }
+    const count = data.features.filter((f) => isNew(f.version)).length;
     const fw = framework.get(goal);
     const runsOn = fw ? ` C#${nbsp}${goal} is the default when you target ${fw}.` : "";
     result.textContent =
@@ -72,12 +82,18 @@
   }
 
   limitTarget();
-  // A version in the URL that was ignored or changed is replaced by what the list shows.
+  // A version in the URL that was ignored or changed is replaced by what the picker shows.
   if (params.has("from") || params.has("to")) history.replaceState(null, "", listUrl());
   show();
-  for (const id of ["cv-picker", "cv-result", "cv-share"]) document.getElementById(id).hidden = false;
+  for (const id of ["cv-picker", "cv-result"]) document.getElementById(id).hidden = false;
+  // Right after the timeline and the link to share: mark the rows, show the link.
+  window.cvMark = () => {
+    mark();
+    const share = document.getElementById("cv-share");
+    if (share) share.hidden = false;
+  };
 
-  // A link to a feature (from the list, another page or a shared URL) opens its row.
+  // A link to a feature (from another page or a shared URL) opens its row.
   // The heading sits in the row's summary, which is always visible, so the browser's own
   // scroll to the anchor lands on it; scrolling here would break the back button.
   function openTarget(id) {
@@ -102,8 +118,13 @@
 
   select.addEventListener("change", changed);
   target.addEventListener("change", changed);
+
+  // The button sits under the timeline, so it is found when it is clicked.
   let timer;
-  copy.addEventListener("click", async () => {
+  document.addEventListener("click", async (e) => {
+    const copy = e.target.closest?.("#cv-copy");
+    if (!copy) return;
+    const status = document.getElementById("cv-copied");
     const url = listUrl();
     url.hash = "which-c-version-do-you-use";
     try {

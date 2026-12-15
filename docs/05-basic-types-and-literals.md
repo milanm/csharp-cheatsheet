@@ -6,6 +6,18 @@ Every variable in C# has a type, and the compiler checks it. This page covers th
 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
+| Use it for | Type and literal |
+|---|---|
+| Whole numbers | `int`: `42`, hex `0x2A`, binary `0b101010` |
+| Bigger whole numbers | `long`: `42L` |
+| Measurements | `double`: `3.14`, needs no suffix |
+| A smaller `double` | `float`: `3.14f`, less precise |
+| Money | `decimal`: `9.99m` |
+| Yes or no | `bool`: `true`, `false` |
+| One character | `char`: `'A'`, `'\n'` |
+| Text | `string`: `"Hello"` |
+| A number or null | `int?`: `null` |
+
 ## Numeric types
 
 Use `int` for whole numbers, `double` for measurements and `decimal` for money, where small rounding errors are not acceptable. A suffix on the literal sets its type: `L` for `long`, `f` for `float` and `m` for `decimal`.

@@ -14,7 +14,7 @@ string greeting = "Hello";
 string name = "World";
 string message = greeting + " " + name; // "Hello World"
 
-// String interpolation (C# 6.0+)
+// String interpolation (C# 6+)
 string interpolated = $"{greeting} {name}!"; // "Hello World!"
 string padded = $"Order {7:D3}";              // "Order 007"
 ```

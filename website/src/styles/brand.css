@@ -1,5 +1,7 @@
-/* Tech World With Milan colors on top of Starlight.
-   Purple is the only accent. Flat surfaces, separated by lines. */
+/* Tech World With Milan look on top of Starlight, in the style of Milan's own graphics
+   (direction A, 15.12.2026): warm paper, slate ink, a violet accent for links, and the
+   era colors of his C#/.NET timeline (tokens.css) where they carry meaning.
+   Flat surfaces, separated by lines. */
 
 /* ---------- Fonts ----------
    DM Sans for text and headings (the same face as the social card and the
@@ -13,13 +15,13 @@
   --sl-text-2xs: 0.875rem;   /* 14px, only the Ctrl K hint */
   --sl-text-xs: 0.9375rem;   /* 15px, table of contents, badges */
   --sl-text-sm: 0.9375rem;   /* 15px, sidebar, footer */
-  --sl-text-body: 1.0625rem; /* 17px, text */
+  --sl-text-body: 1.125rem;  /* 18px, text */
   --sl-text-code: 0.9375rem; /* 15px, code blocks */
   --sl-text-code-sm: 0.875em;/* inline code follows the text around it */
   --sl-line-height: 1.65;
   --sl-line-height-headings: 1.15;
 
-  --sl-text-h1: 2.25rem;     /* 36px on phones */
+  --sl-text-h1: 2.875rem;    /* 46px on phones, Lilita One */
   --sl-text-h2: 1.625rem;    /* 26px */
   --sl-text-h3: 1.25rem;     /* 20px */
   --sl-text-h4: 1.0625rem;   /* 17px */
@@ -31,8 +33,8 @@
 }
 @media (min-width: 50em) {
   :root {
-    --sl-text-h1: 2.75rem;   /* 44px */
-    --sl-text-h2: 1.875rem;  /* 30px */
+    --sl-text-h1: 3.75rem;   /* 60px, Lilita One */
+    --sl-text-h2: 2rem;      /* 32px */
     --sl-text-h3: 1.375rem;  /* 22px */
     --sl-text-h4: 1.125rem;  /* 18px */
   }
@@ -40,10 +42,27 @@
 .sl-markdown-content {
   font-size: var(--sl-text-body);
 }
-.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
-h1#_top {
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) {
   font-weight: 700;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.015em;
+}
+/* Page titles in Lilita One, the face of Milan's timeline graphics, in slate. */
+h1#_top {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.05;
+  color: var(--tw-title);
+}
+/* No line between the title and the text (Starlight draws one). */
+.content-panel + .content-panel {
+  border-top: 0;
+}
+/* The first paragraph of a page is its lead, a size up. */
+.sl-markdown-content > p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: var(--sl-color-white);
 }
 /* Code shows the characters you type: no => arrows or != glyphs. */
 .sl-markdown-content code,
@@ -53,25 +72,29 @@ h1#_top {
 }
 
 :root {
-  --sl-color-accent-low: #2a1d52;
-  --sl-color-accent: #8755ff;
-  --sl-color-accent-high: #d9ccff;
+  /* Dark: warm charcoal, not navy, with paper-colored ink. */
+  --sl-color-accent-low: #2c2440;
+  --sl-color-accent: #8f6bff;
+  --sl-color-accent-high: #b7a2ff;
 
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eeecf6;
-  --sl-color-gray-2: #c9cdda;
-  --sl-color-gray-3: #9aa2b6;
-  --sl-color-gray-4: #5e6880;
-  --sl-color-gray-5: #353d52;
-  --sl-color-gray-6: #1f2535;
-  --sl-color-black: #161b28;
+  --sl-color-white: #f1e9dc;
+  --sl-color-gray-1: #e9e0d1;
+  --sl-color-gray-2: #ddd4c4;
+  --sl-color-gray-3: #b3aa9a;
+  --sl-color-gray-4: #8a8274;
+  --sl-color-gray-5: #3b372f;
+  --sl-color-gray-6: #292622;
+  --sl-color-black: #1f1d1a;
 
   /* One line color for every divider: header, sidebar, contents, tables, code. */
-  --tw-line: #2e3549;
+  --tw-line: #3b372f;
+  --tw-rule: #b3aa9a;
+  --tw-title: #f1e9dc;
+  --tw-current: #2e2a24;
   --sl-color-hairline: var(--tw-line);
   --sl-color-hairline-light: var(--tw-line);
   --sl-color-hairline-shade: var(--tw-line);
-  --sl-color-bg-inline-code: #252b3c;
+  --sl-color-bg-inline-code: #292622;
 
   /* No drop shadows anywhere. */
   --sl-shadow-sm: none;
@@ -80,22 +103,26 @@ h1#_top {
 }
 
 :root[data-theme="light"] {
-  --sl-color-accent-low: #ece5ff;
-  --sl-color-accent: #6a3fe0;
+  /* Light: his paper (#faf2e6), slate ink and a violet that reads 6.9:1 on paper. */
+  --sl-color-accent-low: #ece1cf;
+  --sl-color-accent: #5a34c8;
   --sl-color-accent-high: #3a1f8f;
 
-  --sl-color-white: #1f2535;
-  --sl-color-gray-1: #262d40;
-  --sl-color-gray-2: #353d52;
-  --sl-color-gray-3: #4a5468;
-  --sl-color-gray-4: #7c849a;
-  --sl-color-gray-5: #c9cdda;
-  --sl-color-gray-6: #eeecf6;
-  --sl-color-gray-7: #f6f5fb;
-  --sl-color-black: #ffffff;
+  --sl-color-white: #22262b;
+  --sl-color-gray-1: #2b3035;
+  --sl-color-gray-2: #3a3f45;
+  --sl-color-gray-3: #5c5a52;
+  --sl-color-gray-4: #8a8271;
+  --sl-color-gray-5: #e0d5c1;
+  --sl-color-gray-6: #f3e9d9;
+  --sl-color-gray-7: #f7efe2;
+  --sl-color-black: #faf2e6;
 
-  --tw-line: #d9d6e6;
-  --sl-color-bg-inline-code: #f1eff8;
+  --tw-line: #e0d5c1;
+  --tw-rule: #2b3035;
+  --tw-title: #343a40;
+  --tw-current: #ece1cf;
+  --sl-color-bg-inline-code: #f3e9d9;
   --sl-shadow-sm: none;
   --sl-shadow-md: none;
   --sl-shadow-lg: none;
@@ -110,6 +137,12 @@ h1#_top {
 }
 .sl-markdown-content th {
   white-space: nowrap;
+}
+/* One heavier line under the head row, in ink. */
+.sl-markdown-content thead th {
+  font-size: 0.9375rem;
+  color: var(--sl-color-gray-3);
+  border-bottom: 2px solid var(--tw-rule);
 }
 /* Code in a table cell needs no gray chip, the monospace face is enough. */
 .sl-markdown-content td code {
@@ -274,14 +307,27 @@ main:has(.pair) {
   box-decoration-break: clone;
 }
 
-/* Sidebar: the current page is marked by color and weight, not a filled block,
-   and nested lists have no vertical rule beside them. */
+/* Sidebar: the current page is bold ink on a soft paper fill (no side bar), and
+   nested lists have no vertical rule beside them. */
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover,
 .sidebar-content a[aria-current="page"]:focus {
-  background-color: transparent;
-  color: var(--sl-color-text-accent);
-  font-weight: 600;
+  background-color: var(--tw-current);
+  color: var(--sl-color-white);
+  font-weight: 700;
+  border-radius: 7px;
+}
+/* The "New" badge is a hand-lettered yellow chip, like the boxes in his graphics. */
+.sidebar-content .sl-badge {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  padding: 0 0.45rem;
+  color: var(--era-ink);
+  background: var(--era-framework);
+  border: 1.5px solid var(--era-ink);
+  border-radius: 7px 5px 8px 5px / 5px 8px 5px 7px;
 }
 .sidebar-content ul ul li {
   border-inline-start: 0;
@@ -295,23 +341,28 @@ main:has(.pair) {
   border: 1px solid var(--tw-line);
 }
 
-/* Code blocks: flat, on the page color, framed by one line. Titled blocks
-   (the TypeScript and C# pairs) get a flat tab bar divided by a line. */
+/* Code blocks: a flat well a shade darker than the page, no frame. Titled blocks
+   (the TypeScript and C# pairs) get a title bar in the same well color. */
 .expressive-code {
-  --ec-brdCol: var(--tw-line);
-  --ec-frm-edBg: var(--sl-color-bg);
-  --ec-frm-trmBg: var(--sl-color-bg);
-  --ec-frm-edActTabBg: var(--sl-color-bg);
-  --ec-frm-edTabBarBg: var(--sl-color-bg);
-  --ec-frm-trmTtbBg: var(--sl-color-bg);
+  --ec-brdCol: transparent;
+  --ec-frm-edBg: var(--sl-color-gray-6);
+  --ec-frm-trmBg: var(--sl-color-gray-6);
+  --ec-frm-edActTabBg: var(--sl-color-gray-6);
+  --ec-frm-edTabBarBg: var(--sl-color-gray-6);
+  --ec-frm-trmTtbBg: var(--sl-color-gray-6);
   --ec-frm-edTabBarBrdBtmCol: var(--tw-line);
-  --ec-frm-edTabBarBrdCol: var(--tw-line);
+  --ec-frm-edTabBarBrdCol: transparent;
   --ec-frm-trmTtbBrdBtmCol: var(--tw-line);
 }
 /* Titled code blocks: the title bar is as tall as the copy button needs, and the
    button sits in it, so on touch screens (where it always shows) it covers no code. */
 .expressive-code .frame.has-title:not(.is-terminal) .header {
   min-height: 2.75rem;
+}
+/* The title text sits in the middle of that bar, on the line of the copy button. */
+.expressive-code .frame.has-title:not(.is-terminal) .title {
+  display: flex;
+  align-items: center;
 }
 .expressive-code .frame.is-terminal .header {
   min-height: 2.75rem;
@@ -406,68 +457,6 @@ main:has(.pair) {
   font-weight: 600;
   color: var(--sl-color-white);
 }
-.sl-markdown-content .cv-version {
-  align-self: start;
-  font-weight: 700;
-  text-decoration: none;
-}
-/* The list of versions: the picker hides the rows outside its range. */
-.sl-markdown-content .cv-overview[hidden] {
-  display: none;
-}
-/* A line between the visible rows and one under the list; the line above is the
-   bottom of "Not sure which version you use?". */
-.sl-markdown-content .cv-overview {
-  border-bottom: 1px solid var(--tw-line);
-}
-.sl-markdown-content .cv-overview .cv-row {
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: 0;
-  border-top: 0;
-  padding-block: 0.75rem;
-}
-/* After the grid rule, so the rows the picker hides stay hidden. */
-.sl-markdown-content .cv-overview .cv-row[hidden] {
-  display: none;
-}
-.sl-markdown-content .cv-overview .cv-row:not([hidden]) ~ .cv-row:not([hidden]) {
-  border-top: 1px solid var(--tw-line);
-}
-/* One feature per line, no underline until hover; two columns where they fit. */
-.sl-markdown-content .cv-features {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sl-markdown-content .cv-features li {
-  margin: 0 0 0.3rem;
-  break-inside: avoid;
-}
-.sl-markdown-content .cv-features a {
-  display: inline-block;
-  padding-block: 0.2rem;
-}
-.sl-markdown-content .cv-features a {
-  text-decoration: none;
-}
-.sl-markdown-content .cv-features a:hover,
-.sl-markdown-content .cv-features a:focus-visible {
-  text-decoration: underline;
-}
-/* Rarely needed features come last in a version, in a quieter color. */
-.sl-markdown-content .cv-features .cv-quiet a {
-  color: var(--sl-color-gray-2);
-  text-decoration: underline;
-  text-decoration-color: var(--sl-color-gray-4);
-}
-@media (min-width: 50rem) {
-  .sl-markdown-content .cv-features {
-    columns: 2;
-    column-gap: 2rem;
-  }
-}
 /* "Not sure which version you use?": the defaults table, closed until asked for.
    Lines above and below, none on the side (Starlight draws one there). */
 .sl-markdown-content .cv-defaults {
@@ -492,30 +481,10 @@ main:has(.pair) {
 .sl-markdown-content .cv-share[hidden] {
   display: none;
 }
-/* The result sits on the list: one line under the result, none above the first row. */
+/* The result sits on the timeline: one line under it. */
 .sl-markdown-content .cv-result {
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--tw-line);
-}
-.sl-markdown-content .cv-result + .cv-overview,
-.sl-markdown-content .cv-defaults + .cv-overview {
-  margin-top: 0;
-}
-.sl-markdown-content .cv-overview .cv-row > div {
-  display: flex;
-  flex-direction: column;
-}
-.sl-markdown-content .cv-meta {
-  margin-top: 0;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: var(--sl-color-gray-3);
-}
-@media (max-width: 30rem) {
-  .sl-markdown-content .cv-overview .cv-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-  }
 }
 /* Milan's verdict on a feature, shown only once he approves it: a bold colored word. */
 .sl-markdown-content .cv-word { font-weight: 700; }
@@ -727,6 +696,53 @@ site-search dialog {
     white-space: normal;
     overflow-wrap: anywhere;
   }
+  /* Short code in the first column (operators, keywords) breaks only between
+     words, so "unchecked" never splits in the middle. */
+  .sl-markdown-content td:first-child code {
+    overflow-wrap: break-word;
+  }
+  /* "At a glance" tables (the three-column table before the first heading):
+     on phones the code and the link share one line and the description runs
+     full width under them, instead of three thin columns. */
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) tr {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--tw-line);
+    padding-block: 0.6rem;
+  }
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) :is(tr, th, td) {
+    margin-top: 0;
+  }
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) :is(th, td) {
+    border: 0;
+    padding: 0;
+  }
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) td:first-child code {
+    white-space: nowrap;
+  }
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) td:nth-child(3) {
+    grid-column: 1 / -1;
+    padding-top: 0.25rem;
+  }
+  /* The header row has no columns to sit over here, so it is hidden from sight but kept
+     for screen readers; the heavy line moves to the top of the first row. */
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sl-markdown-content > table:not(h2 ~ table):has(thead th:nth-child(3):last-child) tbody tr:first-child {
+    border-top: 2px solid var(--tw-rule);
+  }
+  /* Other tables: the first column starts on the text edge, like the paragraphs. */
+  .sl-markdown-content :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
   .sl-markdown-content th,
   .sl-markdown-content .version-map td:nth-child(n + 2):nth-child(-n + 3) {
     white-space: normal;
@@ -739,6 +755,10 @@ site-search dialog {
 @media (max-width: 23rem) {
   .sl-markdown-content .version-map :is(th, td) {
     padding-inline: 0.3rem;
+  }
+  /* The narrowest phones: table text one step smaller, so three columns fit. */
+  .sl-markdown-content table {
+    font-size: 1rem;
   }
 }
 
@@ -775,5 +795,166 @@ site-search dialog {
   .sl-markdown-content .pair .expressive-code {
     --ec-codePadInl: 0.75rem;
     --ec-uiPadInl: 0.75rem;
+  }
+}
+
+/* Version chips: "(C# 12+)" in prose, headings and tables (versionChips in scripts/sync-docs.mjs),
+   drawn like the boxes of his timeline: hand lettering, ink outline, era fill. */
+.sl-markdown-content .ver {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-size: max(1.0625rem, 0.6em);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  padding: 0.05em 0.55em 0;
+  color: var(--era-ink);
+  border: 1.5px solid var(--era-ink);
+  border-radius: 8px 6px 9px 6px / 6px 9px 6px 8px;
+  vertical-align: 0.1em;
+}
+/* A chip that follows a word in running text or a table cell is an inline box, so it
+   cannot wrap away from that word (sync-docs writes it with no space before it). */
+.sl-markdown-content .ver-glued {
+  display: inline;
+  margin-inline-start: 0.35em;
+}
+.sl-markdown-content .ver-cs {
+  background: var(--era-cs);
+}
+.sl-markdown-content .ver-net {
+  background: var(--era-net);
+}
+
+/* ---------- Home page (splash template) ---------- */
+/* The hero: title and intro on the left, the hand-drawn version map on the right. */
+.sl-markdown-content .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 1rem 2.5rem;
+}
+.sl-markdown-content .hero > * {
+  margin-top: 0;
+}
+.sl-markdown-content .hero-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 3.375rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  color: var(--tw-title);
+  margin: 0 0 1.25rem;
+}
+.sl-markdown-content .hero-text > p:first-of-type {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content .vmap {
+  margin: 0;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content .vmap a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.sl-markdown-content .vmap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.sl-markdown-content .vmap .vmap-wide {
+  display: none;
+}
+.sl-markdown-content .vmap figcaption {
+  max-width: 32rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-3);
+}
+@media (min-width: 50rem) {
+  .sl-markdown-content .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+    align-items: start;
+    padding-block: 2.5rem 3.5rem;
+  }
+  .sl-markdown-content .hero-title {
+    font-size: 5.25rem;
+  }
+}
+/* The wide map as soon as it fits, so tablets do not get the phone map with empty space
+   next to it. */
+@media (min-width: 38rem) {
+  .sl-markdown-content .vmap .vmap-wide {
+    display: block;
+  }
+  .sl-markdown-content .vmap .vmap-narrow {
+    display: none;
+  }
+}
+/* Home page section titles in the title face, like the hero, all the same size. */
+.sl-markdown-content:has(> .hero) h2 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 2.5rem;
+  letter-spacing: 0.005em;
+  color: var(--tw-title);
+}
+
+/* The one-page sheet and the mind map side by side on wide screens, both cropped to the
+   same shape, so neither fills the screen with text too small to read. */
+.sl-markdown-content .home-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 3rem;
+}
+.sl-markdown-content .home-media > div > :first-child {
+  margin-top: 0;
+}
+@media (min-width: 64rem) {
+  .sl-markdown-content .home-media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 3rem;
+  }
+}
+/* Prose on the wide home page keeps a readable line length. */
+.sl-markdown-content:has(> .hero) > :is(p, h2) {
+  max-width: 46rem;
+}
+.sl-markdown-content .home-media > div:last-child .home-preview img {
+  object-position: center;
+}
+.sl-markdown-content .home-media h2 {
+  margin-top: 0;
+}
+.sl-markdown-content .home-media > * {
+  margin-top: 0;
+}
+
+/* Tables that start with the symbol or code: the first column in bold violet code,
+   like the operators in his graphics. */
+.sl-markdown-content td:first-child > code {
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+}
+
+/* Titled code (the TypeScript and C# pairs): the title bar already gives room above the
+   code, so the code starts closer to it. */
+.expressive-code .frame.has-title:not(.is-terminal) pre > code {
+  padding-top: 0.5rem;
+}
+/* The narrowest phones: logo and site name fit next to the search and menu buttons. */
+@media (max-width: 22.99rem) {
+  .site-title {
+    font-size: 0.9375rem;
+    gap: 0.5rem;
+  }
+  .site-title img {
+    height: 2rem;
   }
 }

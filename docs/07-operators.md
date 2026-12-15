@@ -4,6 +4,20 @@
 
 C# has the arithmetic, comparison and logical operators you know from other C-style languages. This page covers the operators that are specific to C# or that came with newer versions. Each heading names the operator in words, so you can find it by name or by symbol.
 
+| Operator | Name | What it does |
+|---|---|---|
+| `?.` `?[]` | [Null-conditional](#null-conditional-operator--and-) | Reads a member or an element only when the value is not null |
+| `??` `??=` | [Null-coalescing](#null-coalescing-operators--and-) | Uses the right value when the left one is null |
+| `!` | [Null-forgiving](#null-forgiving-operator-) | Stops a nullable warning. Does nothing at run time |
+| `?:` | [Conditional](#conditional-operator-) | Picks one of two values |
+| `=>` | [Lambda](#lambda-operator-) | Separates the parameters of a lambda from its body |
+| `^` `..` | [Index and range](#index-and-range-operators--and-) | `^1` is the last element. `a..b` takes a slice |
+| `is` `as` `typeof` | [Type-testing](#type-testing-operators-is-as-typeof) | Tests a type, converts to it, or gets its `Type` |
+| `with` | [with expression](#the-with-expression) | Copies a record or a struct with some properties changed |
+| `nameof` `sizeof` `default` | [nameof, sizeof and default](#nameof-sizeof-and-default) | Gives a name, a size in bytes or a default value |
+| `checked` `unchecked` | [checked and unchecked](#checked-and-unchecked) | Throws on integer overflow, or lets it wrap around |
+| `&` `\|` `^` `~` `>>>` | [Bitwise and shift](#bitwise-and-shift-operators) | Work on bits. `>>>` shifts right and fills with zeros (C# 11+) |
+
 ## Null-conditional operator (?. and ?[])
 
 `?.` and `?[]` access a member or an element only when the value on the left is not null. If it is null, the whole expression is null and nothing else runs.
@@ -192,7 +206,7 @@ public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
 
 ## Operator overloading
 
-Your own types can define operators such as `+`, `==` or `<`. [Operator overloading](#operator-overloading) shows how. C# 14 also adds compound assignment operators such as `+=` that change the object in place.
+Your own types can define operators such as `+`, `==` or `<`. [Operator overloading](#operator-overloading-1) shows how. C# 14 also adds compound assignment operators such as `+=` that change the object in place.
 
 **Additional resources:**
 

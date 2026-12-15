@@ -5,7 +5,7 @@
 // What changes on the way:
 //   - the first heading becomes the page title (frontmatter)
 //   - <div id="..."> markers used by the README are removed
-//   - README links such as (#list-patterns-c-110) point to the right page
+//   - README links such as (#list-patterns-c-11) point to the right page
 //   - links to other files in docs/, such as (../11-pattern-matching.md#...), point to their page
 
 import { copyFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -15,6 +15,10 @@ import GithubSlugger from "github-slugger";
 import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSections, readTrack, tracks, topicGroups, anchorMap, pagePath, headings, headingText, repoRoot } from "./docs-model.mjs";
+import { readTimeline } from "./timeline-data.mjs";
+import { versionMap } from "./version-map.mjs";
+
+const timeline = readTimeline(join(repoRoot, "data", "csharp-features.json"));
 import { seo, site, typescriptPairs } from "./seo.mjs";
 import { versionsPage, versionsSlug } from "./versions-page.mjs";
 
@@ -80,10 +84,25 @@ function frontmatter(fields, extraYaml = "") {
 
 const shortTitle = (title) => title.replace(/\s*\([^)]*\)$/, "");
 
-// Every C# and XML block gets a title bar ("C#", "XML"), like the TypeScript pairs.
-// The copy button then sits in that bar and never covers the first line of code.
-const codeTitles = (body) =>
-  body.replace(/^([ \t]*)```(csharp|xml)[ \t]*$/gm, (m, indent, lang) => `${indent}\`\`\`${lang} title="${lang === "xml" ? "XML" : "C#"}"`);
+// Single code blocks have no title bar: on a C# site "C#" says nothing. The TypeScript
+// and C# pairs keep their titles from the docs.
+
+// A version note in parentheses in prose, headings and tables, such as "(C# 12+)" or
+// "(.NET 10)", becomes a chip in the era colors of Milan's timeline (teal for C#, lilac
+// for .NET). Code blocks and inline code are left alone. The chip keeps the words without
+// the parentheses, so heading anchors stay the same ("records-c-9").
+function versionChips(body) {
+  const chip = (text) =>
+    text.replace(/\((C#|\.NET) (\d+(?:\.\d+)?\+?)\)/g, (m, what, v) => `<span class="ver ver-${what === "C#" ? "cs" : "net"}">${what} ${v}</span>`);
+  return body
+    .split(/(^```[\s\S]*?^```[^\n]*$)/m)
+    .map((part, i) => (i % 2 ? part : part.split(/(`[^`\n]*`)/).map((s, j) => (j % 2 ? s : chip(s))).join("")))
+    .join("")
+    // Outside headings the chip follows the word before it with no space (the CSS gives it
+    // a margin), so it never wraps to a line of its own. Headings keep the space: their
+    // anchors come from the text.
+    .replace(/^(?!#).*$/gm, (line) => line.replaceAll(' <span class="ver ', '<span class="ver ver-glued '));
+}
 
 // Home page: the three ways in that are not topics, right under the intro.
 function startLinks() {
@@ -115,19 +134,33 @@ function topicsBlock(withExtras = true) {
   return `## Topics\n\n<div class="topics">\n${columns}\n</div>${extras}\n`;
 }
 
+// The home page hero: the title and Milan's intro on the left, the hand-drawn version
+// map (scripts/version-map.mjs) on the right. It replaces the version map table, which
+// stays in the README.
 function homePage(body) {
   const [introPart, mapPart = ""] = body.split(/^### C# and \.NET version map$/m);
   const paragraphs = introPart.trim().split(/\n\n+/);
   const lead = paragraphs.filter((p) => /^This C# cheat sheet|^This guide covers/.test(p));
   const rest = paragraphs.filter((p) => !lead.includes(p));
-  return [
+  const mapNotes = mapPart.trim().split(/\n\n+/).filter((p) => !p.startsWith("|"));
+  const ltsNote = mapNotes.find((p) => p.startsWith("LTS ")) ?? "";
+  const hero = [
+    `<div class="hero">`,
+    `<div class="hero-text">`,
+    `<h1 class="hero-title">C# Cheat Sheet</h1>`,
     lead.join("\n\n"),
+    `</div>`,
+    `<figure class="vmap"><a href="/${versionsSlug}/">${versionMap(timeline)}</a><figcaption>${ltsNote}</figcaption></figure>`,
+    `</div>`,
+  ].join("\n\n");
+  return [
+    hero,
     startLinks(),
     topicsBlock(false),
     homeImages.trim(),
     "## About this cheat sheet",
     rest.join("\n\n"),
-    mapPart ? `### C# and .NET version map\n\n<div class="version-map">\n${mapPart}\n</div>` : "",
+    mapNotes.filter((p) => p !== ltsNote).join("\n\n"),
   ]
     .filter(Boolean)
     .join("\n\n")
@@ -241,6 +274,10 @@ const preview = (file, alt, full) => {
 // size), with the download as a button under it.
 const pdfKb = Math.round(statSync(join(repoRoot, "one-page", "csharp-cheatsheet.pdf")).size / 1024);
 const homeImages = `
+<div class="home-media">
+
+<div>
+
 ## One-page cheat sheet
 
 The whole language on a single page, for printing or keeping open on a second screen. It covers C# 15 and .NET 11.
@@ -249,13 +286,21 @@ The whole language on a single page, for printing or keeping open on a second sc
 
 <p class="home-actions"><a class="home-button" href="/one-page/csharp-cheatsheet.pdf">Download the PDF (${pdfKb} KB)</a> <a href="/one-page/csharp-cheatsheet.png">Open full size</a></p>
 
+</div>
+
+<div>
+
 ## Mind map
 
 An overview of the C# language features and concepts covered in this cheat sheet.
 
-${preview("csharp-mindmap-preview.webp", "Mind map of modern C# in seven areas, from data types to code organization", "csharp-mindmap.png")}
+<div class="home-preview">${preview("csharp-mindmap-preview.webp", "Mind map of modern C# in seven areas, from data types to code organization", "csharp-mindmap.png")}</div>
 
 <p class="home-actions"><a href="/csharp-mindmap.png">Open full size</a></p>
+
+</div>
+
+</div>
 `;
 
 // Page bodies for llms-full.txt: the whole cheat sheet as one Markdown file.
@@ -276,6 +321,8 @@ for (const page of allPages) {
           description: homeMeta.description,
           editUrl,
           tableOfContents: false,
+          // No sidebar and a wider page: the hero and the topics need the room.
+          template: "splash",
         },
         homeMeta.head,
       ) + body,
@@ -322,7 +369,7 @@ for (const page of allPages) {
         ...(page.track ? { tableOfContents: false } : {}),
       },
       (updated ? `lastUpdated: ${updated}\n` : "") + meta.head,
-    ) + codeTitles(body),
+    ) + versionChips(body),
   );
 }
 

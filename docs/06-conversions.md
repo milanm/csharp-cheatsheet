@@ -4,6 +4,19 @@
 
 C# converts between types in a few ways. An implicit conversion is always safe, so the compiler does it for you. Everything else needs a cast, a parse method or the `Convert` class, and it can lose data or fail.
 
+| Conversion | What happens |
+|---|---|
+| [Implicit](#implicit-and-explicit-conversions) | `long big = small` needs no cast, because no data is lost |
+| [Explicit cast](#implicit-and-explicit-conversions) | `(int)9.99` is `9`. A cast can lose data |
+| [Parse](#parsing-strings) | `int.Parse` throws if the text is not valid |
+| [TryParse](#parsing-strings) | `int.TryParse` returns `false` instead of throwing |
+| [Convert class](#the-convert-class) | `Convert.ToInt32(2.5)` is `2`: it rounds to the even number |
+| [Rounding](#rounding-numbers) | `Math.Round(2.5)` is also `2` by default |
+| [Reference cast](#cast-as-and-is-for-reference-types) | `(string)value` throws `InvalidCastException` if the type is wrong |
+| [as](#cast-as-and-is-for-reference-types) | `value as string` returns `null` if the type is wrong |
+| [is](#cast-as-and-is-for-reference-types) | `value is string s` tests the type and gives you `s` |
+| [Your own conversions](#your-own-conversions) | `implicit operator` and `explicit operator` on your own type |
+
 ## Implicit and explicit conversions
 
 A conversion that can't lose data is implicit, such as `int` to `long`. A conversion that can lose data needs a cast. A cast from `double` to `int` drops the decimal part, and a cast to a smaller integer type keeps only the bits that fit.

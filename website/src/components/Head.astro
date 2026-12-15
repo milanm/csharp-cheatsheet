@@ -1,0 +1,14 @@
+---
+// Starlight's head, plus a preload for the two fonts every page shows first:
+// DM Sans for the text and Lilita One for the page title. Without it the text
+// is drawn in a fallback font first and the page moves when DM Sans arrives.
+// The ?url imports give the same hashed file the font CSS uses.
+// Wired up in astro.config.mjs under components.
+import Default from "@astrojs/starlight/components/Head.astro";
+import dmSans from "@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url";
+import lilita from "@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url";
+---
+
+<Default><slot /></Default>
+<link rel="preload" href={dmSans} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={lilita} as="font" type="font/woff2" crossorigin />

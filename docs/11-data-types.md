@@ -118,7 +118,7 @@ public readonly struct Money(decimal amount, string currency)
 }
 ```
 
-## Records (C# 9.0+)
+## Records (C# 9+)
 
 Records are reference types designed for representing immutable data.
 
@@ -149,7 +149,7 @@ public record Employee
 }
 ```
 
-## Record structs (C# 10.0+)
+## Record structs (C# 10+)
 
 Record structs combine the value semantics of structs with the special features of records.
 
@@ -183,7 +183,7 @@ public interface IShape
     double Area { get; }
     double Perimeter { get; }
     void Draw();
-    // Default implementation (C# 8.0+)
+    // Default implementation (C# 8+)
     string GetDescription() =>
         $"Shape with area {Area} and perimeter {Perimeter}";
 }
@@ -307,7 +307,7 @@ public enum Permissions
 Tuples group multiple values without defining a specific type.
 
 ```csharp
-// Creating tuples (C# 7.0+)
+// Creating tuples (C# 7+)
 (int, string) pair = (1, "one");
 var person = (Name: "Alice", Age: 30);
 
@@ -356,7 +356,7 @@ if (nullableInt.HasValue)
 // Null-coalescing operator
 int result = nullableInt ?? 0; // If nullableInt is null, use 0
 
-// Nullable reference types (C# 8.0+)
+// Nullable reference types (C# 8+)
 // Enable with: #nullable enable
 string? nullableString = null;
 string nonNullableString = "Hello"; // Cannot be null
@@ -366,7 +366,7 @@ string nonNullableString = "Hello"; // Cannot be null
 // null if nullableString is null
 int? length = nullableString?.Length;
 
-// Null-coalescing assignment (C# 8.0+)
+// Null-coalescing assignment (C# 8+)
 nullableString ??= "Default";
 ```
 

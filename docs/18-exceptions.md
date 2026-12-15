@@ -30,7 +30,7 @@ catch (DivideByZeroException ex)
 catch (FileNotFoundException ex)
     when (ex.FileName.Contains("nonexistent"))
 {
-    // Exception filter (C# 6.0+) allows conditionals to catch
+    // Exception filter (C# 6+) allows conditionals to catch
     // blocks
     Console.WriteLine($"File not found: {ex.FileName}");
 }

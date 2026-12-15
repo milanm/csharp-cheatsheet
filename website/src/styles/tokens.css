@@ -1,0 +1,31 @@
+/* Shared design tokens for the "his graphics on the web" look (direction A, 15.12.2026).
+   The era colors come from Milan's C#/.NET timeline graphics (Open Color fills): teal for
+   C#, yellow for .NET Framework, pink for .NET Core, lilac for .NET, blue to purple for
+   the runtime. Chips keep these light fills with dark ink in both themes. */
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Latin.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --font-hand: "Excalifont", "DM Sans Variable", cursive;
+  --font-title: "Lilita One", "DM Sans Variable", system-ui, sans-serif;
+
+  --era-ink: #22262b;
+  --era-cs: #a6c7c3;
+  --era-cs-edge: #4f7f7b;
+  --era-framework: #ffec99;
+  --era-framework-edge: #b8901c;
+  --era-core: #ffc9c9;
+  --era-core-edge: #c96a6c;
+  --era-net: #eebefa;
+  --era-net-edge: #9d5bb8;
+  --era-tools: #e9ecef;
+  --era-tools-edge: #868e96;
+  --era-new: #7a3ff2;
+  --era-new-edge: #4d22b3;
+  --rt-clr1: #1864ab;
+  --rt-clr2: #1971c2;
+  --rt-clr4: #4dabf7;
+  --rt-core: #6741d9;
+}

@@ -10,10 +10,14 @@
     "@astrojs/starlight": "^0.43.3",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
     "astro": "^7.5.1",
     "github-slugger": "^2.0.0",
     "sharp": "^0.35.6"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "roughjs": "^4.6.6"
+  }
 }

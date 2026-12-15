@@ -96,7 +96,7 @@ switch (dayOfWeek)
         break;
 }
 
-// Switch expression (C# 8.0+)
+// Switch expression (C# 8+)
 string GetDayType(DayOfWeek day) => day switch
 {
     DayOfWeek.Monday => "Start of work week",
@@ -213,7 +213,7 @@ foreach (KeyValuePair<string, int> pair in dictionary)
     Console.WriteLine($"{pair.Key}: {pair.Value}");
 }
 
-// Using deconstruction with foreach (C# 7.0+)
+// Using deconstruction with foreach (C# 7+)
 foreach (var (key, value) in dictionary)
 {
     Console.WriteLine($"{key}: {value}");
@@ -327,7 +327,7 @@ using (StreamReader reader = new StreamReader("file.txt"))
     // exception occurs
 }
 
-// Using declaration (C# 8.0+)
+// Using declaration (C# 8+)
 using StreamWriter writer = new StreamWriter("output.txt");
 writer.WriteLine("Hello, World!");
 // writer is disposed at the end of the scope
@@ -343,7 +343,7 @@ using (var command = new SqlCommand(queryString, connection))
     }
 }
 
-// Using declaration with multiple resources (C# 8.0+)
+// Using declaration with multiple resources (C# 8+)
 using var fileStream =
     new FileStream("data.bin", FileMode.Create);
 using var binaryWriter = new BinaryWriter(fileStream);

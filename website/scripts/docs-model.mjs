@@ -55,7 +55,7 @@ export const topicGroups = [
   { label: "Basics", items: ["program-structure", "strings", "string-formatting", "basic-types-and-literals", "conversions", "operators", "statements", "methods-and-functions", "comments"] },
   {
     label: "Types and data",
-    items: ["data-types", ["Records", "data-types", "records-c-90"], "equality", "classes-and-inheritance", "generics", "collections", "linq"],
+    items: ["data-types", ["Records", "data-types", "records-c-9"], "equality", "classes-and-inheritance", "generics", "collections", "linq"],
   },
   {
     label: "Advanced",

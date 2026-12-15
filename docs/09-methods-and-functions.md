@@ -26,7 +26,7 @@ public void PrintMessage(string message)
 }
 ```
 
-## Expression-bodied members (C# 6.0+)
+## Expression-bodied members (C# 6+)
 
 Expression-bodied members provide a concise syntax for methods, properties, and other members that can be represented by a single expression.
 
@@ -110,7 +110,7 @@ public int Sum(params ReadOnlySpan<int> numbers)
 public void Log(params IEnumerable<string> messages) { /* ... */ }
 ```
 
-## Local functions (C# 7.0+)
+## Local functions (C# 7+)
 
 Local functions allow you to define methods inside other methods, encapsulating helper logic that is only relevant to the containing method.
 

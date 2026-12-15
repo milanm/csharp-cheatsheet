@@ -130,9 +130,9 @@ If you like or are using this project to learn or start your solution, please gi
   - [Yield statement](#yield-statement)
 - [Methods and functions](#methods-and-functions)
   - [Basic method syntax](#basic-method-syntax)
-  - [Expression-bodied members](#expression-bodied-members-c-60)
+  - [Expression-bodied members](#expression-bodied-members-c-6)
   - [Method parameters](#method-parameters)
-  - [Local functions](#local-functions-c-70)
+  - [Local functions](#local-functions-c-7)
   - [Extension methods](#extension-methods)
   - [Extension members](#extension-members-c-14)
   - [Lambda expressions](#lambda-expressions)
@@ -144,8 +144,8 @@ If you like or are using this project to learn or start your solution, please gi
 - [Data types](#data-types)
   - [Classes](#classes)
   - [Structs](#structs)
-  - [Records](#records-c-90)
-  - [Record structs](#record-structs-c-100)
+  - [Records](#records-c-9)
+  - [Record structs](#record-structs-c-10)
   - [Interfaces](#interfaces)
   - [Enums](#enums)
   - [Tuples](#tuples)
@@ -171,7 +171,7 @@ If you like or are using this project to learn or start your solution, please gi
 - [Collections](#collections)
   - [Collection expressions](#collection-expressions-c-12)
   - [Arrays](#arrays)
-  - [Indices and ranges](#indices-and-ranges-c-80)
+  - [Indices and ranges](#indices-and-ranges-c-8)
   - [Lists](#lists)
   - [Dictionary](#dictionary)
   - [HashSet](#hashset)
@@ -192,7 +192,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Property patterns](#property-patterns)
   - [Tuple patterns](#tuple-patterns)
   - [Logical patterns](#logical-patterns)
-  - [List patterns](#list-patterns-c-110)
+  - [List patterns](#list-patterns-c-11)
   - [Discard patterns](#discard-pattern)
   - [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15)
 - [Exceptions](#exceptions)
@@ -211,7 +211,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Task-based asynchronous pattern](#task-based-asynchronous-pattern)
   - [Exception handling in async code](#exception-handling-in-async-code)
   - [Cancellation in async operations](#cancellation-in-async-operations)
-  - [ValueTask and async streams](#valuetask-and-async-streams-c-80)
+  - [ValueTask and async streams](#valuetask-and-async-streams-c-8)
 - [Code organization](#code-organization)
   - [Namespaces](#namespaces)
   - [Using directives](#using-directives)
@@ -398,7 +398,7 @@ string greeting = "Hello";
 string name = "World";
 string message = greeting + " " + name; // "Hello World"
 
-// String interpolation (C# 6.0+)
+// String interpolation (C# 6+)
 string interpolated = $"{greeting} {name}!"; // "Hello World!"
 string padded = $"Order {7:D3}";              // "Order 007"
 ```
@@ -696,6 +696,18 @@ Every variable in C# has a type, and the compiler checks it. This page covers th
 
 C# types are categorized as **value types** (the variable holds the data itself and copies on assignment) and **reference types** (the variable holds a reference to an object on the managed heap). Value types often live on the stack or inline in another object, but that is an implementation detail, not part of the language definition.
 
+| Use it for | Type and literal |
+|---|---|
+| Whole numbers | `int`: `42`, hex `0x2A`, binary `0b101010` |
+| Bigger whole numbers | `long`: `42L` |
+| Measurements | `double`: `3.14`, needs no suffix |
+| A smaller `double` | `float`: `3.14f`, less precise |
+| Money | `decimal`: `9.99m` |
+| Yes or no | `bool`: `true`, `false` |
+| One character | `char`: `'A'`, `'\n'` |
+| Text | `string`: `"Hello"` |
+| A number or null | `int?`: `null` |
+
 ## Numeric types
 
 Use `int` for whole numbers, `double` for measurements and `decimal` for money, where small rounding errors are not acceptable. A suffix on the literal sets its type: `L` for `long`, `f` for `float` and `m` for `decimal`.
@@ -853,6 +865,19 @@ public required string Name { get; init; }
 
 C# converts between types in a few ways. An implicit conversion is always safe, so the compiler does it for you. Everything else needs a cast, a parse method or the `Convert` class, and it can lose data or fail.
 
+| Conversion | What happens |
+|---|---|
+| [Implicit](#implicit-and-explicit-conversions) | `long big = small` needs no cast, because no data is lost |
+| [Explicit cast](#implicit-and-explicit-conversions) | `(int)9.99` is `9`. A cast can lose data |
+| [Parse](#parsing-strings) | `int.Parse` throws if the text is not valid |
+| [TryParse](#parsing-strings) | `int.TryParse` returns `false` instead of throwing |
+| [Convert class](#the-convert-class) | `Convert.ToInt32(2.5)` is `2`: it rounds to the even number |
+| [Rounding](#rounding-numbers) | `Math.Round(2.5)` is also `2` by default |
+| [Reference cast](#cast-as-and-is-for-reference-types) | `(string)value` throws `InvalidCastException` if the type is wrong |
+| [as](#cast-as-and-is-for-reference-types) | `value as string` returns `null` if the type is wrong |
+| [is](#cast-as-and-is-for-reference-types) | `value is string s` tests the type and gives you `s` |
+| [Your own conversions](#your-own-conversions) | `implicit operator` and `explicit operator` on your own type |
+
 ## Implicit and explicit conversions
 
 A conversion that can't lose data is implicit, such as `int` to `long`. A conversion that can lose data needs a cast. A cast from `double` to `int` drops the decimal part, and a cast to a smaller integer type keeps only the bits that fit.
@@ -988,6 +1013,20 @@ public readonly record struct Meters(double Value)
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/operators/)
 
 C# has the arithmetic, comparison and logical operators you know from other C-style languages. This page covers the operators that are specific to C# or that came with newer versions. Each heading names the operator in words, so you can find it by name or by symbol.
+
+| Operator | Name | What it does |
+|---|---|---|
+| `?.` `?[]` | [Null-conditional](#null-conditional-operator--and-) | Reads a member or an element only when the value is not null |
+| `??` `??=` | [Null-coalescing](#null-coalescing-operators--and-) | Uses the right value when the left one is null |
+| `!` | [Null-forgiving](#null-forgiving-operator-) | Stops a nullable warning. Does nothing at run time |
+| `?:` | [Conditional](#conditional-operator-) | Picks one of two values |
+| `=>` | [Lambda](#lambda-operator-) | Separates the parameters of a lambda from its body |
+| `^` `..` | [Index and range](#index-and-range-operators--and-) | `^1` is the last element. `a..b` takes a slice |
+| `is` `as` `typeof` | [Type-testing](#type-testing-operators-is-as-typeof) | Tests a type, converts to it, or gets its `Type` |
+| `with` | [with expression](#the-with-expression) | Copies a record or a struct with some properties changed |
+| `nameof` `sizeof` `default` | [nameof, sizeof and default](#nameof-sizeof-and-default) | Gives a name, a size in bytes or a default value |
+| `checked` `unchecked` | [checked and unchecked](#checked-and-unchecked) | Throws on integer overflow, or lets it wrap around |
+| `&` `\|` `^` `~` `>>>` | [Bitwise and shift](#bitwise-and-shift-operators) | Work on bits. `>>>` shifts right and fills with zeros (C# 11+) |
 
 ## Null-conditional operator (?. and ?[])
 
@@ -1177,7 +1216,7 @@ public enum Access { None = 0, Read = 1, Write = 2, Execute = 4 }
 
 ## Operator overloading
 
-Your own types can define operators such as `+`, `==` or `<`. [Operator overloading](#operator-overloading) shows how. C# 14 also adds compound assignment operators such as `+=` that change the object in place.
+Your own types can define operators such as `+`, `==` or `<`. [Operator overloading](#operator-overloading-1) shows how. C# 14 also adds compound assignment operators such as `+=` that change the object in place.
 
 **Additional resources:**
 
@@ -1285,7 +1324,7 @@ switch (dayOfWeek)
         break;
 }
 
-// Switch expression (C# 8.0+)
+// Switch expression (C# 8+)
 string GetDayType(DayOfWeek day) => day switch
 {
     DayOfWeek.Monday => "Start of work week",
@@ -1402,7 +1441,7 @@ foreach (KeyValuePair<string, int> pair in dictionary)
     Console.WriteLine($"{pair.Key}: {pair.Value}");
 }
 
-// Using deconstruction with foreach (C# 7.0+)
+// Using deconstruction with foreach (C# 7+)
 foreach (var (key, value) in dictionary)
 {
     Console.WriteLine($"{key}: {value}");
@@ -1516,7 +1555,7 @@ using (StreamReader reader = new StreamReader("file.txt"))
     // exception occurs
 }
 
-// Using declaration (C# 8.0+)
+// Using declaration (C# 8+)
 using StreamWriter writer = new StreamWriter("output.txt");
 writer.WriteLine("Hello, World!");
 // writer is disposed at the end of the scope
@@ -1532,7 +1571,7 @@ using (var command = new SqlCommand(queryString, connection))
     }
 }
 
-// Using declaration with multiple resources (C# 8.0+)
+// Using declaration with multiple resources (C# 8+)
 using var fileStream =
     new FileStream("data.bin", FileMode.Create);
 using var binaryWriter = new BinaryWriter(fileStream);
@@ -1688,7 +1727,7 @@ public void PrintMessage(string message)
 }
 ```
 
-## Expression-bodied members (C# 6.0+)
+## Expression-bodied members (C# 6+)
 
 Expression-bodied members provide a concise syntax for methods, properties, and other members that can be represented by a single expression.
 
@@ -1772,7 +1811,7 @@ public int Sum(params ReadOnlySpan<int> numbers)
 public void Log(params IEnumerable<string> messages) { /* ... */ }
 ```
 
-## Local functions (C# 7.0+)
+## Local functions (C# 7+)
 
 Local functions allow you to define methods inside other methods, encapsulating helper logic that is only relevant to the containing method.
 
@@ -2164,7 +2203,7 @@ public readonly struct Money(decimal amount, string currency)
 }
 ```
 
-## Records (C# 9.0+)
+## Records (C# 9+)
 
 Records are reference types designed for representing immutable data.
 
@@ -2195,7 +2234,7 @@ public record Employee
 }
 ```
 
-## Record structs (C# 10.0+)
+## Record structs (C# 10+)
 
 Record structs combine the value semantics of structs with the special features of records.
 
@@ -2229,7 +2268,7 @@ public interface IShape
     double Area { get; }
     double Perimeter { get; }
     void Draw();
-    // Default implementation (C# 8.0+)
+    // Default implementation (C# 8+)
     string GetDescription() =>
         $"Shape with area {Area} and perimeter {Perimeter}";
 }
@@ -2353,7 +2392,7 @@ public enum Permissions
 Tuples group multiple values without defining a specific type.
 
 ```csharp
-// Creating tuples (C# 7.0+)
+// Creating tuples (C# 7+)
 (int, string) pair = (1, "one");
 var person = (Name: "Alice", Age: 30);
 
@@ -2402,7 +2441,7 @@ if (nullableInt.HasValue)
 // Null-coalescing operator
 int result = nullableInt ?? 0; // If nullableInt is null, use 0
 
-// Nullable reference types (C# 8.0+)
+// Nullable reference types (C# 8+)
 // Enable with: #nullable enable
 string? nullableString = null;
 string nonNullableString = "Hello"; // Cannot be null
@@ -2412,7 +2451,7 @@ string nonNullableString = "Hello"; // Cannot be null
 // null if nullableString is null
 int? length = nullableString?.Length;
 
-// Null-coalescing assignment (C# 8.0+)
+// Null-coalescing assignment (C# 8+)
 nullableString ??= "Default";
 ```
 
@@ -2992,6 +3031,15 @@ When designing class hierarchies, consider these guidelines:
 
 Collections hold groups of items. An array has a fixed length, `List<T>` grows as you add items, `Dictionary<TKey, TValue>` finds a value by its key, and `HashSet<T>` keeps each item once. Pick the collection by how you will look up the items.
 
+| Collection | Use it when |
+|---|---|
+| [`T[]`](#arrays) | The number of items is fixed |
+| [`List<T>`](#lists) | Items come and go. This is the usual choice |
+| [`Dictionary<TKey, TValue>`](#dictionary) | You look up a value by its key, with `TryGetValue` or `[key]` |
+| [`HashSet<T>`](#hashset) | Each item may appear only once, and `Contains` must be fast |
+| [`Queue<T>`](#queue-and-stack) | Items come out in the order they went in: `Enqueue`, `Dequeue` |
+| [`Stack<T>`](#queue-and-stack) | The newest item comes out first: `Push`, `Pop` |
+
 ## Collection expressions (C# 12+)
 
 Collection expressions are a concise way to initialize collections, introduced in C# 12. They provide a unified syntax for creating and initializing different collection types.
@@ -3027,7 +3075,7 @@ HashSet<string> ignoreCase =
     [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO"];
 ```
 
-Collection expressions pair with **list patterns** for matching (see [List patterns](#list-patterns-c-110)):
+Collection expressions pair with **list patterns** for matching (see [List patterns](#list-patterns-c-11)):
 
 ```csharp
 bool IsValidPoint(int[] point) =>
@@ -3105,7 +3153,7 @@ int index = Array.IndexOf(names, "Bob"); // Find index of element
 bool exists = Array.Exists(numbers, n => n > 10);
 ```
 
-## Indices and ranges (C# 8.0+)
+## Indices and ranges (C# 8+)
 
 The `^` operator counts from the end and the `..` operator slices. They work on arrays, strings, `Span<T>`, and any type with an `int Length`/`Count` and a `Slice(int, int)` method. Since .NET 8, `List<T>` has a `Slice` method too, so a range on a list returns a new list.
 
@@ -3243,7 +3291,7 @@ foreach (KeyValuePair<string, int> pair in ages)
     Console.WriteLine($"{pair.Key}: {pair.Value}");
 }
 
-// Or using deconstruction (C# 7.0+)
+// Or using deconstruction (C# 7+)
 foreach (var (name, age) in ages)
 {
     Console.WriteLine($"{name}: {age}");
@@ -3345,6 +3393,19 @@ bool stackContains = stack.Contains(2);
 [Read this section on csharpcheatsheet.dev](https://csharpcheatsheet.dev/linq/)
 
 LINQ (Language Integrated Query) is a set of methods that filter, sort, group and transform collections, such as `Where`, `Select` and `GroupBy`. The same methods work on lists in memory and, through Entity Framework, on databases.
+
+| Methods | Kind | What they do |
+|---|---|---|
+| `Where` | [Filtering](#filtering) | Keep the items that match a condition |
+| `Select` | [Projection](#projection) | Turn each item into a new value |
+| `OrderBy` `ThenBy` | [Ordering](#ordering) | Sort by a key, then by a second key |
+| `Sum` `Max` `Average` | [Aggregation](#aggregation) | Turn all the items into one value |
+| `Any` `All` `Contains` | [Quantifiers](#quantifiers) | Check the items and return a `bool` |
+| `Take` `Skip` | [Partitioning](#partitioning) | Take or skip the first or the last items |
+| `First` `Last` `Single` | [Element operations](#element-operations) | Return one item |
+| `GroupBy` | [Grouping](#grouping) | Put the items with the same key in one group |
+| `from` `where` `select` | [Query syntax](#query-syntax) | Another way to write the same calls |
+| `Chunk` `MaxBy` `CountBy` | [Newer operators](#newer-linq-operators-net-6-to-net-11) | Added in .NET 6 to .NET 11 |
 
 The examples on this page use this list:
 
@@ -3542,6 +3603,16 @@ var uniquePeople = people.Distinct(byName);
 
 A pattern checks the shape of a value: its type, its properties or its elements. Patterns work in `is` expressions and in `switch`, and they replace long chains of `if` statements and casts.
 
+| Example | Pattern | What it does |
+|---|---|---|
+| `string s` | [Type](#type-patterns) | Checks the type and casts in one step |
+| `{ Age: >= 30 }` | [Property](#property-patterns) | Checks the values of properties |
+| `(> 0, > 0)` | [Tuple](#tuple-patterns) | Checks several values at once |
+| `and` `or` `not` | [Logical](#logical-patterns) | Combines patterns, as in `> 0 and < 10` (C# 9+) |
+| `[> 0, ..]` | [List](#list-patterns-c-11) | Checks the elements of an array or a list (C# 11+) |
+| `_` | [Discard](#discard-pattern) | Matches anything. Often the last `switch` arm |
+| `closed` `union` | [Closed hierarchies and unions](#closed-hierarchies-and-union-types-c-15) | A `switch` covers every case without `_` (C# 15+) |
+
 ## Type patterns
 
 **Type patterns** allow you to check the type of an object and cast it in a single operation. This is particularly useful in `is` expressions and switch statements.
@@ -3556,7 +3627,7 @@ if (value is string text)
     Console.WriteLine(text.ToUpper());
 }
 
-// Switch expression with type patterns (C# 8.0+)
+// Switch expression with type patterns (C# 8+)
 string GetDisplayName(object item) => item switch
 {
     Person p => $"Person: {p.Name}",
@@ -3620,7 +3691,7 @@ string GetQuadrant(int x, int y) => (x, y) switch
 **Logical patterns** allow you to combine multiple conditions using logical operators like `and`, `or`, and `not`. This is useful for creating complex matching conditions.
 
 ```csharp
-// 'and', 'or', and 'not' patterns (C# 9.0+)
+// 'and', 'or', and 'not' patterns (C# 9+)
 if (person is { Age: > 20 and < 30, Name: "Alice" or "Bob" })
 {
     Console.WriteLine(
@@ -3638,7 +3709,7 @@ string CheckValue(int value) => value switch
 };
 ```
 
-## List patterns (C# 11.0+)
+## List patterns (C# 11+)
 
 **List patterns** allow you to match against the structure of collections, making it easier to work with arrays and lists.
 
@@ -3797,7 +3868,7 @@ catch (DivideByZeroException ex)
 catch (FileNotFoundException ex)
     when (ex.FileName.Contains("nonexistent"))
 {
-    // Exception filter (C# 6.0+) allows conditionals to catch
+    // Exception filter (C# 6+) allows conditionals to catch
     // blocks
     Console.WriteLine($"File not found: {ex.FileName}");
 }
@@ -4100,7 +4171,7 @@ Asynchronous code does not block a thread while it waits for a file, a database 
 
 ## When to use asynchronous programming
 
-Understanding when to use async code is crucial. Use async code for **I/O-bound operations**:
+It is important to know when to use async code. Use it for **I/O-bound operations**:
 - Network requests
 - Database operations
 - File system operations
@@ -4383,7 +4454,7 @@ public async Task<string> DownloadWithTimeoutAsync(
 }
 ```
 
-## ValueTask and async streams (C# 8.0+)
+## ValueTask and async streams (C# 8+)
 
 `ValueTask` and async streams are newer features that enhance async programming in specific scenarios by improving performance and extending the asynchronous model to sequences.
 
@@ -4477,7 +4548,7 @@ namespace MyApplication.DataAccess
     }
 }
 
-// File-scoped namespaces (C# 10.0+)
+// File-scoped namespaces (C# 10+)
 namespace MyApplication.Business;
 
 public class Customer
@@ -4499,7 +4570,7 @@ public class Customer
 Using directives specify which namespaces are referenced in your code, allowing you to use types from those namespaces without fully qualifying them. They improve code readability by reducing repetition.
 
 ```csharp
-// Global using (C# 10.0+), applies to every file in the project.
+// Global using (C# 10+), applies to every file in the project.
 // Many projects keep them together in one file, such as
 // GlobalUsings.cs.
 // Global using directives come before all other using directives.
@@ -4514,7 +4585,7 @@ using System.Text;
 // Alias namespace
 using IO = System.IO;
 
-// Static imports (C# 6.0+)
+// Static imports (C# 6+)
 using static System.Math;
 using static System.Console;
 
@@ -4729,16 +4800,16 @@ public class PropertyDemo
     // If the type already has a member named 'field', use @field
     // or this.field to reach it
     
-    // Expression-bodied property (C# 6.0+)
+    // Expression-bodied property (C# 6+)
     public bool IsAdult => Age >= 18;
     
     // Property with different access levels
     public string Email { get; private set; }
     
-    // Init-only property (C# 9.0+)
+    // Init-only property (C# 9+)
     public string Id { get; init; }
     
-    // Required property (C# 11.0+)
+    // Required property (C# 11+)
     public required string Username { get; set; }
     
     // Indexers
@@ -4834,7 +4905,7 @@ A quick index of the newest language features, with links to where each one is c
 | [First-class spans](#collection-expressions-c-12) | Implicit conversions among `T[]`, `Span<T>`, `ReadOnlySpan<T>`; spans as extension receivers |
 | [Lambda parameter modifiers](#lambda-expressions) | `(text, out result) => ...` without parameter types |
 | [Partial constructors and events](#partial-classes-and-members) | Complete the partial member story for source generators |
-| [User-defined compound assignment](#operator-overloading) | Instance `operator +=` and `operator ++` that mutate in place |
+| [User-defined compound assignment](#operator-overloading-1) | Instance `operator +=` and `operator ++` that mutate in place |
 | [File-based app directives](#file-based-apps-net-10) | `#:package`, `#:sdk`, `#:property`, `#:project` |
 
 ## C# 15 (.NET 11, released November 2026)

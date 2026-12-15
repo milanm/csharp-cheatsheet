@@ -2,8 +2,8 @@
   "name": "TWWM Light",
   "type": "light",
   "colors": {
-    "editor.background": "#ffffff",
-    "editor.foreground": "#1f2535"
+    "editor.background": "#f3e9d9",
+    "editor.foreground": "#22262b"
   },
   "tokenColors": [
     {
@@ -12,7 +12,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#5f6678"
+        "foreground": "#5f5c52"
       }
     },
     {
@@ -34,7 +34,7 @@
         "punctuation.definition.template-expression"
       ],
       "settings": {
-        "foreground": "#6a3fe0"
+        "foreground": "#5a34c8"
       }
     },
     {
@@ -49,7 +49,7 @@
         "support.type"
       ],
       "settings": {
-        "foreground": "#1d5fb8"
+        "foreground": "#1864ab"
       }
     },
     {
@@ -61,7 +61,7 @@
         "string.template"
       ],
       "settings": {
-        "foreground": "#0b7558"
+        "foreground": "#0b6652"
       }
     },
     {
@@ -71,7 +71,7 @@
         "meta.template.expression"
       ],
       "settings": {
-        "foreground": "#1f2535"
+        "foreground": "#22262b"
       }
     },
     {
@@ -79,7 +79,7 @@
         "constant.numeric"
       ],
       "settings": {
-        "foreground": "#a8430f"
+        "foreground": "#9a4208"
       }
     },
     {
@@ -89,7 +89,7 @@
         "meta.function-call"
       ],
       "settings": {
-        "foreground": "#1f2535"
+        "foreground": "#22262b"
       }
     },
     {
@@ -98,7 +98,7 @@
         "punctuation"
       ],
       "settings": {
-        "foreground": "#4a5468"
+        "foreground": "#4a4f57"
       }
     }
   ]

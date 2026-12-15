@@ -4,6 +4,19 @@
 
 LINQ (Language Integrated Query) is a set of methods that filter, sort, group and transform collections, such as `Where`, `Select` and `GroupBy`. The same methods work on lists in memory and, through Entity Framework, on databases.
 
+| Methods | Kind | What they do |
+|---|---|---|
+| `Where` | [Filtering](#filtering) | Keep the items that match a condition |
+| `Select` | [Projection](#projection) | Turn each item into a new value |
+| `OrderBy` `ThenBy` | [Ordering](#ordering) | Sort by a key, then by a second key |
+| `Sum` `Max` `Average` | [Aggregation](#aggregation) | Turn all the items into one value |
+| `Any` `All` `Contains` | [Quantifiers](#quantifiers) | Check the items and return a `bool` |
+| `Take` `Skip` | [Partitioning](#partitioning) | Take or skip the first or the last items |
+| `First` `Last` `Single` | [Element operations](#element-operations) | Return one item |
+| `GroupBy` | [Grouping](#grouping) | Put the items with the same key in one group |
+| `from` `where` `select` | [Query syntax](#query-syntax) | Another way to write the same calls |
+| `Chunk` `MaxBy` `CountBy` | [Newer operators](#newer-linq-operators-net-6-to-net-11) | Added in .NET 6 to .NET 11 |
+
 The examples on this page use this list:
 
 ```csharp

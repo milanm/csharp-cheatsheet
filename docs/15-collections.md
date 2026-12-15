@@ -4,6 +4,15 @@
 
 Collections hold groups of items. An array has a fixed length, `List<T>` grows as you add items, `Dictionary<TKey, TValue>` finds a value by its key, and `HashSet<T>` keeps each item once. Pick the collection by how you will look up the items.
 
+| Collection | Use it when |
+|---|---|
+| [`T[]`](#arrays) | The number of items is fixed |
+| [`List<T>`](#lists) | Items come and go. This is the usual choice |
+| [`Dictionary<TKey, TValue>`](#dictionary) | You look up a value by its key, with `TryGetValue` or `[key]` |
+| [`HashSet<T>`](#hashset) | Each item may appear only once, and `Contains` must be fast |
+| [`Queue<T>`](#queue-and-stack) | Items come out in the order they went in: `Enqueue`, `Dequeue` |
+| [`Stack<T>`](#queue-and-stack) | The newest item comes out first: `Push`, `Pop` |
+
 ## Collection expressions (C# 12+)
 
 Collection expressions are a concise way to initialize collections, introduced in C# 12. They provide a unified syntax for creating and initializing different collection types.
@@ -39,7 +48,7 @@ HashSet<string> ignoreCase =
     [with(StringComparer.OrdinalIgnoreCase), "Hello", "HELLO"];
 ```
 
-Collection expressions pair with **list patterns** for matching (see [List patterns](#list-patterns-c-110)):
+Collection expressions pair with **list patterns** for matching (see [List patterns](#list-patterns-c-11)):
 
 ```csharp
 bool IsValidPoint(int[] point) =>
@@ -117,7 +126,7 @@ int index = Array.IndexOf(names, "Bob"); // Find index of element
 bool exists = Array.Exists(numbers, n => n > 10);
 ```
 
-## Indices and ranges (C# 8.0+)
+## Indices and ranges (C# 8+)
 
 The `^` operator counts from the end and the `..` operator slices. They work on arrays, strings, `Span<T>`, and any type with an `int Length`/`Count` and a `Slice(int, int)` method. Since .NET 8, `List<T>` has a `Slice` method too, so a range on a list returns a new list.
 
@@ -255,7 +264,7 @@ foreach (KeyValuePair<string, int> pair in ages)
     Console.WriteLine($"{pair.Key}: {pair.Value}");
 }
 
-// Or using deconstruction (C# 7.0+)
+// Or using deconstruction (C# 7+)
 foreach (var (name, age) in ages)
 {
     Console.WriteLine($"{name}: {age}");

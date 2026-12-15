@@ -141,7 +141,7 @@ var (x, y) = point;
 
 </div>
 
-This works on tuples, positional records, and any type with a `Deconstruct` method. See [Collection expressions](../15-collections.md#collection-expressions-c-12) and [List patterns](../17-pattern-matching.md#list-patterns-c-110).
+This works on tuples, positional records, and any type with a `Deconstruct` method. See [Collection expressions](../15-collections.md#collection-expressions-c-12) and [List patterns](../17-pattern-matching.md#list-patterns-c-11).
 
 ## Arrays and lists
 
