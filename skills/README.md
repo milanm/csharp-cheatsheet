@@ -69,9 +69,26 @@ You can also point an agent at the hosted copy at https://csharpcheatsheet.dev/a
 
 ## Add the AGENTS.md snippet too
 
-An agent decides on its own when to load a skill, and often it does not. In [Vercel's tests with the Next.js docs](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), the agent never called the skill in 56% of the runs, while a short index in AGENTS.md passed every run.
+An agent decides on its own when to load a skill, and often it does not. In [Vercel's tests with the Next.js docs](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), the agent never called the skill in 56% of the runs, while a short index in AGENTS.md passed every run. In our own test below, Claude Code loaded this skill in every task where the C# version matters, but other agents and setups can behave like Vercel's.
 
 So paste [`AGENTS-snippet.md`](modern-csharp/AGENTS-snippet.md) into your `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md`. It is about 400 tokens, and the agent reads it on every task. It tells the agent to find the C# version first, lists the C# 14 and C# 15 features with the syntax that marks them, and sends the agent to the skill before it writes one of them. It names the hosted copy too, so it works even where the skill is not installed. The same text is at https://csharpcheatsheet.dev/agents/agents-snippet.md.
+
+## Measured
+
+We tested the skill with the eval in [eval/agents](../eval/agents/README.md) on 15 December 2026. The agent was Claude Code 2.1.345 with Sonnet 5.5. It got 13 small tasks in .NET projects, each 5 times in four setups, so 260 runs in total.
+
+| Setup | Runs that pass every check |
+| --- | --- |
+| No help | 44 of 65 |
+| Skill installed | 65 of 65 |
+| Skill text in the system prompt | 65 of 65 |
+| Only the AGENTS.md snippet | 65 of 65 |
+
+Without help, the agent never used the `field` keyword, a labeled `break` or null-conditional assignment, which C# 14 and C# 15 added (0 of 5 runs each). In a project that targets net8.0 and netstandard2.0, it raised `LangVersion` in all 5 runs instead of writing C# 7.3 code. In a project with `LangVersion` 10, its first build failed on a newer feature in 3 of 5 runs. With the skill or the snippet, the agent used the new syntax where the project allowed it, kept to the project's C# version, and every first build passed.
+
+The agent loaded the skill by itself in all 55 runs of the 11 tasks where the C# version matters, and in none of the 10 runs of the two control tasks. The snippet was enough for these tasks. In 4 of its 65 runs the agent also read the hosted copy of the skill, as the snippet tells it to. The other 61 runs passed with the snippet only.
+
+These numbers come from one model, our own tasks and 5 runs for each task and setup. A gap of one or two runs means little; a gap of 0 of 5 against 5 of 5 is very unlikely to come from chance. The full report is in [eval/agents/reports/2026-12-15-sonnet-5-5.md](../eval/agents/reports/2026-12-15-sonnet-5-5.md).
 
 ## Security
 

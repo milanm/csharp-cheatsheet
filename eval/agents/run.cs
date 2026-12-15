@@ -25,6 +25,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 if (args.Length == 3 && args[0] == AssertHost.Flag) return AssertHost.RunChild(args[1], args[2]);
+// Numbers in the console and in the reports use a dot, whatever the machine's language settings.
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 const string SkillName = "modern-csharp";
 string[] allArms = ["none", "skill", "forced", "snippet"];
@@ -208,8 +210,8 @@ foreach (var note in notes) Console.WriteLine($"  Note: {note}");
 if (!o.DryRun)
 {
     var estimate = Estimates.PerRun(o.Model);
-    // 2 to 4 minutes per run, agent and grading together, divided by the runs at the same time.
-    var hours = $"{plan.Count * 2.0 / o.Parallel / 60:0.0} to {plan.Count * 4.0 / o.Parallel / 60:0.0} hours at --parallel {o.Parallel}";
+    // 0.5 to 1.5 minutes per run with Sonnet (measured: 40 seconds on average), divided by the runs at the same time.
+    var hours = $"{plan.Count * 0.5 / o.Parallel / 60:0.0} to {plan.Count * 1.5 / o.Parallel / 60:0.0} hours at --parallel {o.Parallel}";
     Console.WriteLine(estimate is { } e
         ? $"  Estimate (rough): ${e.Low * plan.Count:0} to ${e.High * plan.Count:0} and {hours}. The real cost of each run is in the results."
         : $"  No cost estimate for model \"{o.Model}\". About {hours}. The real cost of each run is in the results.");
@@ -775,15 +777,15 @@ static class Isolation
 
 static class Estimates
 {
-    // Rough cost of one run in USD, from typical small-task runs: about 10 to 20 model turns with
-    // 20 to 50 thousand tokens of mostly cached context and a few thousand output tokens.
+    // Rough cost of one run in USD. Sonnet is measured: 260 runs on 2026-12-15 cost $16.81, from
+    // $0.04 to $0.11 per run on average by task and arm. The others are scaled from it by price.
     public static (double Low, double High)? PerRun(string model)
     {
         var m = model.ToLowerInvariant();
         if (m.Contains("haiku")) return (0.02, 0.10);
-        if (m.Contains("sonnet")) return (0.15, 0.60);
-        if (m.Contains("opus")) return (0.30, 1.20);
-        if (m.Contains("fable") || m.Contains("mythos")) return (0.60, 2.50);
+        if (m.Contains("sonnet")) return (0.04, 0.15);
+        if (m.Contains("opus")) return (0.07, 0.30);
+        if (m.Contains("fable") || m.Contains("mythos")) return (0.15, 0.60);
         return null;
     }
 }
@@ -833,15 +835,25 @@ static class Summary
         "artifact-capabilities", "artifact-diagramming", "batch", "claude-api", "claude-approvals", "claude-in-chrome",
         "code-review", "dataviz", "debug", "design", "design-sync", "doctor", "eval-builder", "fewer-permission-prompts",
         "loop", "motion", "run", "run-skill-generator", "ship", "simplify", "slides", "steward", "update-config",
-        "verify", "whiteboard", "workflow-authoring", "plugin-authoring", "init", "review", "security-review",
+        "verify", "whiteboard", "workflow-authoring", "plugin-authoring", "init", "review", "security-review", "schedule", "keybindings-help",
     };
+
+    // The transcript part of a result is read again from transcript.jsonl when that file is there,
+    // so --summary on an older results folder uses the current parser.
+    static JsonObject FreshTranscript(string resultFile, JsonObject r)
+    {
+        var transcript = Path.Combine(Path.GetDirectoryName(resultFile)!, "transcript.jsonl");
+        if (File.Exists(transcript) && r["dryRun"]?.GetValue<bool>() != true)
+            r["transcript"] = TranscriptInfo.Read(transcript, Skill).ToJson();
+        return r;
+    }
 
     // Rebuilds summary.md, runs.csv and runs.jsonl from every runs/**/result.json in a results folder.
     public static string Write(string outDir)
     {
         var results = Directory.Exists(Path.Combine(outDir, "runs"))
             ? Directory.GetFiles(Path.Combine(outDir, "runs"), "result.json", SearchOption.AllDirectories)
-                .Select(f => JsonNode.Parse(File.ReadAllText(f))!.AsObject()).ToList()
+                .Select(f => FreshTranscript(f, JsonNode.Parse(File.ReadAllText(f))!.AsObject())).ToList()
             : [];
         foreach (var r in results.Where(r => r["valid"] is null))
         {
@@ -970,12 +982,23 @@ static class Summary
         {
             md.AppendLine($"| item | {string.Join(" | ", arms)} | expected |");
             md.AppendLine($"|---|{string.Concat(arms.Select(_ => "---|"))}---|");
+            var runsPerArm = arms.ToDictionary(a => a, a => results.Count(r => S(r, "arm") == a && r["transcript"]?["found"]?.GetValue<bool>() == true));
+            var everywhere = new List<string>();
             foreach (var (item, byArm) in loaded.OrderBy(kv => kv.Key, StringComparer.Ordinal))
             {
                 var expected = item == $"skill {Skill}" && byArm.Keys.All(a => a == "skill");
-                if (!expected) unexpected.Add($"{item} was loaded at start in {string.Join(", ", byArm.Select(kv => $"{kv.Value} {kv.Key} run(s)"))}");
-                md.AppendLine($"| {item} | {string.Join(" | ", arms.Select(a => byArm.GetValueOrDefault(a).ToString(CultureInfo.InvariantCulture)))} | {(expected ? "yes" : "NO")} |");
+                // Loaded in every run of every arm: it comes from this Claude Code install, it is the
+                // same for all arms, so it does not change the comparison. Listed, not a problem.
+                // Only plugins, and only when the none arm and at least one other arm ran: with one arm,
+                // anything would look like "every run". Skills and MCP servers stay under Problems.
+                var inEveryRun = !expected && item.StartsWith("plugin ", StringComparison.Ordinal) && arms.Count >= 2 && arms.Contains("none")
+                    && arms.All(a => byArm.GetValueOrDefault(a) == runsPerArm[a] && runsPerArm[a] > 0);
+                if (inEveryRun) everywhere.Add(item);
+                else if (!expected) unexpected.Add($"{item} was loaded at start in {string.Join(", ", byArm.Select(kv => $"{kv.Value} {kv.Key} run(s)"))}");
+                md.AppendLine($"| {item} | {string.Join(" | ", arms.Select(a => byArm.GetValueOrDefault(a).ToString(CultureInfo.InvariantCulture)))} | {(expected ? "yes" : inEveryRun ? "every run" : "NO")} |");
             }
+            if (everywhere.Count > 0)
+                md.AppendLine().AppendLine($"Loaded in every run of every arm: {string.Join(", ", everywhere)}. These items are the same for all arms, so they do not explain a gap between arms. They can still change the results of every arm, and this report cannot tell where they come from. Check each one once. A machine without them can give other numbers.");
         }
         md.AppendLine();
 
@@ -986,7 +1009,7 @@ static class Summary
         if (denied.Count == 0) md.AppendLine("None.");
         else
         {
-            md.AppendLine("Calls that Claude Code refused because no rule allowed them. If the agent needed one of these, add a rule in `ClaudeArgs` in run.cs.").AppendLine();
+            md.AppendLine("Calls that Claude Code refused because no rule allowed them. Claude Code refuses many `cat > file <<'EOF'` commands (no rule here allows them, and its own shell check flags some), and the agent then uses its edit tool. A refused call never ran, so it does not count as a build. If the agent needed one of these, add a rule in `ClaudeArgs` in run.cs.").AppendLine();
             foreach (var g in denied.Take(30)) md.AppendLine($"- {g.Count()}x `{g.Key.Replace("`", "'")}` ({string.Join(", ", g.Select(x => x.Item1).Distinct())})");
         }
         md.AppendLine();

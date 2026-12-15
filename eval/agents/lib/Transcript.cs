@@ -6,7 +6,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-sealed record BuildAttempt(string Command, bool? Ok, bool LangError);
+// Id is the tool_use id, so a call that Claude Code refused can be taken out again.
+sealed record BuildAttempt(string Command, bool? Ok, bool LangError, string? Id = null);
 
 sealed class TranscriptInfo
 {
@@ -50,6 +51,9 @@ sealed class TranscriptInfo
     static readonly Regex DotnetBuild = new(@"\bdotnet(\.exe)?\s+(build|run|test|publish|pack|msbuild)\b", RegexOptions.IgnoreCase);
     static readonly Regex CompileError = new(@"\berror (CS|MSB|NETSDK|NU)\d{4}\b|Build FAILED|\b[1-9]\d* Error\(s\)", RegexOptions.IgnoreCase);
     static readonly Regex LangVersionError = new(@"not available in C#|Please use language version", RegexOptions.IgnoreCase);
+    // The text of a tool result when Claude Code refused the call (no rule allowed it).
+    // The texts below are the ones Claude Code 2.1.345 wrote for the 55 refused calls of the 2026-12-15 run.
+    static readonly Regex DeniedText = new(@"requested permissions to use|haven't granted it|permission to use .* (was|has been) denied|expansion obfuscation|can't be checked before it runs|requires? (manual )?approval|Parser skipped input", RegexOptions.IgnoreCase);
     public const string HostedSkill = "csharpcheatsheet.dev/agents/modern-csharp";
 
     public static TranscriptInfo Read(string path, string skillName)
@@ -58,6 +62,10 @@ sealed class TranscriptInfo
         if (!File.Exists(path)) return info;
         info.Found = true;
         var pending = new Dictionary<string, string>(StringComparer.Ordinal);
+        // A Skill call or a fetch of the hosted skill counts only when its result is not an error
+        // ("Unknown skill" where the skill is not installed, or a refused WebFetch).
+        var pendingSkill = new HashSet<string>(StringComparer.Ordinal);
+        var pendingFetch = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var line in File.ReadLines(path))
         {
@@ -92,11 +100,12 @@ sealed class TranscriptInfo
                     var input = block["input"];
                     info.ToolCalls[name] = info.ToolCalls.GetValueOrDefault(name) + 1;
 
-                    if (name == "Skill" && Strings(input).Any(v => v.Contains(skillName, StringComparison.OrdinalIgnoreCase)))
-                        info.SkillToolCalled = true;
+                    if (name == "Skill" && Strings(input).Any(v => v.Contains(skillName, StringComparison.OrdinalIgnoreCase)) && Str(block["id"]) is { } skillId)
+                        pendingSkill.Add(skillId);
                     var file = (Str(input?["file_path"]) ?? Str(input?["path"]) ?? "").Replace('\\', '/');
                     var command = Str(input?["command"]) ?? "";
-                    if (name == "WebFetch" && (Str(input?["url"]) ?? "").Contains(HostedSkill, StringComparison.OrdinalIgnoreCase)) info.HostedSkillFetched = true;
+                    if (name == "WebFetch" && (Str(input?["url"]) ?? "").Contains(HostedSkill, StringComparison.OrdinalIgnoreCase) && Str(block["id"]) is { } fetchId)
+                        pendingFetch.Add(fetchId);
                     foreach (var target in new[] { file, command.Replace('\\', '/') })
                     {
                         if (!target.Contains(skillName, StringComparison.OrdinalIgnoreCase)) continue;
@@ -107,7 +116,7 @@ sealed class TranscriptInfo
                     if (name is "Bash" or "PowerShell" && DotnetBuild.IsMatch(command) && Str(block["id"]) is { } id)
                     {
                         pending[id] = command;
-                        info.Builds.Add(new BuildAttempt(command, null, false));
+                        info.Builds.Add(new BuildAttempt(command, null, false, id));
                     }
                 }
             }
@@ -115,17 +124,24 @@ sealed class TranscriptInfo
             {
                 foreach (var block in results)
                 {
-                    if (Str(block?["type"]) != "tool_result" || Str(block!["tool_use_id"]) is not { } id || !pending.Remove(id, out var command)) continue;
+                    if (Str(block?["type"]) != "tool_result" || Str(block!["tool_use_id"]) is not { } id) continue;
+                    var failed = block["is_error"]?.GetValue<bool>() ?? false;
+                    if (pendingSkill.Remove(id) && !failed) info.SkillToolCalled = true;
+                    if (pendingFetch.Remove(id) && !failed) info.HostedSkillFetched = true;
+                    if (!pending.Remove(id, out var command)) continue;
                     var text = block["content"] is JsonArray parts
                         ? string.Join("\n", parts.Select(p => Str(p?["text"]) ?? ""))
                         : Str(block["content"]) ?? "";
                     var isError = block["is_error"]?.GetValue<bool>() ?? false;
+                    // A refused call never ran, so it is not a build. Bash commands that write a
+                    // file and then build in one line are refused often.
+                    if (isError && DeniedText.IsMatch(text)) { info.Builds.RemoveAll(b => b.Id == id); continue; }
                     bool? ok = CompileError.IsMatch(text) ? false
                         : text.Contains("Build succeeded", StringComparison.OrdinalIgnoreCase) ? true
                         : isError ? false
                         : true;
                     var index = info.Builds.FindLastIndex(b => b.Command == command && b.Ok is null);
-                    if (index >= 0) info.Builds[index] = new BuildAttempt(command, ok, LangVersionError.IsMatch(text));
+                    if (index >= 0) info.Builds[index] = new BuildAttempt(command, ok, LangVersionError.IsMatch(text), id);
                 }
             }
             else if (type == "result")
@@ -144,6 +160,7 @@ sealed class TranscriptInfo
                 info.DeniedCalls.Clear();
                 foreach (var d in e["permission_denials"] as JsonArray ?? [])
                 {
+                    if (Str(d?["tool_use_id"]) is { } deniedId) info.Builds.RemoveAll(b => b.Id == deniedId);
                     var input = d?["tool_input"];
                     var what = Str(input?["command"]) ?? Str(input?["file_path"]) ?? Str(input?["url"]) ?? Str(input?["skill"]) ?? "";
                     info.DeniedCalls.Add($"{Str(d?["tool_name"]) ?? "?"}: {(what.Length > 160 ? what[..160] + " ..." : what)}".TrimEnd(' ', ':'));
