@@ -296,6 +296,121 @@ main:has(.pair) {
   }
 }
 
+/* Versions page: the skill for coding agents, right under the lead. Flat, on the page
+   background, with the same lines as the start links on the home page. */
+.sl-markdown-content .agent-skill > p strong {
+  color: var(--sl-color-white);
+  font-weight: 700;
+}
+/* The agents it works with: one row of marks and names over the steps. Each mark keeps the
+   colors of its file. Only .tool-mark-ink (GitHub's Octicon) takes the text color. A vendor
+   mark has one file for each theme, and the theme shows one of them. */
+.sl-markdown-content .agent-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--tw-line);
+}
+.sl-markdown-content .agent-tools > * {
+  margin: 0;
+}
+.sl-markdown-content .agent-tools ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1 1 100%;
+  gap: 0.6rem 1rem;
+  list-style: none;
+  padding: 0;
+}
+.sl-markdown-content .agent-tools li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--sl-color-white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sl-markdown-content .agent-tools .tool-mark {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  object-fit: contain;
+}
+/* A file with clear space around the mark: twice the size, and the space overlaps the row. */
+.sl-markdown-content .agent-tools .tool-mark-padded {
+  width: 3rem;
+  height: 3rem;
+  margin: -0.75rem;
+}
+.sl-markdown-content .tool-mark-ink {
+  fill: currentColor;
+}
+:root[data-theme="light"] .sl-markdown-content .tool-mark-dark,
+:root:not([data-theme="light"]) .sl-markdown-content .tool-mark-light {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .sl-markdown-content .agent-tools ul {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 1.5rem;
+  }
+}
+.sl-markdown-content .agent-steps {
+  list-style: none;
+  margin-top: 0;
+  padding: 0;
+  counter-reset: agent-step;
+  border-block: 1px solid var(--tw-line);
+}
+.sl-markdown-content .agent-steps li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: start;
+  margin: 0;
+  padding-block: 0.8rem;
+  counter-increment: agent-step;
+}
+.sl-markdown-content .agent-steps li + li {
+  border-top: 1px solid var(--tw-line);
+}
+/* The step number in the hand font of the version map. Its line is as tall as a line
+   of text, so the row does not move when the font arrives. The list already says the
+   number to a screen reader, so the drawn one has an empty text alternative. */
+.sl-markdown-content .agent-steps li::before {
+  content: counter(agent-step);
+  content: counter(agent-step) / "";
+  font-family: var(--font-hand);
+  font-size: 1.625rem;
+  line-height: calc(var(--sl-text-body) * var(--sl-line-height));
+  color: var(--sl-color-text-accent);
+}
+
+/* On phones the command breaks only at a space, and the second link gets its own line. */
+.sl-markdown-content .agent-steps code span {
+  white-space: nowrap;
+}
+@media (max-width: 49.99em) {
+  .sl-markdown-content .agent-steps code + a {
+    display: block;
+    width: fit-content;
+  }
+}
+/* The narrowest phones: the names in one column, and the command may break anywhere. */
+@media (max-width: 21.99em) {
+  .sl-markdown-content .agent-tools ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sl-markdown-content .agent-steps code span {
+    white-space: normal;
+  }
+}
+
 /* Links: a thin underline that clears the descenders. */
 .sl-markdown-content a {
   text-decoration-thickness: 1px;

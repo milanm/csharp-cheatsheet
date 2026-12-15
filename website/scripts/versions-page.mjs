@@ -18,6 +18,54 @@ const featuresFile = process.env.FEATURES_FILE ?? fileURLToPath(new URL("../../d
 export const versionsSlug = "csharp-versions";
 const repoSkills = "https://github.com/milanm/csharp-cheatsheet/tree/main/skills";
 
+// The agents in the "Works with" row and their marks. The marks belong to their owners and
+// are here only to name the tools the skill works with.
+//   Claude Code     src/assets/tools/claude.svg: the Claude mark in Anthropic's orange (#D97757),
+//                   path from Simple Icons 16.41.0 (CC0-1.0 file, trademark of Anthropic).
+//   GitHub Copilot  src/assets/tools/github-copilot.svg: copilot-24 from GitHub's Primer
+//                   Octicons 19.43.0 (MIT). Octicons take the text color (ink).
+//   Cursor          public/tools/CUBE_2D_*.svg from cursor.com/brand, unchanged.
+//   Codex           public/tools/OAI_OpenAI-Blossom_*.svg from openai.com/brand, unchanged.
+// The two files in src/assets go into the page as inline SVG. The vendor files stay as they
+// came and the page shows them with <img>: light is the file for light backgrounds, dark the
+// one for dark backgrounds (brand.css, .tool-mark). To replace one, save the new file in
+// public/tools and change its name here. padded: the file has clear space around the mark,
+// so it is shown larger to match the others.
+const agentTools = [
+  { name: "Claude Code", inline: "claude" },
+  { name: "GitHub Copilot", inline: "github-copilot", ink: true },
+  { name: "Cursor", light: "CUBE_2D_LIGHT.svg", dark: "CUBE_2D_DARK.svg" },
+  { name: "Codex", light: "OAI_OpenAI-Blossom_Black.svg", dark: "OAI_OpenAI-Blossom_White.svg", padded: true },
+];
+const viewBoxOf = (svg, file) => {
+  const tag = svg.match(/<svg\b[^>]*>/)?.[0] ?? "";
+  const attr = (name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  const box = attr("viewBox")?.trim().split(/[\s,]+/).map(Number) ?? [0, 0, parseFloat(attr("width")), parseFloat(attr("height"))];
+  if (box.length !== 4 || box.some(Number.isNaN)) throw new Error(`${file} needs a viewBox`);
+  return box;
+};
+// A file from src/assets/tools as inline SVG on one line (a blank line would end the HTML
+// block in Markdown), with no comments and no size of its own.
+function inlineMark(file, ink) {
+  const svg = readFileSync(new URL(`../src/assets/tools/${file}.svg`, import.meta.url), "utf8")
+    .replace(/<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->/g, "")
+    .replace(/\s*\n\s*/g, " ")
+    .trim();
+  const box = viewBoxOf(svg, `${file}.svg`).join(" ");
+  const cls = `tool-mark${ink ? " tool-mark-ink" : ""}`;
+  return svg.replace(/<svg\b[^>]*>/, `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="24" height="24" aria-hidden="true" focusable="false">`);
+}
+// A vendor file from public/tools as an image. The size comes from the file's viewBox, so
+// the row does not move when the image arrives.
+function imageMark(file, theme, padded) {
+  const [, , w, h] = viewBoxOf(readFileSync(new URL(`../public/tools/${file}`, import.meta.url), "utf8"), file);
+  const height = padded ? 48 : 24;
+  const cls = `tool-mark tool-mark-${theme}${padded ? " tool-mark-padded" : ""}`;
+  return `<img class="${cls}" src="/tools/${file}" alt="" width="${Math.round((height * w) / h)}" height="${height}" decoding="async">`;
+}
+// The name stands next to the mark, so the mark itself says nothing to a screen reader.
+const toolMarks = (tool) => (tool.inline ? inlineMark(tool.inline, tool.ink) : imageMark(tool.light, "light", tool.padded) + imageMark(tool.dark, "dark", tool.padded));
+
 // The versions in order. C# 5 is only a starting point for the picker.
 const order = ["5", "6", "7", "7.1", "7.2", "7.3", "8", "9", "10", "11", "12", "13", "14", "15"];
 const previous = (v) => order[order.indexOf(v) - 1];
@@ -231,14 +279,32 @@ ${pickerScript}
   // rows the Show filter leaves out, then open the row a shared link points to.
   const openOnLoad = `<script>window.cvFilter?.();window.cvOpen?.(location.hash.slice(1));</script>`;
   // The same data as the skill for coding agents (scripts/gen-agent-rules.mjs), served from /agents/.
-  const agents = `The same list is also a [skill for coding agents](/agents/modern-csharp.md) such as Claude Code, GitHub Copilot, Cursor and Codex. With it, the agent finds the C# version and target framework of your project first, then writes the newest code they allow, including C# 14 and C# 15, which most models have not seen. Add [this short block](/agents/agents-snippet.md) to your AGENTS.md too, so the agent reads the skill when it needs it. [How to install it](${repoSkills}).`;
+  // agentsPlain is the Markdown for llms-full.txt, agents is the block on the page (brand.css, .agent-skill).
+  const agentsLead = "Your coding agent can use this list too.";
+  const agentsWhat = "your C# version first, then writes the newest code it allows, including C# 14 and C# 15, which most models have not seen.";
+  const agentsPlain = `${agentsLead} With the [modern-csharp skill](/agents/modern-csharp.md), Claude Code, GitHub Copilot, Cursor, Codex or another agent checks ${agentsWhat} To install it, run \`npx skills add milanm/csharp-cheatsheet\` in your project, or see the [other ways to install](${repoSkills}). Then add [the short block](/agents/agents-snippet.md) to your AGENTS.md, so the agent reads the skill when it needs it.`;
+  const agents = [
+    `<section class="agent-skill" aria-label="Skill for coding agents">`,
+    `<p><strong>${agentsLead}</strong> With the <a href="/agents/modern-csharp.md">modern-csharp skill</a>, the agent checks ${agentsWhat}</p>`,
+    `<div class="agent-tools">`,
+    `<span id="agent-tools-label">Works with</span>`,
+    `<ul role="list" aria-labelledby="agent-tools-label">`,
+    ...agentTools.map((tool) => `<li>${toolMarks(tool)}<span>${tool.name}</span></li>`),
+    `</ul>`,
+    `</div>`,
+    `<ol class="agent-steps" role="list">`,
+    `<li><span>Run <code>npx skills add <span>milanm/csharp-cheatsheet</span></code>. <a href="${repoSkills}">Other ways to install</a></span></li>`,
+    `<li><span>Add <a href="/agents/agents-snippet.md">the short block</a> to AGENTS.md, so the agent reads the skill when needed.</span></li>`,
+    `</ol>`,
+    `</section>`,
+  ].join("\n");
   const body = [lead, agents, `## Which C# version do you use?`, timelineIntro, pickerJson, picker, defaultsTable, pickerResult, pickerScripts, overview, pickerShare, markOnLoad, ...versionBlocks, openOnLoad]
     .filter(Boolean)
     .join("\n\n");
   // llms-full.txt: no picker, the defaults as a plain section, the list as plain Markdown.
   const plainBody = [
     lead,
-    agents.replaceAll("](/agents/", "](https://csharpcheatsheet.dev/agents/"),
+    agentsPlain.replaceAll("](/agents/", "](https://csharpcheatsheet.dev/agents/"),
     defaultsText ? `## Default C# version for each target framework\n\n${defaultsText}` : "",
     `## All versions\n\n${plainOverview}`,
     ...plainBlocks,
