@@ -52,9 +52,12 @@ var root = Path.GetFullPath(folder);
 string? copy = null;
 if (!inPlace)
 {
+    // The copy sits one level below its own folder, which holds the nuget.config.
     copy = Path.Combine(Path.GetTempPath(), "csharp-eval-grade-" + Guid.NewGuid().ToString("N")[..8]);
-    Files.CopySources(root, copy);
-    root = copy;
+    Directory.CreateDirectory(copy);
+    File.WriteAllText(Path.Combine(copy, "nuget.config"), NuGetConfig.Text);
+    root = Path.Combine(copy, "work");
+    Files.CopySources(Path.GetFullPath(folder), root);
 }
 
 try

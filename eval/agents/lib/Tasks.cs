@@ -229,3 +229,25 @@ static class Proc
         return null;
     }
 }
+
+// The same settings as nuget.config at the repo root. The work folders and the grader's copies
+// sit outside the repo, so they get this file: restores use nuget.org only, and a private feed
+// in the user's own NuGet settings cannot fail them.
+static class NuGetConfig
+{
+    public const string Text = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <configuration>
+          <packageSources>
+            <clear />
+            <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+          </packageSources>
+          <packageSourceMapping>
+            <clear />
+          </packageSourceMapping>
+          <disabledPackageSources>
+            <clear />
+          </disabledPackageSources>
+        </configuration>
+        """;
+}

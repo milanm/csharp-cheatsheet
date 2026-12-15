@@ -68,6 +68,8 @@ You need:
 
 Open PowerShell in the repository folder.
 
+NuGet packages come from nuget.org only. The repository has a `nuget.config` for that, and the runner writes the same file into the work folder and into the grader's temporary copy. A private feed in your own NuGet settings, for example one whose sign-in has expired, cannot stop a run.
+
 1. Check the grader with the known solutions. Nothing is sent to a model. It takes a few minutes, longer the first time, when NuGet downloads the targeting packs for net8.0, net9.0, net10.0 and netstandard2.0:
 
    ```powershell

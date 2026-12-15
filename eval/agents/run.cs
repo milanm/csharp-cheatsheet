@@ -112,6 +112,11 @@ var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCultur
 var outDir = Path.GetFullPath(o.OutDir ?? Path.Combine(here, "results", $"{stamp}-{Safe(o.Model)}{(o.DryRun ? "-dry-run" + (o.Solution == "wrong" ? "-wrong" : "") : "")}"));
 var sessionWork = Path.Combine(workRoot, stamp);
 Directory.CreateDirectory(outDir);
+// The work folders sit outside the repo, so they get their own nuget.config: restores (the
+// targeting packs for net8.0, net9.0 and netstandard2.0) use nuget.org only, and a private
+// feed in the user's NuGet settings cannot fail them.
+Directory.CreateDirectory(sessionWork);
+File.WriteAllText(Path.Combine(sessionWork, "nuget.config"), NuGetConfig.Text);
 
 var plan = new List<RunSpec>();
 if (o.DryRun && o.Solution == "wrong")
