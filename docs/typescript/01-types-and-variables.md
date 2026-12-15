@@ -52,6 +52,7 @@ Use `int` or `long` for whole numbers, `double` for measurements, and `decimal` 
 
 <div class="pair">
 
+<!-- ts-context: declare const name: string, count: number; -->
 ```ts title="TypeScript"
 const greeting =
   `Hello, ${name}! You have ${count} messages.`;

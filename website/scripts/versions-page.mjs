@@ -1,7 +1,8 @@
 // Builds the "C# version history" page from data/csharp-features.json: every feature from
 // C# 6 to C# 15 with its before and after code, newest version first, the timeline of
 // every C# version since 1.0 (scripts/timeline-data.mjs, styled in src/styles/timeline.css)
-// and the "What am I missing?" picker that marks it (scripts/versions-picker.js, inlined).
+// and the "What am I missing?" picker that marks it and filters the feature rows by
+// Milan's verdict (scripts/versions-picker.js, inlined).
 
 import GithubSlugger from "github-slugger";
 import { readFileSync } from "node:fs";
@@ -68,14 +69,21 @@ export function versionsPage(data, sectionTitles, problems) {
     `The C# compiler checks every example in CI. The new code must build with its C# version and, where the compiler enforces the version, fail with the version before it.`,
   ].join(" ");
 
+  // The verdict word names the call; the note under it says how. "Recommended" avoids
+  // reading "Use. Use ...". The picker's Show list filters the rows by these words.
+  const verdictWord = { use: "Recommended", careful: "Use with care", rare: "Rarely needed" };
+  const approvedVerdict = (f) =>
+    f.verdict?.status === "approved" && f.verdict.note ? (verdictWord[f.verdict.value] ? f.verdict.value : "use") : null;
+
   // The picker. It is hidden until the script runs, so a reader without JavaScript sees no
   // dead controls; the defaults table and the timeline below work without it.
   const defaultFrom = "12";
   const pickerData = {
     count: features.length,
     order,
+    verdicts: verdictWord,
     versions: data.versions.map((v) => ({ version: v.version, anchor: versionAnchor.get(v.version), framework: frameworkFor(defaults, v.version) })),
-    features: features.map((f) => ({ id: f.id, name: f.name, version: f.version, anchor: anchorOf.get(f.id) })),
+    features: features.map((f) => ({ id: f.id, name: f.name, version: f.version, anchor: anchorOf.get(f.id), verdict: approvedVerdict(f) })),
   };
   const latest = order[order.length - 1];
   const option = (v, selected) => {
@@ -85,9 +93,11 @@ export function versionsPage(data, sectionTitles, problems) {
   };
   const options = order.map((v) => option(v, defaultFrom)).join("");
   const toOptions = order.slice(1).map((v) => option(v, latest)).join("");
+  // Show: all features (the default) or only the ones with one verdict (?show=use).
+  const showOptions = [`<option value="all" selected>All features</option>`, ...Object.entries(verdictWord).map(([value, word]) => `<option value="${value}">${escapeHtml(word)}</option>`)].join("");
   const picker = `<div class="cv-picker" id="cv-picker" hidden data-pagefind-ignore>
-<p class="cv-intro">Pick your version and the one you want to move to. The timeline marks the versions that are new for you.</p>
-<p class="cv-ask"><span class="cv-field"><label for="cv-from">I use</label> <select id="cv-from">${options}</select></span> <span class="cv-field" id="cv-to-field"><label for="cv-to">Move to</label> <select id="cv-to">${toOptions}</select></span></p>
+<p class="cv-intro">Pick your version and the one you want to move to. The timeline marks the versions that are new for you. Show keeps only the features with one rating.</p>
+<p class="cv-ask"><span class="cv-field"><label for="cv-from">I use</label> <select id="cv-from">${options}</select></span> <span class="cv-field" id="cv-to-field"><label for="cv-to">Move to</label> <select id="cv-to">${toOptions}</select></span> <span class="cv-field"><label for="cv-show">Show</label> <select id="cv-show">${showOptions}</select></span></p>
 </div>`;
   // Above the timeline: what the picker found; under it, the link to share it. Both hidden
   // until the script runs, like the picker.
@@ -161,11 +171,6 @@ ${pickerScript}
     .map((v) => `- C# ${v}: ${features.filter((f) => f.version === v).map((f) => f.name).join(", ")}`)
     .join("\n");
 
-  // The verdict word names the call; the note under it says how. "Recommended" avoids
-  // reading "Use. Use ...".
-  const verdictWord = { use: "Recommended", careful: "Use with care", rare: "Rarely needed" };
-  const approvedVerdict = (f) =>
-    f.verdict?.status === "approved" && f.verdict.note ? (verdictWord[f.verdict.value] ? f.verdict.value : "use") : null;
   const codeBlocks = (f) => [
     ...(f.before ? [`${fence(f.before)}csharp title="Before (C# ${previous(f.version)})"\n${f.before}\n${fence(f.before)}`] : []),
     `${fence(f.after)}csharp title="C# ${f.version}"\n${f.after}\n${fence(f.after)}`,
@@ -191,7 +196,19 @@ ${pickerScript}
     // What the feature needs from the target framework goes inside, to keep the row short.
     const needs = f.needs ? [`<p class="cv-needs">It needs ${inlineHtml(f.needs)}.</p>`] : [];
     const note = value ? [`<p class="cv-note">${inlineHtml(f.verdict.note)}</p>`] : [];
-    return [`<details class="cv-feature">\n${head}`, ...needs, ...note, ...codeBlocks(f), ...checkNote(f), ...moreLinks(f), `</details>`].join("\n\n");
+    // data-verdict is what the Show filter matches (versions-picker.js, brand.css).
+    const open = `<details class="cv-feature"${value ? ` data-verdict="${value}"` : ""}>`;
+    return [`${open}\n${head}`, ...needs, ...note, ...codeBlocks(f), ...checkNote(f), ...moreLinks(f), `</details>`].join("\n\n");
+  };
+  // The rows of one version in one block, so the lines between them stay right when the
+  // Show filter hides some. A version with no feature of a verdict gets one line for it,
+  // hidden until that verdict is picked.
+  const featureRows = (v) => {
+    const inVersion = features.filter((f) => f.version === v);
+    const none = Object.keys(verdictWord)
+      .filter((value) => !inVersion.some((f) => approvedVerdict(f) === value))
+      .map((value) => `<p class="cv-none" data-verdict="${value}" hidden data-pagefind-ignore>No feature in C# ${v} is marked <strong class="cv-word cv-${value}">${verdictWord[value]}</strong>.</p>`);
+    return [`<div class="cv-rows">`, ...none, ...inVersion.map(featureRow), `</div>`].join("\n\n");
   };
   // For llms-full.txt: the same content as plain Markdown, everything open.
   const featurePlain = (f) => {
@@ -200,18 +217,19 @@ ${pickerScript}
     return [`### ${f.name}`, summaryOf(f), ...verdict, ...codeBlocks(f), ...checkNote(f), ...moreLinks(f)].join("\n\n");
   };
 
-  const versionSection = (v, block) => {
+  const versionSection = (v, rows) => {
     const meta = versions.get(v);
     const intro = meta
       ? `Released in ${monthName(meta.released)} with ${meta.dotnet}.${meta.learn ? ` [What's new in C# ${v}](${meta.learn}) on Microsoft Learn.` : ""}`
       : "";
-    return [`## C# ${v}`, intro, ...features.filter((f) => f.version === v).map(block)].filter(Boolean).join("\n\n");
+    return [`## C# ${v}`, intro, rows].filter(Boolean).join("\n\n");
   };
-  const versionBlocks = newestFirst.map((v) => versionSection(v, featureRow));
-  const plainBlocks = newestFirst.map((v) => versionSection(v, featurePlain));
+  const versionBlocks = newestFirst.map((v) => versionSection(v, featureRows(v)));
+  const plainBlocks = newestFirst.map((v) => versionSection(v, features.filter((f) => f.version === v).map(featurePlain).join("\n\n")));
 
-  // Opens the row a shared link points to before the first paint (versions-picker.js).
-  const openOnLoad = `<script>window.cvOpen?.(location.hash.slice(1));</script>`;
+  // Right after the last row, before the first paint (versions-picker.js): set hidden on the
+  // rows the Show filter leaves out, then open the row a shared link points to.
+  const openOnLoad = `<script>window.cvFilter?.();window.cvOpen?.(location.hash.slice(1));</script>`;
   // The same data as rules for coding agents (scripts/gen-agent-rules.mjs), served from /agents/.
   const agents = `The same list is also a rules file for coding agents such as Claude Code, GitHub Copilot and Cursor: [modern-csharp.md](/agents/modern-csharp.md). With it, the agent checks the C# version and target framework of your project first and then writes the newest code they allow. [How to add it to your agent](${repoAgents}).`;
   const body = [lead, agents, `## Which C# version do you use?`, timelineIntro, pickerJson, picker, defaultsTable, pickerResult, pickerScripts, overview, pickerShare, markOnLoad, ...versionBlocks, openOnLoad]

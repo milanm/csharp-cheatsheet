@@ -123,7 +123,7 @@ function area(shape: Shape): number {
     case "circle":
       return Math.PI * shape.radius ** 2;
     default: {
-      // Error here if a case is missing
+      // Error: the "square" case is missing
       const missing: never = shape;
       throw new Error(`Unknown shape ${missing}`);
     }

@@ -172,6 +172,11 @@ catch (HttpRequestException)
 
 <div class="pair">
 
+<!-- ts-context
+/// <reference lib="esnext.disposable" />
+declare function openLog(path: string):
+  Disposable & { write(text: string): void };
+-->
 ```ts title="TypeScript"
 // TypeScript 5.2+, with "esnext.disposable"
 // in lib in tsconfig.json

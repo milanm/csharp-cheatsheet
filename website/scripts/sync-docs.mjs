@@ -59,7 +59,13 @@ function rewriteLinks(body, page) {
 }
 
 function pageBody(page) {
-  const lines = page.source.split("\n").filter((line) => !/^<div id="[^"]+"><\/div>\s*$/.test(line));
+  // <!-- ts-context ... --> comments give the TypeScript check its context; readers and
+  // llms-full.txt don't need them.
+  // The reason a block is skipped (nocheck="...") is for the check only too.
+  const source = page.source
+    .replace(/^<!--\s*ts-context[\s\S]*?-->\r?\n/gm, "")
+    .replace(/^(```ts\b[^\n]*?)\s+nocheck="[^"]*"/gm, "$1");
+  const lines = source.split("\n").filter((line) => !/^<div id="[^"]+"><\/div>\s*$/.test(line));
   const titleIndex = lines.findIndex((line) => /^#{1,6}\s+/.test(line));
   lines.splice(titleIndex, 1);
   while (lines.length && lines[0].trim() === "") lines.shift();

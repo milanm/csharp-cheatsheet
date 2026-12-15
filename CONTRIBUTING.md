@@ -12,6 +12,7 @@ The text is in `docs/`, one file per section. The same files build the README an
 | `readme/` | Parts that appear only on GitHub: header, one-page sheet, table of contents, footer |
 | `scripts/gen-readme.mjs` | Joins `docs/` and `readme/` into `README.md` |
 | `scripts/check-examples.cs` | Compiles every C# example in `docs/` |
+| `scripts/check-typescript.mjs` | Type-checks every TypeScript example in `docs/typescript/` |
 | `website/` | The website (Astro Starlight), built from `docs/` |
 
 ## Making a change
@@ -42,6 +43,20 @@ Errors point to the Markdown file and line. Most examples are fragments, so the 
 - Any other unknown name is treated as a variable of type `dynamic`, so a misspelled name is not caught.
 - To show code that does not compile on purpose, put `Error:` in a comment on that line.
 - To skip a whole block, write ```` ```csharp nocheck ````.
+
+## Checking the TypeScript examples
+
+CI type-checks every ```` ```ts ```` block in `docs/typescript/` with the compiler settings from the `tsconfig.json` on the Modules and packages page. Run it after `npm ci` in `website/`:
+
+```bash
+node scripts/check-typescript.mjs
+```
+
+- Each block is its own module. Names that many blocks use, such as `User` or `fetchUser`, come from `scripts/ts-examples.d.ts`.
+- A block that needs more context gets a `<!-- ts-context: ... -->` comment on the line above the fence. The website and `llms-full.txt` leave it out.
+- A block titled with a file name, such as `math.ts`, is saved under that name, so imports between two blocks are checked.
+- To show code that does not compile on purpose, put `Error:` in a comment on that line.
+- To skip a block, write ```` ```ts nocheck="the reason" ````.
 
 ## Running the website locally
 

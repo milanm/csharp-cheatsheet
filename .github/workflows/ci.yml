@@ -33,8 +33,14 @@ jobs:
       - name: Feature examples match their C# version
         run: dotnet run scripts/check-versions.cs
 
+      - name: Install website packages
+        working-directory: website
+        run: npm ci
+
+      # Needs the typescript package that npm ci installs in website/
+      - name: TypeScript examples compile
+        run: node scripts/check-typescript.mjs
+
       - name: Build the website
         working-directory: website
-        run: |
-          npm ci
-          npm run build
+        run: npm run build

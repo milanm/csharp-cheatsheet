@@ -100,7 +100,7 @@ Console.WriteLine(MathHelpers.Add(1, 2));
 
 <div class="pair">
 
-```ts title="TypeScript"
+```ts title="TypeScript" nocheck="imports the npm package chalk"
 // hello.ts. First: npm install chalk
 // Run with: npx tsx hello.ts
 import chalk from "chalk";

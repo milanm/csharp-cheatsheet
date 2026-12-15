@@ -495,17 +495,42 @@ main:has(.pair) {
 :root:not([data-theme="light"]) .sl-markdown-content .cv-word.cv-careful { color: #f2b85c; }
 
 /* One row per feature: a chevron, the name and the verdict, one sentence under them.
-   Rows are divided by lines; an open row shows the note and the code under the text. */
+   Rows are divided by lines; an open row shows the note and the code under the text.
+   The rows of a version sit in one block, which draws the line under the last one, so
+   the lines stay right when the Show filter hides rows. */
+.sl-markdown-content .cv-rows {
+  border-bottom: 1px solid var(--tw-line);
+}
+.sl-markdown-content .cv-rows > * {
+  margin-top: 0;
+}
 .sl-markdown-content details.cv-feature {
   border: 0;
   border-top: 1px solid var(--tw-line);
   padding: 0;
 }
-.sl-markdown-content details.cv-feature + details.cv-feature {
-  margin-top: 0;
+/* Show: the picker filters the rows by verdict (versions-picker.js). It sets data-cv-show
+   on the root before the rows are parsed, so these rules hide them before they paint;
+   once the rows are there, it also sets hidden on them. A version with no row left shows
+   one line, lined up with the row names, in place of its rows. */
+:root[data-cv-show="use"] .sl-markdown-content .cv-rows > details.cv-feature:not([data-verdict="use"]),
+:root[data-cv-show="careful"] .sl-markdown-content .cv-rows > details.cv-feature:not([data-verdict="careful"]),
+:root[data-cv-show="rare"] .sl-markdown-content .cv-rows > details.cv-feature:not([data-verdict="rare"]),
+.sl-markdown-content .cv-rows > [hidden] {
+  display: none;
 }
-.sl-markdown-content details.cv-feature:not(:has(+ details.cv-feature)) {
-  border-bottom: 1px solid var(--tw-line);
+.sl-markdown-content .cv-none {
+  border-top: 1px solid var(--tw-line);
+  padding: 0.85rem 0 0.85rem 1.75rem;
+  color: var(--sl-color-gray-2);
+}
+.sl-markdown-content .cv-none .cv-word {
+  white-space: nowrap;
+}
+:root[data-cv-show="use"] .sl-markdown-content .cv-none[data-verdict="use"],
+:root[data-cv-show="careful"] .sl-markdown-content .cv-none[data-verdict="careful"],
+:root[data-cv-show="rare"] .sl-markdown-content .cv-none[data-verdict="rare"] {
+  display: block;
 }
 .sl-markdown-content details.cv-feature > summary {
   display: grid;
