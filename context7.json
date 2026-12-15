@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "C# Cheat Sheet",
+  "description": "C# cheat sheet from the basics to C# 15 (.NET 11). CI compiles the C# examples. Includes the modern-csharp skill for coding agents, with the code before and after each main feature from C# 6 to C# 15, and a C# guide for TypeScript developers.",
+  "folders": ["docs", "skills"],
+  "rules": [
+    "Before you write C#, find the project's C# version. Look for <LangVersion> in the project file, in Directory.Build.props or in an imported .props file. Without it, use the default C# version of the target framework.",
+    "With several target frameworks and no LangVersion, use the lowest default C# version among them.",
+    "Never use a C# feature above the project's C# version. Do not raise LangVersion or the target framework on your own to make code compile.",
+    "If LangVersion is latest, latestMajor, default or preview, use the default C# version of the target framework and ask before you use anything newer.",
+    "Some features also need newer runtime types, such as System.Threading.Lock on .NET 9 or union types on .NET 11, so check the target framework as well."
+  ]
+}
