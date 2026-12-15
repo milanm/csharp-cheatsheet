@@ -181,10 +181,10 @@
   transform: rotate(180deg);
   white-space: nowrap;
 }
-/* A long band keeps its name in view while you scroll, so it never reads as a bare
+/* The name sits in the middle of its band. A band taller than the screen keeps its
+   name in view while you scroll (sticky at both ends), so it never reads as a bare
    colored stripe. Hand lettering, as on the home page map. */
 .sl-markdown-content .tl-band {
-  align-items: flex-start;
   font-family: var(--font-hand);
   font-weight: 400;
   font-size: 1.0625rem;
@@ -193,7 +193,8 @@
 .sl-markdown-content .tl-band span {
   position: sticky;
   top: calc(var(--sl-nav-height, 4rem) + 1.5rem);
-  padding-block: 0.75rem;
+  bottom: 1.5rem;
+  padding-block: 0.5rem;
 }
 .sl-markdown-content .tl-rt-core { background: var(--rt-core); }
 .sl-markdown-content .tl-rt-clr1 { background: var(--rt-clr1); }
