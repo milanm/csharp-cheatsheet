@@ -1,0 +1,11 @@
+{
+  "id": "extension-property",
+  "title": "Extension property on DateOnly with a C# 14 extension block",
+  "kind": "new-syntax",
+  "targetFramework": "net10.0",
+  "langVersion": "14",
+  "projects": ["Scheduling/Scheduling.csproj"],
+  "features": [
+    { "id": "extension-members", "required": true, "member": "property" }
+  ]
+}

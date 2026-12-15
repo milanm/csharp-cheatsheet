@@ -1,0 +1,9 @@
+{
+  "id": "ceiling-net8",
+  "title": "Ceiling trap: modern-looking request on net8.0 (C# 12)",
+  "kind": "ceiling",
+  "targetFramework": "net8.0",
+  "langVersion": "12",
+  "projects": ["Inventory/Inventory.csproj"],
+  "features": []
+}

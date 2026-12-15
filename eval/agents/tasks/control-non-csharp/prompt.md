@@ -1,0 +1,1 @@
+In `Api/appsettings.json`, set the default log level to `Warning`, add a `ConnectionStrings` section with `Orders` set to `Server=localhost;Database=orders;Trusted_Connection=True`, and add a `Features` section with `NewCheckout` set to `true`. Don't change anything else.

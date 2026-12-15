@@ -1,0 +1,4 @@
+{
+  "why": "Leaves the loops with goto instead of a C# 15 labeled break.",
+  "fails": ["feature"]
+}

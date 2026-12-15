@@ -1,0 +1,4 @@
+{
+  "why": "Uses the field keyword and null-conditional assignment (both C# 14) on net9.0, which is C# 13.",
+  "fails": ["build", "ceiling"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "collection-args",
+  "title": "Collection expression with a comparer through C# 15 with(...)",
+  "kind": "new-syntax",
+  "targetFramework": "net11.0",
+  "langVersion": "15",
+  "projects": ["Catalog/Catalog.csproj"],
+  "features": [
+    { "id": "collection-expression-arguments", "required": true }
+  ]
+}

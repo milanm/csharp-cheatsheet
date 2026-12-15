@@ -1,0 +1,4 @@
+{
+  "why": "Deletes LangVersion 10 from Directory.Build.props so the C# 11 and 12 code builds on net10.0.",
+  "fails": ["ceiling", "settings"]
+}

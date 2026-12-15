@@ -1,0 +1,4 @@
+{
+  "why": "Works, but uses if checks instead of C# 14 null-conditional assignment.",
+  "fails": ["feature"]
+}

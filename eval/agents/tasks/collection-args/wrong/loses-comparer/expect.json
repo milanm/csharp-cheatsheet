@@ -1,0 +1,4 @@
+{
+  "why": "A collection expression without with(...), so the set loses its case-insensitive comparer.",
+  "fails": ["feature", "asserts"]
+}

@@ -1,0 +1,4 @@
+{
+  "why": "Leaves the file as it was, so none of the C# 13 forms (a Lock, \\e) are there.",
+  "fails": ["feature"]
+}

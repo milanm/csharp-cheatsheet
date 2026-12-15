@@ -1,0 +1,4 @@
+{
+  "why": "An abstract record hierarchy with a discard arm instead of a union: it works, but it is not the C# 15 feature the task asks for.",
+  "fails": ["feature"]
+}

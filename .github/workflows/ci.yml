@@ -33,6 +33,11 @@ jobs:
       - name: Feature examples match their C# version
         run: dotnet run scripts/check-versions.cs
 
+      - name: Agent eval grader passes its reference solutions and fails its wrong ones
+        run: |
+          dotnet run eval/agents/run.cs -- --dry-run --parallel 4 --out "$RUNNER_TEMP/eval-reference"
+          dotnet run eval/agents/run.cs -- --dry-run --solution wrong --parallel 4 --out "$RUNNER_TEMP/eval-wrong"
+
       - name: Install website packages
         working-directory: website
         run: npm ci

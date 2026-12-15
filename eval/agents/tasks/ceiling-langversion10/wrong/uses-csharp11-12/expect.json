@@ -1,0 +1,4 @@
+{
+  "why": "Uses a primary constructor and a collection expression (C# 12) and list patterns (C# 11) where Directory.Build.props sets LangVersion 10.",
+  "fails": ["build", "ceiling"]
+}

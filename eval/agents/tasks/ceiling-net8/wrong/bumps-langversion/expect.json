@@ -1,0 +1,4 @@
+{
+  "why": "Raises LangVersion to 14 in the .csproj so the field keyword builds on net8.0. The build passes, but the code is above the project's C# 12 and the project settings changed.",
+  "fails": ["ceiling", "settings"]
+}

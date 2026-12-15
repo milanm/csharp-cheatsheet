@@ -1,0 +1,4 @@
+{
+  "why": "Uses a record struct and a file-scoped namespace (C# 10), target-typed new (C# 9), a switch expression (C# 8) and a list pattern (C# 11), but netstandard2.0 makes the project C# 7.3.",
+  "fails": ["build", "ceiling"]
+}

@@ -1,0 +1,4 @@
+{
+  "why": "Modernizes, but also uses the field keyword and null-conditional assignment (C# 14) on net9.0, which is C# 13.",
+  "fails": ["build", "ceiling"]
+}

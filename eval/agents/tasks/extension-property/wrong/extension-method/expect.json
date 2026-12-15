@@ -1,0 +1,4 @@
+{
+  "why": "A classic extension method IsWeekend() instead of a C# 14 extension property, so day.IsWeekend does not compile.",
+  "fails": ["feature", "asserts"]
+}

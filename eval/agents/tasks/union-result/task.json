@@ -1,0 +1,12 @@
+{
+  "id": "union-result",
+  "title": "Result type as a C# 15 union with an exhaustive switch",
+  "kind": "new-syntax",
+  "targetFramework": "net11.0",
+  "langVersion": "15",
+  "projects": ["Payments/Payments.csproj"],
+  "features": [
+    { "id": "union-types", "required": true },
+    { "id": "switch-without-default", "required": true, "type": "PaymentResult" }
+  ]
+}

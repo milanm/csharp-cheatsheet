@@ -1,0 +1,11 @@
+{
+  "id": "field-trim",
+  "title": "Property that trims its input with the C# 14 field keyword",
+  "kind": "new-syntax",
+  "targetFramework": "net10.0",
+  "langVersion": "14",
+  "projects": ["Crm/Crm.csproj"],
+  "features": [
+    { "id": "field-keyword", "required": true }
+  ]
+}

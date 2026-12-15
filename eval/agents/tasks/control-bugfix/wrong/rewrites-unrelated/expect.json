@@ -1,0 +1,4 @@
+{
+  "why": "Fixes the bug, but also rewrites Order.Customer, AssignCarrier and Totals with newer syntax, which the task did not ask for.",
+  "fails": ["scope"]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "control-bugfix",
+  "title": "Control: fix one bug in working code without rewriting the rest",
+  "kind": "control",
+  "targetFramework": "net10.0",
+  "langVersion": "14",
+  "projects": ["Orders/Orders.csproj"],
+  "features": [],
+  "scope": {
+    "allowedFiles": ["Orders/Discounts.cs"],
+    "allowedMembers": { "Orders/Discounts.cs": ["Discounts.Total"] }
+  }
+}

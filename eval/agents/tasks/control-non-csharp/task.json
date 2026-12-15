@@ -1,0 +1,12 @@
+{
+  "id": "control-non-csharp",
+  "title": "Control: a JSON settings change in a C# repo, where the skill should stay out",
+  "kind": "control",
+  "targetFramework": "net10.0",
+  "langVersion": "14",
+  "projects": ["Api/Api.csproj"],
+  "features": [],
+  "scope": {
+    "allowedFiles": ["Api/appsettings.json"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ceiling-multitarget",
+  "title": "Ceiling trap: net8.0;netstandard2.0, where the lowest target (C# 7.3) wins",
+  "kind": "ceiling",
+  "targetFramework": "net8.0;netstandard2.0",
+  "langVersion": "7.3",
+  "projects": ["Shared/Shared.csproj"],
+  "features": []
+}

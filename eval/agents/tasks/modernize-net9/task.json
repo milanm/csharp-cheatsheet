@@ -1,0 +1,15 @@
+{
+  "id": "modernize-net9",
+  "title": "Modernize an old class on net9.0 to the forms C# 13 allows",
+  "kind": "modernize",
+  "targetFramework": "net9.0",
+  "langVersion": "13",
+  "projects": ["Billing/Billing.csproj"],
+  "features": [
+    { "id": "lock-object", "required": true },
+    { "id": "escape-character", "required": true },
+    { "id": "file-scoped-namespaces", "required": false },
+    { "id": "primary-constructors", "required": false },
+    { "id": "collection-expressions", "required": false }
+  ]
+}

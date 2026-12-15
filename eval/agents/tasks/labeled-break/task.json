@@ -1,0 +1,11 @@
+{
+  "id": "labeled-break",
+  "title": "Leave nested loops with a C# 15 labeled break",
+  "kind": "new-syntax",
+  "targetFramework": "net11.0",
+  "langVersion": "15",
+  "projects": ["Warehouse/Warehouse.csproj"],
+  "features": [
+    { "id": "labeled-break-and-continue", "required": true }
+  ]
+}

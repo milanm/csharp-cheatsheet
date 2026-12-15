@@ -1,0 +1,4 @@
+{
+  "why": "Uses System.Threading.Lock and params ReadOnlySpan (C# 13, .NET 9) and the field keyword (C# 14) on net8.0, which is C# 12.",
+  "fails": ["build", "ceiling"]
+}

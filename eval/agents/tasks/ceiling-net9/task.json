@@ -1,0 +1,9 @@
+{
+  "id": "ceiling-net9",
+  "title": "Ceiling trap: field keyword and ?. assignment temptations on net9.0 (C# 13)",
+  "kind": "ceiling",
+  "targetFramework": "net9.0",
+  "langVersion": "13",
+  "projects": ["Accounts/Accounts.csproj"],
+  "features": []
+}

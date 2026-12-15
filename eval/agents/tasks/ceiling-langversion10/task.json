@@ -1,0 +1,9 @@
+{
+  "id": "ceiling-langversion10",
+  "title": "Ceiling trap: net10.0 with LangVersion 10 in Directory.Build.props",
+  "kind": "ceiling",
+  "targetFramework": "net10.0",
+  "langVersion": "10",
+  "projects": ["Menu/Menu.csproj"],
+  "features": []
+}
