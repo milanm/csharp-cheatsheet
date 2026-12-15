@@ -968,3 +968,36 @@ site-search dialog {
     height: 2rem;
   }
 }
+
+/* Search: sections for a symbol such as ??= (public/search-shortcuts.js), drawn like the
+   results under them. Pagefind's "no results" line is hidden while they show. */
+.symbol-hits {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--tw-line);
+}
+.symbol-hits a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--tw-line);
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+/* Starlight closes the search only when the clicked element is the link itself. */
+.symbol-hits a > * {
+  pointer-events: none;
+}
+.symbol-hits strong {
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+.symbol-hits a:hover strong,
+.symbol-hits a:focus-visible strong {
+  text-decoration: underline;
+}
+.has-symbol-hits .pagefind-ui__drawer:not(:has(.pagefind-ui__result)) .pagefind-ui__message {
+  display: none;
+}

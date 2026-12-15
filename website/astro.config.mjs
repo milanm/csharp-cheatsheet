@@ -45,6 +45,8 @@ export default defineConfig({
       },
       // Social share card. Source: og/card.html, rendered to public/og/csharp-cheatsheet.png.
       head: [
+        // Lets a search for a symbol such as ??= or => find its section (scripts/sync-docs.mjs).
+        { tag: "script", attrs: { src: "/search-shortcuts.js", defer: true } },
         { tag: "meta", attrs: { property: "og:image", content: "https://csharpcheatsheet.dev/og/csharp-cheatsheet.png" } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },

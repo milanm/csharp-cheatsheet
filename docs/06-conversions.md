@@ -12,6 +12,7 @@ C# converts between types in a few ways. An implicit conversion is always safe, 
 | [TryParse](#parsing-strings) | `int.TryParse` returns `false` instead of throwing |
 | [Convert class](#the-convert-class) | `Convert.ToInt32(2.5)` is `2`: it rounds to the even number |
 | [Rounding](#rounding-numbers) | `Math.Round(2.5)` is also `2` by default |
+| [double to decimal](#from-double-to-decimal-net-11) | `(decimal)1.23` is not exactly `1.23` on .NET 11+. Write `1.23m` |
 | [Reference cast](#cast-as-and-is-for-reference-types) | `(string)value` throws `InvalidCastException` if the type is wrong |
 | [as](#cast-as-and-is-for-reference-types) | `value as string` returns `null` if the type is wrong |
 | [is](#cast-as-and-is-for-reference-types) | `value is string s` tests the type and gives you `s` |
@@ -104,6 +105,20 @@ double floor = Math.Floor(-2.5);                           // -3
 double ceiling = Math.Ceiling(2.1);                        // 3
 double truncate = Math.Truncate(-2.7);                     // -2
 ```
+
+## From double to decimal (.NET 11+)
+
+A `double` can't store most decimal fractions exactly, so the `double` value `1.23` is a little less than 1.23. Since .NET 11, a cast from `double` to `decimal` keeps as many of its digits as a `decimal` can hold. Earlier versions kept only 15 significant digits, so the same cast gave `1.23`. When you mean an exact decimal number, write a `decimal` literal with the `m` suffix.
+
+```csharp
+decimal fromDouble = (decimal)1.23;
+// .NET 11: 1.2299999999999999822364316060
+// .NET 10 and earlier: 1.23
+
+decimal exact = 1.23m;  // 1.23
+```
+
+This also changes test results. In xUnit, `[InlineData(0.1)]` passes a `double` to a `decimal` parameter, so on .NET 11 the test gets `0.1000000000000000055511151231`. Pass the value as a string and parse it, or use `[MemberData]` with real `decimal` values.
 
 ## Cast, as and is for reference types
 

@@ -78,26 +78,30 @@ finally
    - Reserve exception handling for truly exceptional conditions, not for normal control flow
    - Consider validation before operations that might throw exceptions
 
+## Throw or return?
+
+A thrown exception costs more than a normal return, so keep exceptions for errors that the caller has no good way to handle. Ask three questions before you throw:
+
+| Question | If the answer is yes |
+|---|---|
+| Does this error happen in normal use, for some callers? | Return it as a value, such as a `Result` type or a [union](#closed-hierarchies-and-union-types-c-15) (C# 15+) |
+| Can the caller check for it before the call? | Give the caller that check, or a `Try` method that returns `false`, like `int.TryParse` |
+| Is it a bug, or a rule that must never break? | Throw, for example `ArgumentException` or `InvalidOperationException` |
+
+.NET has no built-in `Result` type, so you write one or take one from a library. A returned error shows in the method signature, but the caller can also ignore it. An exception that nobody catches stops the operation.
+
 ## Throwing exceptions
 
-Throwing exceptions should be done deliberately and with consideration for the calling code. This includes choosing appropriate exception types, providing meaningful messages, and including relevant context.
+Throwing exceptions should be done deliberately and with consideration for the calling code. This includes choosing appropriate exception types, providing meaningful messages, and including relevant context. The throw helpers, such as `ArgumentNullException.ThrowIfNull`, do the common argument checks in one line and fill in the parameter name for you.
 
 ```csharp
 // Throw exceptions
 void ProcessData(string data)
 {
-    if (data == null)
-    {
-        throw new ArgumentNullException(
-            nameof(data), "Data cannot be null.");
-    }
-    
-    if (data.Length == 0)
-    {
-        throw new ArgumentException(
-            "Data cannot be empty.", nameof(data));
-    }
-    
+    // .NET 7+: ArgumentNullException for null,
+    // ArgumentException for an empty string
+    ArgumentException.ThrowIfNullOrEmpty(data);
+
     if (!IsValidFormat(data))
     {
         throw new FormatException(
@@ -105,6 +109,13 @@ void ProcessData(string data)
     }
     
     // Process valid data...
+}
+
+// Range checks without an if (.NET 8+)
+void SetDiscount(int percent)
+{
+    ArgumentOutOfRangeException.ThrowIfNegative(percent);
+    ArgumentOutOfRangeException.ThrowIfGreaterThan(percent, 100);
 }
 
 // Rethrowing exceptions

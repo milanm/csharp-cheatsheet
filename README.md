@@ -107,6 +107,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Parsing strings](#parsing-strings)
   - [The Convert class](#the-convert-class)
   - [Rounding numbers](#rounding-numbers)
+  - [From double to decimal](#from-double-to-decimal-net-11)
   - [Cast, as and is for reference types](#cast-as-and-is-for-reference-types)
   - [Your own conversions](#your-own-conversions)
 - [Operators](#operators)
@@ -197,6 +198,7 @@ If you like or are using this project to learn or start your solution, please gi
   - [Closed hierarchies and union types](#closed-hierarchies-and-union-types-c-15)
 - [Exceptions](#exceptions)
   - [Try-Catch-Finally](#try-catch-finally)
+  - [Throw or return?](#throw-or-return)
   - [Throwing exceptions](#throwing-exceptions)
   - [Custom exceptions](#custom-exceptions)
 - [Disposing resources](#disposing-resources)
@@ -873,6 +875,7 @@ C# converts between types in a few ways. An implicit conversion is always safe, 
 | [TryParse](#parsing-strings) | `int.TryParse` returns `false` instead of throwing |
 | [Convert class](#the-convert-class) | `Convert.ToInt32(2.5)` is `2`: it rounds to the even number |
 | [Rounding](#rounding-numbers) | `Math.Round(2.5)` is also `2` by default |
+| [double to decimal](#from-double-to-decimal-net-11) | `(decimal)1.23` is not exactly `1.23` on .NET 11+. Write `1.23m` |
 | [Reference cast](#cast-as-and-is-for-reference-types) | `(string)value` throws `InvalidCastException` if the type is wrong |
 | [as](#cast-as-and-is-for-reference-types) | `value as string` returns `null` if the type is wrong |
 | [is](#cast-as-and-is-for-reference-types) | `value is string s` tests the type and gives you `s` |
@@ -965,6 +968,20 @@ double floor = Math.Floor(-2.5);                           // -3
 double ceiling = Math.Ceiling(2.1);                        // 3
 double truncate = Math.Truncate(-2.7);                     // -2
 ```
+
+## From double to decimal (.NET 11+)
+
+A `double` can't store most decimal fractions exactly, so the `double` value `1.23` is a little less than 1.23. Since .NET 11, a cast from `double` to `decimal` keeps as many of its digits as a `decimal` can hold. Earlier versions kept only 15 significant digits, so the same cast gave `1.23`. When you mean an exact decimal number, write a `decimal` literal with the `m` suffix.
+
+```csharp
+decimal fromDouble = (decimal)1.23;
+// .NET 11: 1.2299999999999999822364316060
+// .NET 10 and earlier: 1.23
+
+decimal exact = 1.23m;  // 1.23
+```
+
+This also changes test results. In xUnit, `[InlineData(0.1)]` passes a `double` to a `decimal` parameter, so on .NET 11 the test gets `0.1000000000000000055511151231`. Pass the value as a string and parse it, or use `[MemberData]` with real `decimal` values.
 
 ## Cast, as and is for reference types
 
@@ -3916,26 +3933,30 @@ finally
    - Reserve exception handling for truly exceptional conditions, not for normal control flow
    - Consider validation before operations that might throw exceptions
 
+## Throw or return?
+
+A thrown exception costs more than a normal return, so keep exceptions for errors that the caller has no good way to handle. Ask three questions before you throw:
+
+| Question | If the answer is yes |
+|---|---|
+| Does this error happen in normal use, for some callers? | Return it as a value, such as a `Result` type or a [union](#closed-hierarchies-and-union-types-c-15) (C# 15+) |
+| Can the caller check for it before the call? | Give the caller that check, or a `Try` method that returns `false`, like `int.TryParse` |
+| Is it a bug, or a rule that must never break? | Throw, for example `ArgumentException` or `InvalidOperationException` |
+
+.NET has no built-in `Result` type, so you write one or take one from a library. A returned error shows in the method signature, but the caller can also ignore it. An exception that nobody catches stops the operation.
+
 ## Throwing exceptions
 
-Throwing exceptions should be done deliberately and with consideration for the calling code. This includes choosing appropriate exception types, providing meaningful messages, and including relevant context.
+Throwing exceptions should be done deliberately and with consideration for the calling code. This includes choosing appropriate exception types, providing meaningful messages, and including relevant context. The throw helpers, such as `ArgumentNullException.ThrowIfNull`, do the common argument checks in one line and fill in the parameter name for you.
 
 ```csharp
 // Throw exceptions
 void ProcessData(string data)
 {
-    if (data == null)
-    {
-        throw new ArgumentNullException(
-            nameof(data), "Data cannot be null.");
-    }
-    
-    if (data.Length == 0)
-    {
-        throw new ArgumentException(
-            "Data cannot be empty.", nameof(data));
-    }
-    
+    // .NET 7+: ArgumentNullException for null,
+    // ArgumentException for an empty string
+    ArgumentException.ThrowIfNullOrEmpty(data);
+
     if (!IsValidFormat(data))
     {
         throw new FormatException(
@@ -3943,6 +3964,13 @@ void ProcessData(string data)
     }
     
     // Process valid data...
+}
+
+// Range checks without an if (.NET 8+)
+void SetDiscount(int percent)
+{
+    ArgumentOutOfRangeException.ThrowIfNegative(percent);
+    ArgumentOutOfRangeException.ThrowIfGreaterThan(percent, 100);
 }
 
 // Rethrowing exceptions
