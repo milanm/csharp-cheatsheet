@@ -1,0 +1,8 @@
+## C# version
+
+Before you write or change C# code, find the project's C# version. It is in `<LangVersion>` in the .csproj file, in Directory.Build.props or in a .props file they import. Without it, the target framework decides: .NET 11 is C# 15; .NET 10 is C# 14; .NET 9 is C# 13; .NET 8 is C# 12; .NET 7 is C# 11; .NET 6 is C# 10; .NET 5 is C# 9; .NET Core 3.x and .NET Standard 2.1 are C# 8; .NET Core 2.x, .NET Standard 2.0, .NET Standard 1.x and .NET Framework are C# 7.3. With several target frameworks, the lowest version wins. If `<LangVersion>` is `latest`, `latestMajor`, `default` or `preview`, ask before you go above the framework's version. Never write a feature newer than the project's version, and do not change `<LangVersion>` yourself.
+
+Your training data likely ends before C# 14 and C# 15. Before you use one of these features, read the modern-csharp skill or https://csharpcheatsheet.dev/agents/modern-csharp.md:
+
+- C# 14: extension members (`extension(T receiver) { ... }` blocks in a static class), the field keyword (`field` inside a property accessor), null-conditional assignment (`a?.B = c`, `a?.B += c` and `a?[i] = c`), modifiers on simple lambda parameters (`(text, out result) =>` with no parameter types), partial constructors and events (`partial` on a constructor or an event), implicit span conversions (a span extension method called on an array, with no `AsSpan()`)
+- C# 15: union types (`union Name(CaseA, CaseB);`), closed hierarchies (`closed class` or `closed record`), collection expression arguments (`with(...)` as the first element of `[...]`), extension indexers (`this[...]` inside an `extension` block), labeled break and continue (`break label;` and `continue label;`)

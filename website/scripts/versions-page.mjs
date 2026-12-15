@@ -16,7 +16,7 @@ const pickerScript = readFileSync(new URL("./versions-picker.js", import.meta.ur
 const featuresFile = process.env.FEATURES_FILE ?? fileURLToPath(new URL("../../data/csharp-features.json", import.meta.url));
 
 export const versionsSlug = "csharp-versions";
-const repoAgents = "https://github.com/milanm/csharp-cheatsheet/tree/main/agents";
+const repoSkills = "https://github.com/milanm/csharp-cheatsheet/tree/main/skills";
 
 // The versions in order. C# 5 is only a starting point for the picker.
 const order = ["5", "6", "7", "7.1", "7.2", "7.3", "8", "9", "10", "11", "12", "13", "14", "15"];
@@ -230,15 +230,15 @@ ${pickerScript}
   // Right after the last row, before the first paint (versions-picker.js): set hidden on the
   // rows the Show filter leaves out, then open the row a shared link points to.
   const openOnLoad = `<script>window.cvFilter?.();window.cvOpen?.(location.hash.slice(1));</script>`;
-  // The same data as rules for coding agents (scripts/gen-agent-rules.mjs), served from /agents/.
-  const agents = `The same list is also a rules file for coding agents such as Claude Code, GitHub Copilot and Cursor: [modern-csharp.md](/agents/modern-csharp.md). With it, the agent checks the C# version and target framework of your project first and then writes the newest code they allow. [How to add it to your agent](${repoAgents}).`;
+  // The same data as the skill for coding agents (scripts/gen-agent-rules.mjs), served from /agents/.
+  const agents = `The same list is also a [skill for coding agents](/agents/modern-csharp.md) such as Claude Code, GitHub Copilot, Cursor and Codex. With it, the agent finds the C# version and target framework of your project first, then writes the newest code they allow, including C# 14 and C# 15, which most models have not seen. Add [this short block](/agents/agents-snippet.md) to your AGENTS.md too, so the agent reads the skill when it needs it. [How to install it](${repoSkills}).`;
   const body = [lead, agents, `## Which C# version do you use?`, timelineIntro, pickerJson, picker, defaultsTable, pickerResult, pickerScripts, overview, pickerShare, markOnLoad, ...versionBlocks, openOnLoad]
     .filter(Boolean)
     .join("\n\n");
   // llms-full.txt: no picker, the defaults as a plain section, the list as plain Markdown.
   const plainBody = [
     lead,
-    agents.replace("](/agents/", "](https://csharpcheatsheet.dev/agents/"),
+    agents.replaceAll("](/agents/", "](https://csharpcheatsheet.dev/agents/"),
     defaultsText ? `## Default C# version for each target framework\n\n${defaultsText}` : "",
     `## All versions\n\n${plainOverview}`,
     ...plainBlocks,

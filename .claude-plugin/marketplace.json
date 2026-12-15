@@ -1,0 +1,24 @@
+{
+  "name": "csharp-cheatsheet",
+  "owner": {
+    "name": "Milan Milanović",
+    "url": "https://milan.milanovic.org"
+  },
+  "description": "Skills for coding agents from the C# Cheat Sheet (https://csharpcheatsheet.dev).",
+  "plugins": [
+    {
+      "name": "modern-csharp",
+      "source": "./skills/modern-csharp",
+      "description": "Makes the agent find the project's C# version first, then write the newest C# it allows, with the syntax of the main C# 14 and C# 15 features. Markdown only: no scripts, hooks or MCP servers.",
+      "author": {
+        "name": "Milan Milanović",
+        "url": "https://milan.milanovic.org"
+      },
+      "homepage": "https://csharpcheatsheet.dev/csharp-versions/",
+      "repository": "https://github.com/milanm/csharp-cheatsheet",
+      "license": "Apache-2.0",
+      "keywords": ["csharp", "dotnet", "csharp-14", "csharp-15", "langversion"],
+      "category": "development"
+    }
+  ]
+}

@@ -15,6 +15,9 @@
 //     ("... is not available in C# P. Please use language version N or greater"); when a new
 //     keyword only fails to parse on P, the feature is listed at the end to check by hand.
 //   - "before", when present, must compile with LangVersion P
+//   - "agent.code", the short form of "after" in the agent skill (skills/modern-csharp/SKILL.md),
+//     must compile with LangVersion N and, like "after", not with P. It compiles as a program, so it
+//     can start with top-level statements; a snippet with declarations only needs no Main.
 // Each snippet is compiled on its own as a library (or as a program with "output": "exe"),
 // with unsafe code allowed and a few common usings added after any global usings at the top.
 
@@ -82,6 +85,16 @@ foreach (var f in features)
         if (only is not null) Console.WriteLine($"-- before, C# {prev}:\n{Lines(b)}");
     }
 
+    var agentCode = f.TryGetProperty("agent", out var agent) && agent.ValueKind == JsonValueKind.Object ? Str(agent, "code") : null;
+    if (agentCode is not null)
+    {
+        var a = Compile(agentCode, version!, exe: true, needsMain: false);
+        if (a.Count > 0) problems.Add($"agent.code does not compile with C# {version}:\n" + Lines(a));
+        var aP = Compile(agentCode, prev, exe: true, needsMain: false);
+        if (gate && aP.Count == 0) problems.Add($"agent.code also compiles with C# {prev}, so it does not show the C# {version} syntax");
+        if (only is not null) Console.WriteLine($"-- agent.code, C# {version}:\n{Lines(a)}\n-- agent.code, C# {prev}:\n{Lines(aP)}");
+    }
+
     if (problems.Count == 0) { passed++; if (verbose || only is not null) Console.WriteLine($"ok    C# {version,-4} {id}"); }
     else { failed++; Report(id, version, problems); }
 }
@@ -91,7 +104,7 @@ if (only is not null && passed + failed == 0) { Console.Error.WriteLine($"No fea
 Console.WriteLine($"{passed + failed} features: {passed} pass, {failed} fail");
 return failed == 0 ? 0 : 1;
 
-List<Diagnostic> Compile(string code, string langVersion, bool exe)
+List<Diagnostic> Compile(string code, string langVersion, bool exe, bool needsMain = true)
 {
     if (!LanguageVersionFacts.TryParse(langVersion, out var lv)) throw new InvalidOperationException($"Roslyn does not know C# {langVersion}");
     var lines = code.Replace("\r\n", "\n").Split('\n').ToList();
@@ -107,7 +120,8 @@ List<Diagnostic> Compile(string code, string langVersion, bool exe)
     var tree = CSharpSyntaxTree.ParseText(string.Join('\n', lines), new CSharpParseOptions(lv));
     var compilation = CSharpCompilation.Create("Feature", [tree], references,
         new CSharpCompilationOptions(exe ? OutputKind.ConsoleApplication : OutputKind.DynamicallyLinkedLibrary, allowUnsafe: true));
-    return compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToList();
+    // CS5001: a program with no Main, which a snippet of declarations only does not need
+    return compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error && (needsMain || d.Id != "CS5001")).ToList();
 }
 
 // Line numbers as in the snippet, without the usings the checker added.

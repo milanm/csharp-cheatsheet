@@ -20,7 +20,7 @@ jobs:
       - name: README matches docs/
         run: node scripts/gen-readme.mjs --check
 
-      - name: Agent rules match data/
+      - name: Agent skill matches data/
         run: node scripts/gen-agent-rules.mjs --check
 
       - uses: actions/setup-dotnet@v6
