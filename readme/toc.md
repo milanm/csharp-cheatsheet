@@ -152,6 +152,7 @@
   - [File-based apps](#file-based-apps-net-10)
 - [What's new in C# 14 and C# 15](#whats-new-in-c-14-and-c-15)
 - [Common C# mistakes](#common-mistakes)
+- [Enforce modern C# with .editorconfig](#editorconfig-for-modern-csharp)
 - [C# for TypeScript developers](docs/typescript/00-overview.md) (separate pages)
   - [Types and variables](docs/typescript/01-types-and-variables.md)
   - [Null and undefined](docs/typescript/02-null-and-undefined.md)

@@ -148,6 +148,11 @@ export const seo = {
     description:
       "12 common C# mistakes, each with the wrong code, the real output and the fix: throw ex, First vs Single, Any(), IQueryable, Task.WhenAll, const, DateTime.Now.",
   },
+  "editorconfig-for-modern-csharp": {
+    title: "Enforce Modern C# with .editorconfig and dotnet build",
+    description:
+      "A tested .editorconfig that fails dotnet build on old C# forms, from file-scoped namespaces to collection expressions, and only asks for what your C# has.",
+  },
   typescript: {
     title: "C# for TypeScript Developers: Side-by-Side Cheat Sheet",
     description:
