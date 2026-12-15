@@ -833,7 +833,7 @@ site-search dialog {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  padding-block: 1rem 2.5rem;
+  padding-block: 0.5rem 2.5rem;
 }
 .sl-markdown-content .hero > * {
   margin-top: 0;
@@ -841,7 +841,8 @@ site-search dialog {
 .sl-markdown-content .hero-title {
   font-family: var(--font-title);
   font-weight: 400;
-  font-size: 3.375rem;
+  /* One line on a 390px phone, so the three ways in fit on the first screen. */
+  font-size: clamp(2.5rem, 11.5vw, 3.375rem);
   line-height: 1;
   letter-spacing: 0.005em;
   color: var(--tw-title);
@@ -882,6 +883,15 @@ site-search dialog {
     gap: 4rem;
     align-items: start;
     padding-block: 2.5rem 3.5rem;
+  }
+  /* Text and map side by side, the three ways in as one row under both. */
+  .sl-markdown-content .hero > .vmap {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sl-markdown-content .hero > .start-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .sl-markdown-content .hero-title {
     font-size: 5.25rem;

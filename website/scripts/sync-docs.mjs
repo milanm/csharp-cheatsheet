@@ -150,12 +150,14 @@ function homePage(body) {
     `<h1 class="hero-title">C# Cheat Sheet</h1>`,
     lead.join("\n\n"),
     `</div>`,
+    // The three ways in come right after the intro, so phones show them on the first
+    // screen; on wide screens the CSS puts them in a row under the text and the map.
+    startLinks(),
     `<figure class="vmap"><a href="/${versionsSlug}/">${versionMap(timeline)}</a><figcaption>${ltsNote}</figcaption></figure>`,
     `</div>`,
   ].join("\n\n");
   return [
     hero,
-    startLinks(),
     topicsBlock(false),
     homeImages.trim(),
     "## About this cheat sheet",
